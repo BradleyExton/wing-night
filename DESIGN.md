@@ -2394,6 +2394,106 @@ Spec: `docs/minigames/brawl-crew-spec.md`.
     is rung once (`crewEvents`). The tablet is silent beside a TV and sounds
     only when it is the whole game.
 
+### 2.14A The finale: the back room at Crossover's
+
+A turn's last block is one of two finales, dealt when the turn starts
+(`docs/minigames/brawl-crew-spec.md` §5). The beach is the street above. The
+other is **the back room at Crossover's**: somebody the pack names — the repo
+calls him **the sleeper**, and never anything else — is asleep on the couch in
+the back, his wallet is the clock, and the crew carries him out to a cab. A
+pack that names nobody never draws this room. It is still a block of BRAWL:
+the same band, the same two thumbs, the same three outcomes, and everything
+above holds unless a line here says otherwise.
+
+-   **The one interior in the night, and it is one building end to end.** The
+    block is drawn once and slid like any street (`Backdrop/BackRoom`), and
+    its walls stand on the block's own windows, so the crew walks the building
+    in the order it is built: the **front lot** (dark red brick under a pale
+    coping, an orange fascia over steel doors, the pole sign), the **floor**
+    (violet tube lights across a black ceiling, the stage under a canopy of
+    red and amber bulbs with two house hens dancing on it, then the pool room
+    under a wall of TVs), the **back room** (a bead curtain, a pink neon that
+    says "private", and the red couch), the **rear** (kegs, the rota, a steel
+    door under a lit EXIT), the **patio** and the lot behind it, where the cab
+    waits across the way-out line, facing the way it leaves. Indoors is still
+    the night palette: every colour is a `--bn-*` property on the scene's
+    root, and where the building sits between two house tokens it is mixed
+    from them with `color-mix` (the tubes from blue and pink, the pool rails
+    from lime and gold, the brick from red and hearth). No literal colour was
+    added. The hazard is the **pool tables**, the whole depth of the band like
+    every other.
+-   **The sleeper is a hen, and he is the only thing in the room that is
+    carried.** His own cast hen — his costume head and his team's colour when
+    he is on tonight's roster, a bare hen under the pack's name when he is
+    not — in the cast's `ko` pose, in the one depth-sorted layer with the
+    fight, under his name and "· zzz". The **ring that closes round a downed
+    hen closes round him** while a hen stands over him: the lift is the
+    revive's picture, so it needs no teaching. Across a hen's back he is drawn
+    from her paint, a step in front of her, so whatever moves her moves him.
+    No chrome is ever laid over him: he is the objective.
+-   **The house is told from the street by colour, and by nothing else.**
+    Everyone who works there is a figure the night already has, with its
+    palette swapped (`CrewScene/housePalette`), so no new silhouette has to be
+    learnt mid-fight. The **two dancers** on him are the cast's hen in the
+    house's pink, dancing the cast's own jig until he is lifted, then walking
+    and pecking from the same slot; they carry no ring and no name, which is
+    how they are told from the crew. The **staff** who come to put him back
+    are the Barrie goose in a black coat with a red back. The **bouncer** is
+    the boss in a black T-shirt, under the same red eye and gold chain, and a
+    goose in the room's waves is floor staff: the street's goose in a **red
+    bow tie**. The raccoon, the gull, the swan and the helmet goose come in as
+    the street draws them.
+-   **His wallet is the clock, and it is in the sign.** BRAWL has no engine
+    timer, so the marquee's clock slot (§2.2D) is empty on the street; in the
+    room it holds his wallet for the whole block, the ready beat included, so
+    the room sees it full before it starts. **A note for each bill** — green
+    while he has it, a dashed outline once it has gone — and what is left in
+    dollars, in the score face in gold. The note that is next **burns down from its
+    top edge** through its own song, so something on the clock is always
+    moving; when the song ends it **lifts off the sign and drops away**
+    (`bill-fly`), once. The **track under the sign** is lit by the same clock,
+    in the house clock line's own look. Under the **last bill** the note, the
+    dollars and the track go to `heat`, the track pulses and the dollars grow:
+    the loudest thing on the wall in the last seconds. Nothing of it hangs
+    over the street, and it is redrawn at most twice a second, never per
+    frame. A phone shows none of it. The tablet reads the dollars out as one
+    more `counter` in its rail, beside the worth, with no notes.
+-   **The strip says who has him.** The carrier's chip is lit gold from behind
+    and reads **"Has him"** where her name was — her head and her slot's ring
+    still find her — so the room knows whose back to watch. Down and sat-out
+    still win the chip.
+-   **The ready plate names him.** At the room's door it gains one line — who
+    is asleep in the back room, and to get him out before his wallet is
+    empty — on a phones turn and a tablet's alike. It is the block's one new
+    rule, read before the clock starts. Through the block the status line is
+    the room's own: "Get him out the back before his money's gone · stand over
+    him to lift him · a peck puts him down".
+-   **Three endings of the room's own**, each 2.4 s, client-only and inside
+    the server's hold like the street's, each called in Playfair italic over
+    the floor. *He's in the cab!*, with what is still in his wallet: the crew
+    walks on over the line, he is slid off his carrier's back into the back
+    seat, and the cab pulls away up the lot with his name over its roof.
+    *Wallet's empty!* — "Tucked back in, pockets inside out": the bell, and two
+    of the staff hoist him from wherever he was and carry him back the way he
+    came. *Out with the bins!* — "And he slept through the lot": the bay's
+    punchline indoors, two of the staff to each downed hen, carried out toward
+    the back door slot by slot while he lies where he was left. The staff in
+    an ending are the bay's own two geese in the house's colours, and the cab
+    is one group of the street's drawing, slid for a second and parked again.
+-   **The turn's card is titled for the room** — *Got him out!* (*Got him out
+    clean!* at full worth) or *He's still in there* — and two awards join the
+    street's three under its rule: **The mule**, who carried him furthest
+    toward the door, in metres, and **Butterfingers**, who dropped him most.
+    Like the others, neither is given when nobody scored or the whole crew
+    tied.
+-   **Four sounds, all the wall's.** A **till** for each bill that leaves his
+    wallet; a **snore** whenever he comes off a hen's back, by her own peck, a
+    hit or the staff's tug; the **cab**'s door, two toots and its engine,
+    timed to the picture, when he is out; and the **bins** — a scuffle, then
+    lids and cans — for a wipe. The room's bell is the street's. They are
+    synthesised like the rest of the board, and a recorded take in the pack
+    replaces one the same way (`assets/sfx/brawl/till-1.mp3`).
+
 ## 2.15 MOUNT Minigame Surface Language ("Mount Your Hens")
 
 The MOUNT (Mount Your Hens) surfaces are the night's one game about vertigo:

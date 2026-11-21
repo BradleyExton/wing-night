@@ -4,7 +4,7 @@ Status: **Spec (draft)** — replaces the relay in [brawl-spec.md](brawl-spec.md
 game, same id (`BRAWL`), same name; the relay's spec stays the record of what is in the code
 until step 8 below folds this file into it.
 
-Last updated: 2026-11-21 (the back room has its own clock in the sign, its own three endings, its own awards and its own sounds — §5.9, step F4. Before that, 2026-11-20: two of the house's dancers are now on the couch with the sleeper and are the first out for him, and the building has been repainted from the reference pictures — §5.3, §5.7. Earlier the same day the back room at Crossover's was built through its scene — §5, steps F1 to F3: the sim has the room, the runtime deals it when the pack names a sleeper, and the street draws it and him, with his wallet on the wall. It plays end to end in the dev sandbox, where the fixture names one. No real pack names one yet, so a night still ends on the beach; Brad has not played the real thing. Before that, 2026-11-17: steps 1–5 of §0.8 built: a team plays it from its own phones on the real street, with the wall's crew strip, wave meter, endings, sound and results — §0.10. Unplayed on real phones, the TV or the tablet. Steps 6–9 remain.)
+Last updated: 2026-11-21 (the back room's five steps are all built: a whole extraction is now played in the e2e suite and the room is in `DESIGN.md` §2.14A — §5.10, step F5. Earlier the same day the back room got its own clock in the sign, its own three endings, its own awards and its own sounds — §5.9, step F4. Before that, 2026-11-20: two of the house's dancers are now on the couch with the sleeper and are the first out for him, and the building has been repainted from the reference pictures — §5.3, §5.7. Earlier the same day the back room at Crossover's was built through its scene — §5, steps F1 to F3: the sim has the room, the runtime deals it when the pack names a sleeper, and the street draws it and him, with his wallet on the wall. It plays end to end in the dev sandbox, where the fixture names one. No real pack names one yet, so a night still ends on the beach; Brad has not played the real thing. Before that, 2026-11-17: steps 1–5 of §0.8 built: a team plays it from its own phones on the real street, with the wall's crew strip, wave meter, endings, sound and results — §0.10. Unplayed on real phones, the TV or the tablet. Steps 6–9 remain.)
 
 > **§0 is the build plan; §1–§3 are the reasoning it rests on; §4 is what is still open; §5 is
 > the finale slot and the first level built for it, the back room.**
@@ -793,10 +793,11 @@ for the building, the options that were not picked and the principles check are 
 [ideas/brawl-back-room-finale.md](ideas/brawl-back-room-finale.md); this section is what was
 decided and what is built. Decisions are marked as in §0.
 
-**Where it stands (2026-11-21):** steps F1 to F4 of §5.6 are built and pinned: the sim has the
+**Where it stands (2026-11-21):** all five steps of §5.6 are built and pinned: the sim has the
 room, the runtime deals it to a team, scores it and carries it to every screen, the scene draws
-the building, the sleeper, the dancers and the staff (§5.7), and the room has its own clock in the
-sign, its own three endings, its own awards and its own sounds (§5.9). **It is playable at
+the building, the sleeper, the dancers and the staff (§5.7), the room has its own clock in the
+sign, its own three endings, its own awards and its own sounds (§5.9), and a whole extraction is
+played in the e2e suite (§5.10). **It is playable at
 `/dev/minigame/brawl?seed=fixture`**: Skip block twice, Start, then W A S D or the arrows and
 Space. The throwaway lab is deleted. No real pack names a sleeper yet — that is one line in the
 pack's `gameConfig.json`, and it is Brad's to add once he has played the room and likes it.
@@ -961,7 +962,7 @@ Each step ends with the gate green, as §0.8.
 | **F2. Runtime — DONE 2026-11-20** | `packages/minigames/brawl/src/runtime`, `client/useCrewFrame` | Rules gain the sleeper; the finale dealt per team; totals with the wallet from the first screen; views carry `finale` and his figure; `tallies` into the turn's stats; every screen lays the last block out as the server dealt it. Pinned through the reducer: two rescuers fight the room to the cab on the server's clock |
 | **F3. Scene — DONE 2026-11-20, and repainted from the references the same day** | `client/CrewScene`, `DisplayBrawlSurface` | The building end to end, the pool tables, the cab; the sleeper on the couch, on the floor and across a hen's back, with the lift's ring; the staff in the house's colours; the dancers; his wallet on the wall; the room's own verb line and ending lines. The lab is deleted, the sandbox fixture names a sleeper, and the tablet's pad answers a keyboard. §5.7 has what a first pass leaves |
 | **F4. Surfaces and sound — DONE 2026-11-21** | display, host, `CrewScene`, `audio` | His wallet in the sign's clock slot with the next bill burning and the track under the sign lit by it; the carrier marked on her chip; the ready plate naming him; the room's own three endings drawn; the bouncer and the floor staff dressed; two awards and the room's own results title; a till, a snore, a cab and the bins. §5.9 |
-| F5. E2E and docs | `tests/e2e`, `DESIGN.md` §2.14 | One extraction in the sandbox; the surface language gains the room |
+| **F5. E2E and docs — DONE 2026-11-21** | `tests/e2e`, `DESIGN.md` §2.14A | One whole extraction in the sandbox, played from the keyboard on a clock the test owns; the surface language gains the room. §5.10 |
 
 ### 5.7 The scene, as built
 
@@ -1129,7 +1130,6 @@ What F4 leaves:
   last frame, in which she still has him.
 - **Nobody has heard the four sounds.** They are tables of numbers written without a speaker; the
   timings against the picture were worked out, not listened to.
-- **F5**: one whole extraction in the e2e suite, and the room in `DESIGN.md` §2.14.
 
 **Verified by a script, not by a person (2026-11-21).** The keyboard script played the fixture's
 room through the real sandbox in headless Chrome, one hen alone, and each ending was photographed
@@ -1144,3 +1144,40 @@ through its beat:
   went one every ten seconds from the fiftieth, the last at the bell; the staff carried him back.
 
 Brad has not played it.
+
+### 5.10 The extraction in the suite (F5)
+
+`tests/e2e/brawl-sandbox.spec.ts` now plays the room from its door to the turn's card: "gets the
+sleeper out of Crossover's". The player is a script (`tests/e2e/brawl-rescuer.ts`) at the tablet's
+own keyboard pad, one hen alone against the fixture's room.
+
+- **She reads the street off the page.** Every figure carries the sim's numbers for a harness
+  (where the hen is, what each goon is doing, where he is and whether he is on the couch, the
+  floor or a back), and she decides from those alone: go to him, stand over him, carry him right,
+  put him down when the house or a wave is close, see them off, pick him up again.
+- **The clock is the test's.** The fight is stepped off `Date.now()` and drawn off
+  `performance.now()` and `requestAnimationFrame`, so the spec installs Playwright's clock, stops
+  it before Start and steps it a twentieth of a second between her decisions. A busy machine can
+  no longer starve her: this is the fix for the run in §5.9 where the same script, on the wall
+  clock, went down to the room's last wave. It also plays faster than life when the machine lets
+  it: a 53-second extraction took 20 to 48 seconds of test across five runs.
+- **It is close to one fight, not exactly one.** Five runs in a row, on a machine at a load
+  average over 30, all got him out with seven bills left, in 52.85 to 53.2 seconds of the
+  block's clock. The spread is React's own commits,
+  which are not on the page's clock: a goon's state can reach the page a decision late.
+- **What it pins**: he starts on the couch, is carried, and is put down on the floor on the way;
+  her chip in the sign is marked while she has him; the dancers get up; the block clears with
+  money left; the callout says he is in the cab and what is still in his wallet, to the dollar;
+  the cab stands still, then pulls away, on the wall and on the tablet; the beat ends; the card
+  says he is out and gives The mule, on both screens.
+- **The lesson of §5.7, met again.** The first draft let go of the keys the moment the page drew
+  the ending and she stopped a tick short of the line in the fight that counts. She now plays on
+  for three tenths of a second, as a person does.
+
+`DESIGN.md` §2.14A is the room's surface language: the building, the sleeper, how the house is
+told from the street, the wallet in the sign, the carrier's chip, the ready plate, the three
+endings, the card and the sounds.
+
+Not in the suite: the bell and the wipe in the room (the reducer's tests and `beatTimeline`'s pin
+them; only a script's photographs in §5.9 show them drawn), a crew of more than one in the room
+(the sandbox has one pad until §0.8 step 7), and anything a speaker would tell you.

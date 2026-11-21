@@ -153,7 +153,9 @@ wallet is the sign's clock with the next bill burning, the carrier is marked on 
 ready plate names him, the room has its own three endings (the cab, tucked back in, out with the
 bins), the bouncer and the floor staff are dressed, and there are two awards and four sounds.
 Left: Brad playing it and hearing it, then naming a sleeper in the pack; the rest of the wave's
-costumes and the bouncer going for the carrier; F5 (an extraction in e2e, `DESIGN.md` §2.14).
+costumes and the bouncer going for the carrier. F5 was built the same day (§5.10): the e2e suite
+plays one whole extraction from the keyboard on a clock the test owns, and the room is in
+`DESIGN.md` §2.14A. All five steps of the back room are built.
 
 ### Streets of Barrie — depth pass
 
