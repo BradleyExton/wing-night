@@ -142,6 +142,16 @@ as a gamepad, with up and down movement, teammate revives, and the server sequen
 inputs. Steps 1–3 and the phones' half of step 5 are built (its §0.10): it plays end to end on
 interim art. Its §0.8 is the order of work and its §4 lists what Brad still has to confirm.
 
+**The finale slot, and the back room at Crossover's** (its §5). Brad played and passed the
+prototype; the room is built through its scene (steps F1 to F3, 2026-11-20): the sim, the
+runtime dealing it per team from `minigameRules.brawl.sleeper`, and the building, the sleeper, the
+staff and his wallet on the street. The same day the building was repainted from the reference
+pictures and two of the house's dancers were put on the couch with him: they are the first out
+for him once the crew lifts him (Brad's call, replacing "nobody pecks a dancer"). Playable at `/dev/minigame/brawl?seed=fixture` (Skip block
+twice; W A S D and Space). The throwaway lab is gone. Left: Brad playing it, then naming a sleeper
+in the pack; F4 (the room's own three endings, a bill leaving, costumes, the wallet in the sign,
+sound, two awards); F5 (an extraction in e2e, `DESIGN.md` §2.14).
+
 ### Streets of Barrie — depth pass
 
 Shipped 2026-10-02 as a two-verb relay that is fun for about a block. The research behind what to

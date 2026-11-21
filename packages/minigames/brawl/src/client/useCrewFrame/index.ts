@@ -5,6 +5,7 @@ import {
   createBrawlCrewStart,
   resolveBrawlCrewBlock,
   type BrawlCrewBlock,
+  type BrawlCrewFinaleKind,
   type BrawlCrewFrame,
   type BrawlMinigameBlock
 } from "@wingnight/shared";
@@ -116,7 +117,7 @@ type CrewStreetState = {
  */
 export const useCrewFrame = (
   block: BrawlMinigameBlock | null,
-  course: { courseSeed: number; blocksPerTurn: number }
+  course: { courseSeed: number; blocksPerTurn: number; finale?: BrawlCrewFinaleKind }
 ): CrewStreetState => {
   const crew = block === null ? 0 : (block.crewSize ?? block.crew.length);
   const blockIndex = block?.blockIndex ?? 0;
@@ -124,9 +125,17 @@ export const useCrewFrame = (
     // A line nobody has stepped onto yet is still a street: it is laid out as for one hen.
     return block === null
       ? null
-      : resolveBrawlCrewBlock({ seed: course.courseSeed, blocks: course.blocksPerTurn, block: blockIndex, crew: Math.max(1, crew) });
+      : resolveBrawlCrewBlock({
+          seed: course.courseSeed,
+          blocks: course.blocksPerTurn,
+          block: blockIndex,
+          crew: Math.max(1, crew),
+          // The level the turn ends on is the server's deal: a screen that laid the last block out
+          // as the beach would step a different fight from the frame it was sent.
+          finale: course.finale
+        });
     // Keyed on the block's own fields, never the block: its identity changes with every frame.
-  }, [block === null, blockIndex, crew, course.courseSeed, course.blocksPerTurn]);
+  }, [block === null, blockIndex, crew, course.courseSeed, course.blocksPerTurn, course.finale]);
   const lineup = useMemo(() => {
     if (layout === null) {
       return null;

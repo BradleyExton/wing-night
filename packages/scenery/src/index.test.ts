@@ -172,6 +172,17 @@ test("does hang HENS on the Crossover's banner and never the real sign's word", 
   assert.doesNotMatch(html, /GIRLS/i);
 });
 
+test("does stand the Crossover's pole sign alone, without the box behind it, when a scene asks for only the sign", () => {
+  const whole = stand(Crossovers, { x: 0, baseY: 0 });
+  const sign = renderToStaticMarkup(createElement("svg", null, createElement(Crossovers, { x: 0, baseY: 0, palette: PALETTE, signOnly: true })));
+
+  assert.match(whole, /data-scenery-crossovers-box/);
+  assert.doesNotMatch(sign, /data-scenery-crossovers-box/);
+  assert.match(sign, />HENS HENS HENS</);
+  assert.match(sign, />FREE WINGS</);
+  assert.equal(sign.match(/>CROSSOVER&#x27;S</g)?.length, 1, "the panel's name, and not the fascia's");
+});
+
 test("does glaze both condo towers down both corners and the middle", () => {
   const html = stand(WaterfrontCondos, { x: 0, baseY: 0 });
   const stacks = html.match(new RegExp(`fill="${PALETTE.towerGlass}"`, "g")) ?? [];

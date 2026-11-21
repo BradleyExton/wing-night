@@ -212,6 +212,7 @@ export const HostBrawlSurface = ({
             street={street}
             layout={layout}
             crew={shown.crew}
+            sleeper={view.sleeper}
             activeTurnTeamId={view.activeTurnTeamId}
             serverOrigin={serverOrigin}
             label={hostBrawlSurfaceCopy.sceneLabel}

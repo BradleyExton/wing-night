@@ -29,7 +29,17 @@ const EVENT_CUES: Record<BrawlCrewEventKind, BrawlCueName | null> = {
   wing: "wing",
   down: "down",
   revive: "revive",
-  bonus: "clean"
+  bonus: "clean",
+  // The back room's events (brawl-crew-spec.md §5), on the street's own cues until it has its
+  // own: lifting him is the revive, a staff goose shrugs like a helmet and falls like a goose, and
+  // being tugged off her back sounds like going down. A bill leaving waits for its till.
+  lift: "revive",
+  putDown: null,
+  tug: "down",
+  grab: null,
+  shrug: "clank",
+  shoo: "ko",
+  bill: null
 };
 
 const OUTCOME_CUES = { cleared: "handoff", wipe: "bay", timeout: "bell" } as const;

@@ -4,9 +4,15 @@ oneLiner: The last block of a BRAWL turn goes indoors: the crew fights through C
 confidence: sketch
 ---
 
+> **Superseded for what is decided and built by [brawl-crew-spec.md](../brawl-crew-spec.md) §5
+> (2026-11-20).** Brad played the rebuilt drag-back and passed it ("its good"), and the rules are
+> in the crew sim and drawn on the street; the lab named below is deleted (it is in the history at
+> commit `c93dcccc`). This file stays as the reasoning: the references, the options not picked, the
+> principles check. Where the two disagree, the spec is right.
+
 An expansion of a shipped game, not a new one: the first concrete candidate for
 [brawl-crew-spec.md](../brawl-crew-spec.md) §4.6 ("what expand it a lot adds"). Investigated
-2026-11-17. Nothing of the game is built. The throwaway prototype of §7
+2026-11-17. Nothing of the game was built when this was written. The throwaway prototype of §7
 (`/dev/lab/brawl-back-room`) was built the same day and **Brad played it on 2026-11-18: "decent"**,
 with four calls that are recorded below. Decisions are marked the way the crew spec marks them:
 **(Brad)** is a call he made on a question card on 2026-11-17 or after playing the prototype on
@@ -480,9 +486,10 @@ Brad's:
 - ~~Carry, herd, or both?~~ Carry (2026-11-18).
 - ~~Is "a peck puts him down" inside the two-verb rule?~~ Yes (2026-11-18).
 - ~~The clock: 120 s when every other block is 90?~~ Yes (2026-11-18).
-- **From the play-test:** the drag-back barely happened. It has been rebuilt as the staff's own
-  geese and bites against scripts (§3, §7). Does it read, and is "a few" or "a lot" the pace, when
-  a person plays it?
+- ~~**From the play-test:** the drag-back barely happened. It has been rebuilt as the staff's own
+  geese and bites against scripts (§3, §7). Does it read, when a person plays it?~~ Yes
+  (2026-11-20: "its good"). He was not asked which pace; "a few" is the lab's default and is
+  what the sim builds.
 - If the staff stay as their own figures: are they worth anything, and does the wave meter show
   them?
 - The back room itself: where it is off the floor and what is in it. None of the references shows

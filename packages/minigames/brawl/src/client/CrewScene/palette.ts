@@ -1,4 +1,5 @@
 import type {
+  CrossoversPalette,
   QueensHotelPalette,
   SouldiersSkateShopPalette,
   SpiritCatcherPalette,
@@ -46,8 +47,50 @@ export const brawlNight = {
   post: "var(--bn-post)",
   moon: "var(--bn-moon)",
   star: "var(--bn-star)",
-  shadow: "var(--bn-shadow)"
+  shadow: "var(--bn-shadow)",
+  room: "var(--bn-room)",
+  roomDark: "var(--bn-room-dark)",
+  roomLit: "var(--bn-room-lit)",
+  tube: "var(--bn-tube)",
+  tubeGlow: "var(--bn-tube-glow)",
+  rope: "var(--bn-rope)",
+  ropeGlow: "var(--bn-rope-glow)",
+  felt: "var(--bn-felt)",
+  slate: "var(--bn-slate)",
+  bead: "var(--bn-bead)",
+  blush: "var(--bn-blush)",
+  velvet: "var(--bn-velvet)",
+  velvetDark: "var(--bn-velvet-dark)",
+  cab: "var(--bn-cab)",
+  cabInk: "var(--bn-cab-ink)",
+  brick: "var(--bn-brick)",
+  brickDark: "var(--bn-brick-dark)",
+  fascia: "var(--bn-fascia)",
+  cedar: "var(--bn-cedar)",
+  cedarLit: "var(--bn-cedar-lit)",
+  block: "var(--bn-block)",
+  blockDark: "var(--bn-block-dark)",
+  concrete: "var(--bn-concrete)",
+  pine: "var(--bn-pine)",
+  pineDark: "var(--bn-pine-dark)",
+  brass: "var(--bn-brass)",
+  screen: "var(--bn-screen)",
+  neon: "var(--bn-neon)",
+  neonGlow: "var(--bn-neon-glow)"
 } as const;
+
+/** Crossover's from the front lot at night: dark brick, lit doors, and the pole sign in its own paint. */
+export const NIGHT_CROSSOVERS: CrossoversPalette = {
+  brick: brawlNight.brick,
+  brickDark: brawlNight.brickDark,
+  trim: brawlNight.trim,
+  pane: brawlNight.pane,
+  signRed: brawlNight.velvet,
+  signYellow: brawlNight.sign,
+  signLetter: brawlNight.lamp,
+  signInk: brawlNight.roomDark,
+  signBoard: brawlNight.chalk
+};
 
 /** Dunlop's fronts across the road, lit from inside: dark brick, warm panes, red awnings. */
 export const NIGHT_STOREFRONTS: StorefrontsPalette = {

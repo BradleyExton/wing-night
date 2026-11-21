@@ -131,11 +131,11 @@ test("brawl sandbox skips a block and puts the turn back on block one from the t
   await expect(page.locator("[data-brawl-street-mode]")).toHaveAttribute("data-brawl-street-mode", "pad");
 
   await page.getByRole("button", { name: /skip block/i }).click();
-  await expect(page.getByText("Block 2 of 2").first()).toBeVisible();
+  await expect(page.getByText("Block 2 of 3").first()).toBeVisible();
   await expect(startButton(page)).toBeVisible();
 
   await page.getByRole("button", { name: /reset turn/i }).click();
-  await expect(page.getByText("Block 1 of 2").first()).toBeVisible();
+  await expect(page.getByText("Block 1 of 3").first()).toBeVisible();
   await expect(hostScene(page).locator("[data-brawl-hen]")).toHaveCount(0);
 });
 
@@ -224,7 +224,9 @@ test("brawl sandbox carries a hen who is out of hearts to the bay, then names he
   await expect(displayScene(page)).toHaveAttribute("data-brawl-beat", "done", { timeout: 10_000 });
   await expect(page.locator("[data-brawl-result]")).toHaveCount(0);
 
-  // The last block is forgiven: the turn is over, and the card names who the geese carried.
+  // The blocks after it are forgiven: the turn is over, and the card names who the geese carried.
+  await page.getByRole("button", { name: /skip block/i }).click();
+  await expect(page.getByText("Block 3 of 3").first()).toBeVisible();
   await page.getByRole("button", { name: /skip block/i }).click();
 
   const result = page.locator("[data-brawl-display-arena] [data-brawl-result='finished']");
@@ -234,3 +236,63 @@ test("brawl sandbox carries a hen who is out of hearts to the bay, then names he
   // The tablet's readout carries the same names beside the running totals.
   await expect(page.locator("[data-brawl-awards]")).toHaveCount(2);
 });
+
+test("brawl sandbox ends the turn at Crossover's: the room, the sleeper on the couch under two dancers, and his wallet on the wall", async ({ page }) => {
+  await openStreet(page);
+
+  // The sandbox's fixture names a sleeper who is on nobody's team, so this team's last block is
+  // the back room (docs/minigames/brawl-crew-spec.md §5).
+  await page.getByRole("button", { name: /skip block/i }).click();
+  await expect(displayScene(page)).toHaveAttribute("data-brawl-setting", "waterfront");
+  await page.getByRole("button", { name: /skip block/i }).click();
+
+  for (const scene of [hostScene(page), displayScene(page)]) {
+    await expect(scene).toHaveAttribute("data-brawl-setting", "backRoom");
+    await expect(scene.locator("[data-brawl-street='backRoom']")).toHaveCount(1);
+    await expect(scene.locator("[data-brawl-hazard='pool']")).toHaveCount(1);
+    await expect(scene.locator("[data-brawl-couch]")).toHaveCount(1);
+    await expect(scene.locator("[data-brawl-cab]")).toHaveCount(1);
+    await expect(scene.locator("[data-brawl-room]")).toHaveCount(4);
+  }
+
+  // No wallet until the room is being fought: the clock has not started.
+  await expect(page.locator("[data-brawl-wallet]")).toHaveCount(0);
+
+  await startButton(page).click();
+
+  // He is on the couch, a window and a half up the room, under his own name, with the house's two
+  // dancers on him; nobody has come for him, and the wall says what the block is for.
+  const sleeper = displayScene(page).locator("[data-brawl-sleeper]").first();
+
+  await expect(sleeper).toHaveAttribute("data-brawl-sleeper", "couch");
+  await expect.poll(() => readNumber(sleeper, "data-brawl-x")).toBe(292);
+  await expect(displayScene(page).locator("[data-brawl-sleeper-tag]")).toHaveText(/the regular · zzz/i);
+  await expect(displayScene(page).locator("[data-brawl-staff-kind='dancer'][data-brawl-staff-state='couch']")).toHaveCount(2);
+  await expect(displayScene(page).locator("[data-brawl-staff-kind='staff']")).toHaveCount(0);
+  await expect(page.locator("[data-brawl-status]")).toHaveText(/get him out the back/i);
+
+  const wallet = page.locator("[data-brawl-display-arena] [data-brawl-wallet]");
+
+  await expect(wallet).toHaveAttribute("data-brawl-wallet", "8");
+  await expect(wallet.locator("[data-brawl-bill][data-state='left']")).toHaveCount(8);
+  await expect(wallet).toContainText("$160");
+  await expect(page.locator("[data-brawl-street-mode] [data-brawl-wallet]")).toHaveCount(0);
+});
+
+test("brawl sandbox walks the tablet's hen from a keyboard", async ({ page }) => {
+  await openStreet(page);
+  await startButton(page).click();
+
+  const hen = hostScene(page).locator('[data-brawl-hen="0"]');
+  const startX = await readNumber(hen, "data-brawl-x");
+
+  await page.keyboard.down("KeyD");
+  await expect.poll(() => readNumber(hen, "data-brawl-x"), { timeout: 10_000 }).toBeGreaterThan(startX + 8);
+  await page.keyboard.up("KeyD");
+
+  // Space is the right thumb: her beak comes out.
+  await page.keyboard.down("Space");
+  await expect(hen).toHaveAttribute("data-brawl-pose", "peck", { timeout: 10_000 });
+  await page.keyboard.up("Space");
+});
+

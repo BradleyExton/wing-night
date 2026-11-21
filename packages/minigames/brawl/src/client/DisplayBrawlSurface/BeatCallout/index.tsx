@@ -21,11 +21,16 @@ type BeatCalloutProps = {
  * the pavement on a dark pool, because every beat ends on the hens and the words must not take
  * them.
  */
-export const BeatCallout = ({ outcome, setting, next, nextOnTablet }: BeatCalloutProps): JSX.Element => (
+export const BeatCallout = ({ outcome, setting, next, nextOnTablet }: BeatCalloutProps): JSX.Element => {
+  const isRoom = setting === "backRoom";
+  const isLastClear = next === null && outcome === "cleared" && !isRoom;
+  const line = isRoom ? beatCalloutCopy.roomLine[outcome] : beatCalloutCopy.line[outcome];
+
+  return (
   <div className={styles.overlay} data-brawl-beat-callout={outcome}>
-    <span className={styles.lead}>{next === null && outcome === "cleared" ? beatCalloutCopy.lastLead : beatCalloutCopy.lead[outcome](beatCalloutCopy.setting[setting])}</span>
+    <span className={styles.lead}>{isLastClear ? beatCalloutCopy.lastLead : beatCalloutCopy.lead[outcome](beatCalloutCopy.setting[setting])}</span>
     <p className={outcome === "wipe" ? styles.lineBay : styles.line} data-brawl-beat-line={outcome}>
-      {next === null && outcome === "cleared" ? beatCalloutCopy.lastLine : beatCalloutCopy.line[outcome]}
+      {isLastClear ? beatCalloutCopy.lastLine : line}
     </p>
     {next !== null && (
       <span className={styles.next} data-brawl-beat-next>
@@ -33,4 +38,5 @@ export const BeatCallout = ({ outcome, setting, next, nextOnTablet }: BeatCallou
       </span>
     )}
   </div>
-);
+  );
+};

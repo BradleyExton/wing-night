@@ -3,13 +3,24 @@ import test from "node:test";
 
 import { BRAWL_CREW_WORLD } from "@wingnight/shared";
 
-import { STREET_BANDS, resolveBrawlSetting, resolveGlints, resolveGroundY, resolveStops, resolveStreetExtent } from "./index.js";
+import { STREET_BANDS, isBackRoomBlock, resolveBrawlSetting, resolveGlints, resolveGroundY, resolveStops, resolveStreetExtent } from "./index.js";
 
 test("does put block one on Dunlop, two on the waterfront and the rest on the beach", () => {
   assert.equal(resolveBrawlSetting(0), "dunlop");
   assert.equal(resolveBrawlSetting(1), "waterfront");
   assert.equal(resolveBrawlSetting(2), "beach");
   assert.equal(resolveBrawlSetting(5), "beach");
+});
+
+test("does put a turn's last block at Crossover's when the turn was dealt the back room, whichever index it is", () => {
+  assert.equal(resolveBrawlSetting(2, true), "backRoom");
+  assert.equal(resolveBrawlSetting(0, true), "backRoom");
+  assert.equal(resolveBrawlSetting(2, false), "beach");
+
+  assert.equal(isBackRoomBlock({ finale: "backRoom", blocksPerTurn: 3 }, 2), true);
+  assert.equal(isBackRoomBlock({ finale: "backRoom", blocksPerTurn: 3 }, 1), false);
+  assert.equal(isBackRoomBlock({ finale: "beach", blocksPerTurn: 3 }, 2), false);
+  assert.equal(isBackRoomBlock({ blocksPerTurn: 3 }, 2), false, "a view from before the finale was dealt is the beach");
 });
 
 test("does draw the street past both ends of the block", () => {

@@ -131,19 +131,116 @@ export type BrawlCrewBlock = {
   standingCap: number;
   /** The boss's hp for this crew. */
   bossHp: number;
+  /** The block's own clock: the bell rings at this tick. Ninety seconds on the street, the finale's own in the back room. */
+  clockTicks: number;
+  /** The back room's furniture when this block is that finale, or null on a block of street. */
+  backRoom: BrawlCrewBackRoom | null;
   /**
    * Everything the block can bank: every goon's worth, a clean-wave bonus for every hen in every
-   * wave, and three hearts' worth for every hen at the clear. The team is scored against this.
+   * wave, and three hearts' worth for every hen at the clear — and, in the back room, the whole
+   * wallet. The team is scored against this.
    */
   total: number;
 };
 
-/** What picks a block: the course's seed and length, which block, and how many hens are on it. */
+/**
+ * The level a turn ends on (docs/minigames/brawl-crew-spec.md §5). `beach` is the street's own
+ * last block; `backRoom` is the extraction at Crossover's. A finale furnishes the course's LAST
+ * block and no other.
+ */
+export type BrawlCrewFinaleKind = "beach" | "backRoom";
+
+/**
+ * What picks a block: the course's seed and length, which block, how many hens are on it, and
+ * which finale the course ends on (the beach when it does not say).
+ */
 export type BrawlCrewCourse = {
   seed: number;
   blocks?: number;
   block?: number;
   crew?: number;
+  finale?: BrawlCrewFinaleKind;
+};
+
+/**
+ * The back room, furnished for a crew: where the sleeper lies when the block starts, what his
+ * wallet holds, and how hard the staff come for him. All of it a rule of the crew's size; the seed
+ * deals none of it.
+ */
+export type BrawlCrewBackRoom = {
+  couchX: number;
+  couchZ: number;
+  /** Bills in the wallet when the block starts. */
+  bills: number;
+  /** How many of the staff may be out for him at once, and the ticks between one coming out and the next. */
+  staffOut: number;
+  staffEveryTicks: number;
+};
+
+/**
+ * The body the finale is about. On the couch until a hen has stood over him as long as a revive
+ * takes; then on her back until she pecks, is hit or tugged, or goes down; then on the floor where
+ * she stood, for the staff to drag back and anybody to lift again.
+ */
+export type BrawlCrewSleeper = {
+  x: number;
+  z: number;
+  /** The slot of the hen who has him, or null while he is on the couch or the floor. */
+  carrier: number | null;
+  /** The tick a hen started standing over him, and who; null while nobody is. */
+  liftSinceTick: number | null;
+  lifter: number | null;
+  /** The tick the crew first lifted him: nobody comes for him before it. */
+  movedTick: number | null;
+  /** Whether any of the staff has hold of him this tick. */
+  isDragged: boolean;
+};
+
+export type BrawlCrewStaffKind = "dancer" | "staff";
+
+/**
+ * One of the staff, out of the back room to put him back. Not a goon: the wave does not wait for
+ * it, it hurts nobody, nothing shoves it and it is worth nothing. It runs to him — to an arm's
+ * length behind him on the floor, where it takes hold and pulls, or onto the heels of the hen
+ * carrying him, where it tugs.
+ */
+export type BrawlCrewStaff = {
+  id: number;
+  /**
+   * Who it is. The first out for him are the house's own dancers, who were on the couch with him
+   * and get up off it together; every one after is one of the staff, in from behind. The rules
+   * are the same for both: only where they start, and what a screen draws, differ.
+   */
+  kind: BrawlCrewStaffKind;
+  x: number;
+  z: number;
+  facing: -1 | 1;
+  /** It has hold of him and is pulling. */
+  hasHim: boolean;
+  /** Pecks it will still shrug off while it has him. One on its way has no grip at all. */
+  grip: number;
+  /** The tick it reached the hen carrying him and began to tug, or null. */
+  grabSinceTick: number | null;
+  /** The tick it was put down, or null while it stands. */
+  koTick: number | null;
+};
+
+/** What one hen did about him over the block, for the turn's awards. `carried` is distance toward the door. */
+export type BrawlCrewBackRoomTally = { lifts: number; drops: number; carried: number; staff: number };
+
+/** The back room's part of a frame: him, whoever is out for him, and what is left in his wallet. */
+export type BrawlCrewBackRoomFrame = {
+  sleeper: BrawlCrewSleeper;
+  staff: BrawlCrewStaff[];
+  /** How many of the staff have come out so far (the next one's id), and the tick the next may. */
+  staffSent: number;
+  nextStaffTick: number;
+  /** Bills still in the wallet: a function of the tick, kept here so a screen need not know the rule. */
+  billsLeft: number;
+  /** How far the staff have dragged him back, all told. */
+  draggedBack: number;
+  /** One per hen, by slot. */
+  tallies: BrawlCrewBackRoomTally[];
 };
 
 /** A wing on the pavement, on the line the goon that dropped it fell on. */
@@ -151,7 +248,7 @@ export type BrawlCrewPickup = { x: number; z: number; untilTick: number };
 
 /**
  * Something that happened at one tick, for a screen to flinch, ring or count at the right moment.
- * `hen` is a slot, `spawnIndex` a goon. The frame keeps only the last `eventWindowTicks` of them:
+ * The frame keeps only the last `eventWindowTicks` of them:
  * it is sent whole and often, so it cannot grow with the block.
  */
 export type BrawlCrewEventKind =
@@ -165,11 +262,26 @@ export type BrawlCrewEventKind =
   | "wing"
   | "down"
   | "revive"
-  | "bonus";
+  | "bonus"
+  /** The back room's: he is on `hen`'s back; he is off it (her peck, a hit, a fall); the staff tugged him off it. */
+  | "lift"
+  | "putDown"
+  | "tug"
+  /** One of the staff took hold of him on the floor; shrugged a peck off; was put down by `hen`. */
+  | "grab"
+  | "shrug"
+  | "shoo"
+  /** A bill left his wallet. */
+  | "bill";
 
-export type BrawlCrewEvent = { tick: number; kind: BrawlCrewEventKind; hen?: number; spawnIndex?: number };
+/** `hen` is a slot, `spawnIndex` a goon, `staff` the id of one of the back room's staff. */
+export type BrawlCrewEvent = { tick: number; kind: BrawlCrewEventKind; hen?: number; spawnIndex?: number; staff?: number };
 
-/** `wipe` is every hen down at once: the geese carry the crew to the bay. `timeout` is the block's cap. */
+/**
+ * `wipe` is every hen down at once: the geese carry the crew to the bay. `timeout` is the block's
+ * clock. In the back room `cleared` is HIM over the line on a hen's back, and `timeout` is his
+ * wallet empty.
+ */
 export type BrawlCrewOutcome = "cleared" | "wipe" | "timeout";
 
 /** Everything the sim knows at one tick. `outcome` is set on the terminal frame and never cleared. */
@@ -190,4 +302,6 @@ export type BrawlCrewFrame = {
   banked: number;
   events: BrawlCrewEvent[];
   outcome: BrawlCrewOutcome | null;
+  /** The sleeper, the staff and the wallet when the block is the back room; null on the street. */
+  backRoom: BrawlCrewBackRoomFrame | null;
 };

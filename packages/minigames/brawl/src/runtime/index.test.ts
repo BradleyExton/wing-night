@@ -5,6 +5,7 @@ import {
   BRAWL_CREW_WORLD,
   advanceBrawlCrew,
   brawlCrewBrawler,
+  brawlCrewRescuer,
   resolveBrawlCrewBlock,
   resolveBrawlCrewBotInputs,
   resolveBrawlCrewCourseTotal,
@@ -38,16 +39,22 @@ const T0 = 1_800_000_000_000;
 const atTick = (startedAtMs: number, tick: number): number => startedAtMs + Math.ceil((tick * 1000) / 60);
 
 const initialize = (
-  options: { roundMemory?: SerializableValue | null; pendingPointsByTeamId?: Record<string, number>; teams?: Team[] } = {}
+  options: {
+    roundMemory?: SerializableValue | null;
+    pendingPointsByTeamId?: Record<string, number>;
+    teams?: Team[];
+    rules?: SerializableValue;
+    activeRoundTeamId?: string;
+  } = {}
 ): SerializableValue => {
   const state = brawlRuntimePlugin.initialize({
     teamIds: ["team-a", "team-b"],
     players: PLAYERS,
     teams: options.teams ?? TEAMS,
-    activeRoundTeamId: "team-a",
+    activeRoundTeamId: options.activeRoundTeamId ?? "team-a",
     pointsMax: POINTS_MAX,
     pendingPointsByTeamId: options.pendingPointsByTeamId ?? { "team-a": 0, "team-b": 0 },
-    rules: RULES,
+    rules: options.rules ?? RULES,
     content: null,
     roundMemory: options.roundMemory ?? null
   });
@@ -141,7 +148,12 @@ const fight = (state: SerializableValue, bot: BrawlCrewBot): { state: Serializab
 
     assert.ok(block.frame !== null && block.crewSize !== null && block.startedAtMs !== null);
 
-    const layout = resolveBrawlCrewBlock({ ...{ seed: RULES.courseSeed, blocks: RULES.blocksPerTurn }, block: index, crew: block.crewSize });
+    const layout = resolveBrawlCrewBlock({
+      ...{ seed: RULES.courseSeed, blocks: RULES.blocksPerTurn },
+      block: index,
+      crew: block.crewSize,
+      finale: hostView(next).finale
+    });
     const thumbs = resolveBrawlCrewBotInputs(block.frame, layout, Array.from({ length: block.crewSize }, () => bot));
 
     at = atTick(block.startedAtMs, block.frame.tick + 1);
@@ -490,7 +502,7 @@ test("does keep a turn's state its own game's and serialisable through a whole b
 
 test("does read the block count and the seed from the rules, and load a pack still carrying the relay's heart price", () => {
   assert.deepEqual(resolveBrawlRules(null), DEFAULT_BRAWL_RULES);
-  assert.deepEqual(resolveBrawlRules({ blocksPerTurn: 5, courseSeed: -7 }), { blocksPerTurn: 5, courseSeed: -7 });
+  assert.deepEqual(resolveBrawlRules({ blocksPerTurn: 5, courseSeed: -7 }), { blocksPerTurn: 5, courseSeed: -7, sleeper: null });
   assert.deepEqual(resolveBrawlRules({ blocksPerTurn: 0, courseSeed: 1.5 }), DEFAULT_BRAWL_RULES);
   assert.equal(isBrawlRules({ blocksPerTurn: 3, courseSeed: 20261001, heartPrice: 3 }), true);
   assert.equal(isBrawlRules({ blocksPerTurn: 0 }), false);
@@ -505,3 +517,119 @@ test("does score the share of the street the team banked, to the point", () => {
   assert.equal(resolveBrawlPoints(5, 0, 15), 15);
   assert.equal(resolveBrawlPoints(120, 100, 15), 15);
 });
+
+test("does read the sleeper from the rules as a player id, a name and a head, and refuse one who is nobody", () => {
+  assert.equal(resolveBrawlRules(RULES).sleeper, null);
+  assert.deepEqual(resolveBrawlRules({ sleeper: { playerId: "p9" } }).sleeper, { playerId: "p9", name: null, avatarSrc: null });
+  assert.deepEqual(resolveBrawlRules({ sleeper: { name: " The Regular ", avatarSrc: "avatars/regular.png" } }).sleeper, {
+    playerId: null,
+    name: "The Regular",
+    avatarSrc: "avatars/regular.png"
+  });
+  assert.equal(resolveBrawlRules({ sleeper: { avatarSrc: "avatars/regular.png" } }).sleeper, null);
+
+  assert.equal(isBrawlRules({ sleeper: null }), true);
+  assert.equal(isBrawlRules({ sleeper: { playerId: "p9" } }), true);
+  assert.equal(isBrawlRules({ sleeper: { name: "The Regular", avatarSrc: null } }), true);
+  assert.equal(isBrawlRules({ sleeper: {} }), false);
+  assert.equal(isBrawlRules({ sleeper: { name: "" } }), false);
+  assert.equal(isBrawlRules({ sleeper: { name: "The Regular", avatarSrc: 7 } }), false);
+  assert.equal(isBrawlRules({ sleeper: "The Regular" }), false);
+});
+
+test("does end every team's turn on the beach when the pack names nobody", () => {
+  const view = hostView(initialize());
+
+  assert.equal(view.finale, "beach");
+  assert.equal(view.sleeper, null);
+  assert.equal(view.total, resolveBrawlCrewCourseTotal({ seed: RULES.courseSeed, blocks: 2, crew: 1 }));
+});
+
+test("does deal the back room to a team the sleeper is not on, and the beach to his own", () => {
+  const rules = { ...RULES, sleeper: { playerId: "p9" } };
+  const rescuers = hostView(initialize({ rules }));
+  const own = hostView(initialize({ rules, activeRoundTeamId: "team-b" }));
+
+  assert.equal(rescuers.finale, "backRoom");
+  assert.deepEqual(rescuers.sleeper, { playerId: "p9", name: "Rival", avatarSrc: null, teamId: "team-b", genre: null, outfit: null });
+  assert.equal(
+    rescuers.total,
+    resolveBrawlCrewCourseTotal({ seed: RULES.courseSeed, blocks: 2, crew: 1, finale: "backRoom" }),
+    "the wallet is in what the team is marked out of, from the first screen"
+  );
+
+  assert.equal(own.finale, "beach");
+  assert.deepEqual(own.sleeper, rescuers.sleeper, "his own team is still told who is asleep, and so why they get the beach");
+  assert.equal(own.total, resolveBrawlCrewCourseTotal({ seed: RULES.courseSeed, blocks: 2, crew: 1 }));
+});
+
+test("does deal the back room to every team when the sleeper is named but is not on tonight's roster", () => {
+  const named = { ...RULES, sleeper: { name: "The Regular", avatarSrc: "avatars/regular.png" } };
+  const stranger = { ...RULES, sleeper: { playerId: "p404", name: "The Regular" } };
+
+  for (const activeRoundTeamId of ["team-a", "team-b"]) {
+    const view = hostView(initialize({ rules: named, activeRoundTeamId }));
+
+    assert.equal(view.finale, "backRoom");
+    assert.deepEqual(view.sleeper, { playerId: null, name: "The Regular", avatarSrc: "avatars/regular.png", teamId: null, genre: null, outfit: null });
+  }
+
+  assert.equal(hostView(initialize({ rules: stranger })).finale, "backRoom");
+  assert.equal(hostView(initialize({ rules: stranger })).sleeper?.playerId, null);
+});
+
+test("does deal no back room when the rules give only an id that nobody has tonight", () => {
+  const view = hostView(initialize({ rules: { ...RULES, sleeper: { playerId: "p404" } } }));
+
+  assert.equal(view.finale, "beach");
+  assert.equal(view.sleeper, null);
+});
+
+test("does call him by the pack's name and head when it gives them for somebody on the roster", () => {
+  const view = hostView(initialize({ rules: { ...RULES, sleeper: { playerId: "p9", name: "The Sleeper", avatarSrc: "avatars/asleep.png" } } }));
+
+  assert.equal(view.sleeper?.name, "The Sleeper");
+  assert.equal(view.sleeper?.avatarSrc, "avatars/asleep.png");
+  assert.equal(view.sleeper?.teamId, "team-b");
+});
+
+test("does fight the back room as the turn's last block, bank his wallet and put the carrying on each player's card", () => {
+  const rules = { ...RULES, sleeper: { playerId: "p9" } };
+  const first = fight(startWith(initialize({ rules }), ["p1", "p2"]), brawlCrewBrawler);
+
+  assert.equal(frameOf(first.state, 0).backRoom, null, "the first block is still street");
+
+  const started = send(first.state, "walk", { actor: "p2", payload: { dir: 1 }, at: first.endedAt + BRAWL_READY_HOLD_MS });
+
+  assert.ok(frameOf(started).backRoom !== null, "the last block is the room");
+
+  const second = fight(started, brawlCrewRescuer);
+  const view = hostView(second.state);
+  const room = view.blocks[1];
+  const layout = resolveBrawlCrewBlock({ seed: RULES.courseSeed, blocks: 2, block: 1, crew: 2, finale: "backRoom" });
+  const stats = Object.values(view.turnStats ?? {});
+
+  assert.equal(view.phase, "finished");
+  assert.equal(room?.outcome, "cleared");
+  assert.equal(room?.total, layout.total);
+  assert.ok((room?.banked ?? 0) > layout.total - 8 * 2 - 6, `the room banked ${room?.banked} of ${layout.total}`);
+  assert.equal(room?.frame?.backRoom?.sleeper.carrier === null, false, "he left on somebody's back");
+  assert.equal(view.total, resolveBrawlCrewCourseTotal({ seed: RULES.courseSeed, blocks: 2, crew: 2, finale: "backRoom" }));
+  assert.equal(view.points, resolveBrawlPoints(view.banked, view.total, POINTS_MAX));
+  assert.deepEqual(Object.keys(view.turnStats ?? {}).sort(), ["p1", "p2"]);
+  assert.ok(stats.reduce((total, own) => total + own.lifts, 0) >= 1);
+  assert.ok(stats.reduce((total, own) => total + own.carried, 0) > 200, "carried from the couch to the cab");
+  assert.ok(stats.every((own) => Number.isInteger(own.carried)));
+  assert.deepEqual(memoryBestTurn(second.state), { teamId: "team-a", teamName: "Team A", banked: view.banked, total: view.total });
+  assert.deepEqual(JSON.parse(JSON.stringify(second.state)), second.state);
+});
+
+test("does put noughts for the back room on a card from a turn that ended on the beach", () => {
+  const first = fight(startWith(initialize(), ["p1"]), brawlCrewBrawler);
+  const second = fight(send(first.state, "walk", { actor: "p1", payload: { dir: 1 }, at: first.endedAt + BRAWL_READY_HOLD_MS }), brawlCrewBrawler);
+  const own = hostView(second.state).turnStats?.p1;
+
+  assert.ok(own !== undefined);
+  assert.deepEqual({ lifts: own.lifts, drops: own.drops, carried: own.carried, staff: own.staff }, { lifts: 0, drops: 0, carried: 0, staff: 0 });
+});
+

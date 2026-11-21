@@ -41,7 +41,10 @@ export const Sky = memo(({ setting }: { setting: BrawlSetting }): JSX.Element =>
     <circle cx={MOON.x} cy={MOON.y} r={MOON.r * 1.6} fill={brawlNight.lampGlow} />
     <circle cx={MOON.x} cy={MOON.y} r={MOON.r} fill={brawlNight.moon} />
     <circle cx={MOON.x + 1.8} cy={MOON.y - 1} r={MOON.r * 0.85} fill={brawlNight.townDark} opacity={0.25} />
-    {setting === "dunlop" ? (
+    {setting === "backRoom" ? (
+      // Out by the highway there is no downtown and no bay: a treeline, and the dark.
+      <path d={farShorePath()} fill={brawlNight.town} transform={`translate(0 ${STREET_BANDS.farKerbY - STREET_BANDS.horizonY})`} />
+    ) : setting === "dunlop" ? (
       [-72, 0, 74, 146, 220, 292, 366, 438].map((x) => (
         <g key={x} transform={`translate(${x} ${STREET_BANDS.farKerbY - 12}) scale(1.3)`}>
           <TownCluster x={0} baseY={0} palette={NIGHT_TOWN} />

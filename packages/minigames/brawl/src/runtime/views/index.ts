@@ -1,10 +1,10 @@
 import type {
   BrawlBestTurn,
-  BrawlCrewHenStats,
   BrawlMinigameBlock,
   BrawlMinigameDisplayView,
   BrawlMinigameHostView,
-  BrawlPhase
+  BrawlPhase,
+  BrawlTurnStats
 } from "@wingnight/shared";
 
 import { resolveBrawlBanked, resolveBrawlTotal } from "../scoring/index.js";
@@ -33,16 +33,19 @@ const resolvePoints = (state: BrawlRuntimeState): number | null => {
   return Math.max(0, (state.pendingPointsByTeamId[state.activeTurnTeamId] ?? 0) - state.turnStartPoints);
 };
 
+const NO_STATS: BrawlTurnStats = { goons: 0, worth: 0, hits: 0, downs: 0, revives: 0, lifts: 0, drops: 0, carried: 0, staff: 0 };
+
 /**
  * What each player did over the turn, by player id, once it is over: every block's own numbers
- * summed. A hen with nobody behind her (the house hen) is on no card.
+ * summed, the back room's beside the street's. A hen with nobody behind her (the house hen) is on
+ * no card.
  */
-export const resolveTurnStats = (state: BrawlRuntimeState): Record<string, BrawlCrewHenStats> | null => {
+export const resolveTurnStats = (state: BrawlRuntimeState): Record<string, BrawlTurnStats> | null => {
   if (resolveBrawlPhase(state) !== "finished") {
     return null;
   }
 
-  const stats: Record<string, BrawlCrewHenStats> = {};
+  const stats: Record<string, BrawlTurnStats> = {};
 
   for (const block of state.blocks) {
     for (const member of block.crew) {
@@ -53,14 +56,20 @@ export const resolveTurnStats = (state: BrawlRuntimeState): Record<string, Brawl
         continue;
       }
 
-      const sum = stats[playerId] ?? { goons: 0, worth: 0, hits: 0, downs: 0, revives: 0 };
+      const sum = stats[playerId] ?? NO_STATS;
+      const room = block.tallies?.[member.slot];
 
       stats[playerId] = {
         goons: sum.goons + own.goons,
         worth: sum.worth + own.worth,
         hits: sum.hits + own.hits,
         downs: sum.downs + own.downs,
-        revives: sum.revives + own.revives
+        revives: sum.revives + own.revives,
+        lifts: sum.lifts + (room?.lifts ?? 0),
+        drops: sum.drops + (room?.drops ?? 0),
+        // The sim adds fractions of a step; the card counts whole units.
+        carried: sum.carried + Math.round(room?.carried ?? 0),
+        staff: sum.staff + (room?.staff ?? 0)
       };
     }
   }
@@ -103,6 +112,8 @@ const toBrawlViewFields = (state: BrawlRuntimeState) => {
     blockIndex: state.blockIndex,
     blocksPerTurn: state.blocksPerTurn,
     courseSeed: state.courseSeed,
+    finale: state.finale,
+    sleeper: state.sleeper === null ? null : { ...state.sleeper },
     roster: state.roster.map((figure) => ({ ...figure })),
     blocks: state.blocks.map((block) => toViewBlock(block, state.blockIndex)),
     banked: resolveBrawlBanked(state.blocks),

@@ -6,4 +6,5 @@ export { Hazard } from "./Hazard/index.js";
 export { Railing } from "./Railing/index.js";
 export { BayEdge } from "./BayEdge/index.js";
 export { Plinth } from "./Plinth/index.js";
+export { PoolTables } from "./PoolTables/index.js";
 export type { BrawlNightPalette } from "./nightPalette/index.js";

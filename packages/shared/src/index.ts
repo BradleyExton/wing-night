@@ -268,6 +268,8 @@ export type {
   BrawlMinigameViewFields,
   BrawlPhase,
   BrawlPlayerFigure,
+  BrawlSleeperFigure,
+  BrawlTurnStats,
   MountClimbStatus,
   MountMinigameClimb,
   MountMinigameClimbResult,

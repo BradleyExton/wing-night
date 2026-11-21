@@ -29,6 +29,8 @@ export const displayBrawlSurfaceCopy = {
     outcome === null ? "Next block — first thumb starts it" : `${OUTCOME_LINES[outcome]} First thumb starts the next block.`,
   // The one verb line, under the street for the whole fight (principles §11, 15).
   verbs: "Left thumb walks · right thumb pecks · stand over a fallen friend",
+  // The back room's, in its place for that block: one line and two clauses is the limit.
+  roomVerbs: "Get him out the back before his money's gone · stand over him to lift him · a peck puts him down",
   finishedPrompt: "That's the team's street.",
   finishedTitle: (banked: number, total: number): string => (banked >= total ? "Clean streets!" : "Off the street"),
   finishedBlurb: (banked: number, total: number): string => `${banked} of ${total} worth`,

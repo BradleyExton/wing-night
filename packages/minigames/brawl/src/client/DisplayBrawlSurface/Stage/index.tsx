@@ -4,7 +4,7 @@ import { BRAWL_CREW_WORLD, CONTESTANT_CONTROLLERS, type BrawlCrewFrame, type Bra
 import { NeonMarquee, ResultPlaque } from "@wingnight/surface";
 
 import { BEAT_MS } from "../../beats/index.js";
-import { resolveBrawlSetting } from "../../CrewScene/Backdrop/index.js";
+import { isBackRoomBlock, resolveBrawlSetting } from "../../CrewScene/Backdrop/index.js";
 import { CrewScene } from "../../CrewScene/index.js";
 import { resolveLiveBanked, resolveShownBlock } from "../../shownBlock/index.js";
 import { TurnAwards } from "../../TurnAwards/index.js";
@@ -18,6 +18,7 @@ import { BeatCallout } from "../BeatCallout/index.js";
 import { CrewStrip, type CrewStripHen } from "../CrewStrip/index.js";
 import { displayBrawlSurfaceCopy } from "../copy.js";
 import { ReadyBeat } from "../ReadyBeat/index.js";
+import { Wallet } from "../Wallet/index.js";
 import { WaveMeter } from "../WaveMeter/index.js";
 import * as styles from "./styles.js";
 
@@ -40,7 +41,7 @@ const resolveStatusLine = (view: BrawlMinigameDisplayView): string => {
   }
 
   if (view.phase === "running") {
-    return displayBrawlSurfaceCopy.verbs;
+    return isBackRoomBlock(view, view.blockIndex) ? displayBrawlSurfaceCopy.roomVerbs : displayBrawlSurfaceCopy.verbs;
   }
 
   if (view.blockIndex === 0) {
@@ -68,6 +69,9 @@ export const Stage = ({ view, activeTeamName, clock, clockLine, serverOrigin, ha
   const { street, layout } = useCrewFrame(shown, view);
   const drawnBanked = useStreetValue(street, (frame) => frame?.banked ?? null);
   const outcome = useStreetValue(street, (frame) => frame?.outcome ?? null);
+  // The back room's clock: null on a block of street, which has no wallet to show.
+  const bills = useStreetValue(street, (frame) => frame?.backRoom?.billsLeft ?? null);
+  const billsMax = layout?.backRoom?.bills ?? null;
   const stripSignature = useStreetValue(street, resolveStripSignature);
   const meterSignature = useStreetValue(street, (frame) => (frame === null || layout === null ? "" : resolveWaveMeterSignature(resolveWaveMeter(frame, layout))));
   const figures = useCrewFigures(shown?.crew ?? [], stripSignature === "" ? 0 : stripSignature.split("|").length, view.activeTurnTeamId, serverOrigin);
@@ -127,6 +131,7 @@ export const Stage = ({ view, activeTeamName, clock, clockLine, serverOrigin, ha
               street={street}
               layout={layout}
               crew={shown.crew}
+              sleeper={view.sleeper}
               activeTurnTeamId={view.activeTurnTeamId}
               serverOrigin={serverOrigin}
               label={displayBrawlSurfaceCopy.sceneLabel}
@@ -137,6 +142,7 @@ export const Stage = ({ view, activeTeamName, clock, clockLine, serverOrigin, ha
           <p className={styles.hint}>{displayBrawlSurfaceCopy.waitingStreetLabel}</p>
         )}
         {meter !== null && isFighting && <MemoWaveMeter meter={meter} hidden={outcome !== null} />}
+        {bills !== null && billsMax !== null && isFighting && <Wallet bills={bills} billsMax={billsMax} />}
         {isOnTheLine && shown !== null && (
           <ReadyBeat
             roster={view.roster}
@@ -149,8 +155,8 @@ export const Stage = ({ view, activeTeamName, clock, clockLine, serverOrigin, ha
         {ending !== null && shown !== null && !hasResults && (
           <BeatCallout
             outcome={ending}
-            setting={resolveBrawlSetting(shown.blockIndex)}
-            next={isFinished || next === null ? null : resolveBrawlSetting(next.blockIndex)}
+            setting={resolveBrawlSetting(shown.blockIndex, isBackRoomBlock(view, shown.blockIndex))}
+            next={isFinished || next === null ? null : resolveBrawlSetting(next.blockIndex, isBackRoomBlock(view, next.blockIndex))}
             nextOnTablet={shown.tablet}
           />
         )}

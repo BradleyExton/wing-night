@@ -33,7 +33,20 @@ const sceneNightGround =
 const sceneNightLight =
   "[--bn-water:theme(colors.surfaceAlt)] [--bn-glint:theme(colors.glowHot/45%)] [--bn-lamp:theme(colors.glowHot)] [--bn-lamp-glow:theme(colors.ember/18%)] [--bn-post:theme(colors.surface)] [--bn-moon:theme(colors.glowHot)] [--bn-star:theme(colors.glow/60%)] [--bn-shadow:theme(colors.shade/45%)]";
 
-export const frame = `relative h-full w-full overflow-hidden [container-type:size] ${sceneSky} ${sceneNightBuildings} ${sceneNightSigns} ${sceneNightTown} ${sceneNightGround} ${sceneNightLight}`;
+// Inside Crossover's (docs/minigames/brawl-crew-spec.md §5): black walls under violet tube lights
+// with a blue halo, red rope light round the stage, acid-green rails on slate felt, pink beads on
+// the back room's curtain. The same house tokens, borrowed from the team accents where the room
+// needs a hue the street never did, and MIXED where the room's own colour sits between two of
+// them — the violet of the tubes is the blue and the pink, the acid of the rails the lime and the gold.
+const sceneNightRoom =
+  "[--bn-room:theme(colors.surface)] [--bn-room-dark:theme(colors.bg)] [--bn-room-lit:theme(colors.surfaceAlt)] [--bn-tube:color-mix(in_srgb,theme(colors.teamG)_45%,theme(colors.teamH))] [--bn-tube-glow:theme(colors.teamG/16%)] [--bn-rope:theme(colors.heat)] [--bn-rope-glow:theme(colors.heat/14%)] [--bn-felt:color-mix(in_srgb,theme(colors.teamC)_62%,theme(colors.gold))] [--bn-slate:color-mix(in_srgb,theme(colors.teamG)_30%,theme(colors.surface))] [--bn-bead:theme(colors.teamH)] [--bn-blush:theme(colors.teamH/12%)] [--bn-velvet:theme(colors.danger)] [--bn-velvet-dark:theme(colors.heat/38%)] [--bn-cab:theme(colors.gold)] [--bn-cab-ink:theme(colors.bg)]";
+
+// The building itself, front and back: dark red brick under orange fascias and clipped cedars
+// out front; cream block, pine benches and a concrete slab on the patio; brass on the poles.
+const sceneNightBuilding =
+  "[--bn-brick:color-mix(in_srgb,theme(colors.heat)_26%,theme(colors.hearthGlass))] [--bn-brick-dark:color-mix(in_srgb,theme(colors.heat)_12%,theme(colors.bg))] [--bn-fascia:color-mix(in_srgb,theme(colors.primary)_55%,theme(colors.heat))] [--bn-cedar:color-mix(in_srgb,theme(colors.success)_30%,theme(colors.bg))] [--bn-cedar-lit:color-mix(in_srgb,theme(colors.success)_48%,theme(colors.surface))] [--bn-block:color-mix(in_srgb,theme(colors.mutedWarm)_70%,theme(colors.hearthGlass))] [--bn-block-dark:color-mix(in_srgb,theme(colors.mutedWarmDim)_80%,theme(colors.bg))] [--bn-concrete:color-mix(in_srgb,theme(colors.mutedWarmDim)_60%,theme(colors.surface))] [--bn-pine:color-mix(in_srgb,theme(colors.ember)_48%,theme(colors.mutedWarmDim))] [--bn-pine-dark:color-mix(in_srgb,theme(colors.ember)_22%,theme(colors.hearthGlass))] [--bn-brass:color-mix(in_srgb,theme(colors.gold)_58%,theme(colors.mutedWarmDim))] [--bn-screen:color-mix(in_srgb,theme(colors.teamG)_62%,theme(colors.text))] [--bn-neon:theme(colors.teamB)] [--bn-neon-glow:theme(colors.teamB/16%)]";
+
+export const frame = `relative h-full w-full overflow-hidden [container-type:size] ${sceneSky} ${sceneNightBuildings} ${sceneNightSigns} ${sceneNightTown} ${sceneNightGround} ${sceneNightLight} ${sceneNightRoom} ${sceneNightBuilding}`;
 
 const windowBase = "absolute bottom-0 left-1/2 -translate-x-1/2";
 
