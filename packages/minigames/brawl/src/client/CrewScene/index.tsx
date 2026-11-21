@@ -159,7 +159,7 @@ export const CrewScene = ({ street, layout, crew, sleeper = null, activeTurnTeam
             <PickupLayer ref={pickupsRef} />
             <DunkSplash ref={dunkRef} kind={layout.hazard?.kind ?? null} />
             <FigureLayer ref={figuresRef} figures={figures} sleeper={sleeperFigure} room={layout.backRoom} />
-            {bayCrew !== null && <BayLift ref={bayRef} crew={bayCrew} />}
+            {bayCrew !== null && <BayLift ref={bayRef} crew={bayCrew} house={layout.backRoom !== null} />}
           </g>
           <GoArrow ref={goRef} />
           <Bell ref={bellRef} />

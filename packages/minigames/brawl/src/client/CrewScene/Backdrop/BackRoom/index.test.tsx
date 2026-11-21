@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { BRAWL_CREW_WORLD, resolveBrawlCrewBlock } from "@wingnight/shared";
 
 import { Street } from "../index.js";
-import { resolveBackRoomPlan } from "./plan/index.js";
+import { resolveBackRoomPlan, resolveCabSeat } from "./plan/index.js";
 
 const room = resolveBrawlCrewBlock({ seed: 20261001, blocks: 3, block: 2, crew: 3, finale: "backRoom" });
 const beach = resolveBrawlCrewBlock({ seed: 20261001, blocks: 3, block: 2, crew: 3 });
@@ -26,7 +26,8 @@ test("does stand the rooms on the block's own windows: doors, curtain, rear door
   assert.ok(plan.doorX > 0 && plan.doorX < plan.curtainX, "the crew starts outside the doors");
   assert.ok(plan.couchX !== null && plan.couchX > plan.curtainX && plan.couchX < plan.rearX, "the couch is in the back room");
   assert.ok(plan.patioEndX > plan.backDoorX && plan.patioEndX < room.exitX, "the patio ends before the way out");
-  assert.ok(plan.cabX > room.exitX, "the cab is past the line");
+  assert.ok(plan.cabX < room.exitX && resolveCabSeat(room).x > room.exitX, "the cab stands across the line, its back seat past it");
+  assert.ok(plan.cabX + 33 < room.length, "the whole cab is inside the last window");
 });
 
 test("does draw Crossover's end to end for the back room: the front, four rooms, the couch, the pool tables and the cab", () => {

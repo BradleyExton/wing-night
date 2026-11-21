@@ -7,7 +7,9 @@ import type { HenPaint } from "../HenSlot/index.js";
 import {
   resolveRoomFigureDepth,
   resolveRoomFigures,
+  resolveSleeperInCab,
   resolveSleeperPaint,
+  resolveSleeperTucked,
   resolveStaffDrawTick,
   resolveStaffSignature,
   resolveStaffState
@@ -151,4 +153,32 @@ test("does change the room's signature when a dancer gets up or one of them arri
   assert.notEqual(resolveStaffSignature(running, COUCH, 16), resolveStaffSignature(running, COUCH, 24));
   assert.notEqual(resolveStaffSignature(running, COUCH, 16), resolveStaffSignature(sent(room({ movedTick: 1 }, [goose({ id: 2, hasHim: true })])), COUCH, 16));
   assert.notEqual(resolveStaffSignature(running, COUCH, 16), resolveStaffSignature(sent(room({ movedTick: 1 }, [goose({ id: 2 }), goose({ id: 3 })])), COUCH, 16));
+});
+
+test("does slide him off his carrier's back into the cab's seat, shut the door on him and take his name away with the cab", () => {
+  const carried = resolveSleeperPaint(room({ carrier: 0, movedTick: 10 }), { x: 700, groundY: 80, z: 10, facing: 1, tagX: 700 } as HenPaint, 100);
+  const seat = { x: 730, groundY: 66 };
+  const before = resolveSleeperInCab(carried, { load: 0, away: 0 }, seat);
+  const inside = resolveSleeperInCab(carried, { load: 1, away: 0 }, seat);
+  const gone = resolveSleeperInCab(carried, { load: 1, away: 120 }, seat);
+
+  assert.equal(before.x, 700);
+  assert.equal(before.opacity, 1);
+  assert.equal(inside.x, 730);
+  assert.equal(inside.groundY, 66);
+  assert.equal(inside.opacity, 0);
+  assert.equal(gone.x, 850);
+  assert.equal(gone.tagX, 850);
+  assert.ok(gone.tagRise > carried.tagRise);
+});
+
+test("does hoist him between the staff from wherever he was and carry him back the way he came", () => {
+  const floor = resolveSleeperPaint(room({ x: 500, movedTick: 10 }), null, 100);
+  const hoisted = resolveSleeperTucked(floor, { dx: 0, hoist: 1 });
+  const carriedBack = resolveSleeperTucked(floor, { dx: -90, hoist: 1 });
+
+  assert.equal(resolveSleeperTucked(floor, { dx: 0, hoist: 0 }).lift, 0);
+  assert.ok(hoisted.lift > 6);
+  assert.equal(carriedBack.x, 410);
+  assert.equal(carriedBack.tagX, 410);
 });

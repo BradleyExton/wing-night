@@ -75,6 +75,8 @@ export const HostBrawlSurface = ({
   const shown = view === null ? null : resolveShownBlock(view);
   const { street, layout } = useCrewFrame(shown, view ?? NO_COURSE);
   const drawnBanked = useStreetValue(street, (frame) => frame?.banked ?? null);
+  // The back room's clock, read out in the rail: null on a block of street.
+  const bills = useStreetValue(street, (frame) => frame?.backRoom?.billsLeft ?? null);
   const { dispatchVerdict, isSettling: isVerdictSettling } = useVerdictDispatch(onDispatchAction);
   const canAct = canDispatchAction && view !== null;
 
@@ -113,6 +115,12 @@ export const HostBrawlSurface = ({
               </span>
               <span className={styles.counterLabel}>{hostBrawlSurfaceCopy.tallyLabel}</span>
             </span>
+            {bills !== null && (
+              <span className={styles.counterTally} data-brawl-wallet={bills}>
+                <span className={styles.counterTallyValue}>{hostBrawlSurfaceCopy.wallet(bills)}</span>
+                <span className={styles.counterLabel}>{hostBrawlSurfaceCopy.walletLabel}</span>
+              </span>
+            )}
             {isOnTheLine && seat === "host" && (
               <span className={styles.counter} data-brawl-crew-out={inHand.crew.length}>
                 {hostBrawlSurfaceCopy.crewCounter(inHand.crew.length, view.roster.length)}

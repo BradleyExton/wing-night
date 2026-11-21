@@ -8,13 +8,13 @@ import * as styles from "./styles.js";
  * the sim's goose box (`BRAWL_WORLD.goons.goose`, via `GOOSE_ART_HEIGHT`), so retuning the box
  * retunes the drawing.
  */
-export const Goose = ({ x, y, facing, state, tick, palette }: GoonProps): JSX.Element => (
+export const Goose = ({ x, y, facing, state, tick, palette, costume }: GoonProps): JSX.Element => (
   <g
     className={styles.root}
     data-brawl-goon-kind="goose"
     data-brawl-goon-state={state}
     transform={resolveGoonPlacement({ x, y, facing, kind: "goose", artHeight: GOOSE_ART_HEIGHT })}
   >
-    <GooseFigure state={state} tick={tick} palette={palette} variant="goose" />
+    <GooseFigure state={state} tick={tick} palette={palette} variant="goose" costume={costume} />
   </g>
 );

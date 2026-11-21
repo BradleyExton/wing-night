@@ -21,7 +21,7 @@ import type {
   BrawlCrewStaff
 } from "../types.js";
 import { BRAWL_CREW_BACK_ROOM, BRAWL_CREW_WORLD, resolveBrawlCrewBlock, resolveBrawlCrewCourseTotal } from "../world/index.js";
-import { resolveBrawlCrewBills, resolveBrawlCrewDancerSpots, resolveBrawlCrewDancersWaiting } from "./index.js";
+import { resolveBrawlCrewBillShare, resolveBrawlCrewBills, resolveBrawlCrewDancerSpots, resolveBrawlCrewDancersWaiting } from "./index.js";
 
 const WORLD = BRAWL_CREW_WORLD;
 const ROOM = BRAWL_CREW_BACK_ROOM;
@@ -159,6 +159,17 @@ test("does keep the whole wallet through the first song and lose a bill at the e
   assert.equal(resolveBrawlCrewBills(room, 120 * 60, 50 * 60), 7);
   assert.equal(resolveBrawlCrewBills(room, 120 * 60, 119 * 60), 1);
   assert.equal(resolveBrawlCrewBills(room, 120 * 60, 120 * 60), 0);
+});
+
+test("does burn the next bill down through its own song, the first through the whole of the long one", () => {
+  const room = handRoom(1).backRoom;
+
+  assert.ok(room !== null);
+  assert.equal(resolveBrawlCrewBillShare(room, 120 * 60, 0), 1);
+  assert.equal(resolveBrawlCrewBillShare(room, 120 * 60, 25 * 60), 0.5);
+  assert.equal(resolveBrawlCrewBillShare(room, 120 * 60, 50 * 60), 1);
+  assert.equal(resolveBrawlCrewBillShare(room, 120 * 60, 55 * 60), 0.5);
+  assert.equal(resolveBrawlCrewBillShare(room, 120 * 60, 120 * 60), 0);
 });
 
 test("does say a bill has gone on the tick the song ends", () => {

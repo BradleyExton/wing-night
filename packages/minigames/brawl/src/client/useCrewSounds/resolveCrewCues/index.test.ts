@@ -87,3 +87,25 @@ test("does make no sound from a change on the first frame it sees of a fight", (
 
   assert.deepEqual(resolveCrewCues(memory, "1:5000", underWay, [], "railing").cues, []);
 });
+
+const roomStart = createBrawlCrewStart(resolveBrawlCrewBlock({ seed: 20261001, blocks: 3, block: 2, crew: 2, finale: "backRoom" }));
+const roomFrame = (overrides: Partial<BrawlCrewFrame> = {}): BrawlCrewFrame => ({ ...roomStart, ...overrides });
+
+test("does ring the back room's own: the lift like a revive, a snore when he is off her back, the till for a bill", () => {
+  const events = (["lift", "putDown", "tug", "grab", "shrug", "shoo", "bill"] as const).map((kind) => ({ tick: 5, kind, hen: 0 }));
+
+  assert.deepEqual(names(resolveCrewCues(null, "2:1000", roomFrame(), events, "pool").cues), ["revive", "snore", "snore", "clank", "ko", "till"]);
+});
+
+test("does end the back room on the cab or the bins, and keep the bell for its bell", () => {
+  const roomHeard = (after: BrawlCrewFrame): string[] => {
+    const { memory } = resolveCrewCues(null, "2:1000", roomFrame(), [], "pool");
+
+    return names(resolveCrewCues(memory, "2:1000", after, [], "pool").cues);
+  };
+
+  assert.ok(roomStart.backRoom !== null);
+  assert.deepEqual(roomHeard(roomFrame({ outcome: "cleared", cameraLocked: false })), ["cab"]);
+  assert.deepEqual(roomHeard(roomFrame({ outcome: "wipe" })), ["bins"]);
+  assert.deepEqual(roomHeard(roomFrame({ outcome: "timeout" })), ["bell"]);
+});

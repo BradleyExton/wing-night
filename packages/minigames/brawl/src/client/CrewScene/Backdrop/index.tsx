@@ -9,6 +9,8 @@ import { ExitLine } from "./ExitLine/index.js";
 import { resolveBrawlSetting } from "./layout/index.js";
 import { Waterfront } from "./Waterfront/index.js";
 
+export { paintCab } from "./BackRoom/Cab/index.js";
+export { resolveCabSeat } from "./BackRoom/plan/index.js";
 export { Sky } from "./Sky/index.js";
 export { STREET_BANDS, isBackRoomBlock, resolveBrawlSetting, resolveGroundY, resolveStreetExtent, type BrawlSetting } from "./layout/index.js";
 

@@ -1,6 +1,7 @@
 import type { BrawlCrewOutcome } from "@wingnight/shared";
 
 import type { BrawlSetting } from "../../CrewScene/Backdrop/index.js";
+import { walletCopy } from "../Wallet/copy.js";
 
 export const beatCalloutCopy = {
   setting: {
@@ -32,6 +33,12 @@ export const beatCalloutCopy = {
     wipe: "Out with the bins!",
     timeout: "Wallet's empty!"
   } satisfies Record<BrawlCrewOutcome, string>,
+  // What the wallet came to, under the room's line: the reveal nobody knew until he was over the line.
+  roomWallet: {
+    cleared: (bills: number): string => (bills === 0 ? "Not a dollar left on him" : `${walletCopy.dollars(bills)} still in his wallet`),
+    wipe: (): string => "And he slept through the lot",
+    timeout: (): string => "Tucked back in, pockets inside out"
+  } satisfies Record<BrawlCrewOutcome, (bills: number) => string>,
   lastLead: "Last block",
   lastLine: "Street clear!",
   next: (setting: string, onTablet: boolean): string =>

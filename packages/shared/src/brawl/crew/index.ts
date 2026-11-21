@@ -15,7 +15,7 @@ export {
   resolveBrawlCrewHeartsCarried,
   stepBrawlCrew
 } from "./simulate/index.js";
-export { resolveBrawlCrewBills, resolveBrawlCrewDancerSpots, resolveBrawlCrewDancersWaiting } from "./backRoom/index.js";
+export { resolveBrawlCrewBillShare, resolveBrawlCrewBills, resolveBrawlCrewDancerSpots, resolveBrawlCrewDancersWaiting } from "./backRoom/index.js";
 export {
   brawlCrewBrawler,
   brawlCrewMasher,

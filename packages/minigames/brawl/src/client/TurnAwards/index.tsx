@@ -25,7 +25,8 @@ const Winner = ({ figure, activeTurnTeamId, serverOrigin }: { figure: BrawlPlaye
 
 /**
  * The turn's own numbers, as names (docs/minigames/brawl-crew-spec.md §1 item 24): who put down
- * the most geese, who got the most teammates back up, and who the geese carried most often. The
+ * the most geese, who got the most teammates back up, who the geese carried most often — and,
+ * when the turn ended in the back room, who carried him furthest and who dropped him most. The
  * reveal the room reacts to — every row is somebody in it. Nothing at all for a turn with
  * nothing to name.
  */

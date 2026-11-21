@@ -30,19 +30,23 @@ const EVENT_CUES: Record<BrawlCrewEventKind, BrawlCueName | null> = {
   down: "down",
   revive: "revive",
   bonus: "clean",
-  // The back room's events (brawl-crew-spec.md §5), on the street's own cues until it has its
-  // own: lifting him is the revive, a staff goose shrugs like a helmet and falls like a goose, and
-  // being tugged off her back sounds like going down. A bill leaving waits for its till.
+  // The back room's events (brawl-crew-spec.md §5). Lifting him is the revive, and sounds like it;
+  // off her back again — her own peck, a hit, or the staff's tug — he snores, because he has not
+  // noticed; one of the staff shrugs a peck off like a helmet and falls like a goose; and a bill
+  // leaving his wallet rings the till.
   lift: "revive",
-  putDown: null,
-  tug: "down",
+  putDown: "snore",
+  tug: "snore",
   grab: null,
   shrug: "clank",
   shoo: "ko",
-  bill: null
+  bill: "till"
 };
 
 const OUTCOME_CUES = { cleared: "handoff", wipe: "bay", timeout: "bell" } as const;
+// The back room's own endings: the cab pulling away, and the crew landing among the bins. Its
+// bell is the bell.
+const ROOM_OUTCOME_CUES = { cleared: "cab", wipe: "bins", timeout: "bell" } as const;
 
 const remember = (key: string, frame: BrawlCrewFrame): CrewSoundMemory => ({
   key,
@@ -108,7 +112,7 @@ export const resolveCrewCues = (
   }
 
   if (frame.outcome !== null && !memory.ended) {
-    cues.push({ cue: OUTCOME_CUES[frame.outcome] });
+    cues.push({ cue: (frame.backRoom === null ? OUTCOME_CUES : ROOM_OUTCOME_CUES)[frame.outcome] });
   }
 
   return { cues, memory: remember(key, frame) };

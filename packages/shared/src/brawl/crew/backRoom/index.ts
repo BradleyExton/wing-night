@@ -75,6 +75,25 @@ export const resolveBrawlCrewDancersWaiting = (room: BrawlCrewBackRoomFrame): nu
 };
 
 /**
+ * How much of the NEXT bill to go is still left at a tick, one down to nought: the note on the
+ * wall burns down by it, so there is always something moving between charges. The first burns
+ * through the whole of the long first song; the wallet at the bell has nothing left to burn.
+ */
+export const resolveBrawlCrewBillShare = (room: BrawlCrewBackRoom, clockTicks: number, tick: number): number => {
+  const firstCharge = clockTicks - (room.bills - 1) * ROOM.songTicks;
+
+  if (tick >= clockTicks) {
+    return 0;
+  }
+
+  if (tick < firstCharge) {
+    return firstCharge <= 0 ? 1 : 1 - Math.max(0, tick) / firstCharge;
+  }
+
+  return 1 - ((tick - firstCharge) % ROOM.songTicks) / ROOM.songTicks;
+};
+
+/**
  * The bills still in his wallet at a tick. The first song is the long one — nothing is charged
  * until every later song fits before the bell — then a bill goes at the end of each, and the last
  * at the bell itself. So a clean extraction keeps the whole wallet, and an empty wallet IS the bell.

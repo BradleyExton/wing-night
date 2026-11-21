@@ -15,3 +15,16 @@ export const BEAT_MS: Record<BrawlCrewOutcome, number> = {
   // The bell: the block's own clock ran out, a boxing bell, the hens slump.
   timeout: 1600
 };
+
+// The back room's three (brawl-crew-spec.md §5): he is put in the cab and it pulls away; the staff
+// carry him back to the couch; the staff carry the crew out to the bins. Each has more to show
+// than its street twin and the room is always a turn's last block, so nothing is waiting on the
+// line behind it — but they still fit inside the server's hold, so the rule above needs no exception.
+export const ROOM_BEAT_MS: Record<BrawlCrewOutcome, number> = {
+  cleared: 2400,
+  wipe: 2400,
+  timeout: 2400
+};
+
+/** How long a block's ending plays: the back room's own, or the street's. */
+export const resolveBeatMs = (outcome: BrawlCrewOutcome, isRoom: boolean): number => (isRoom ? ROOM_BEAT_MS : BEAT_MS)[outcome];

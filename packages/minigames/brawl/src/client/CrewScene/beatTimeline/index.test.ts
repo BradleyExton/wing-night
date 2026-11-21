@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { resolveBayBeat, resolveClearedBeat, resolveTimeoutBeat, smooth } from "./index.js";
+import { resolveBayBeat, resolveBinsBeat, resolveCabBeat, resolveClearedBeat, resolveTimeoutBeat, resolveTuckBeat, smooth } from "./index.js";
 
 const up = { slot: 0, state: "up", facing: -1 } as const;
 const down = { slot: 0, state: "down", facing: -1 } as const;
@@ -67,4 +67,42 @@ test("does slump every hen still up toward the way she faces when the bell rings
   assert.equal(resolveTimeoutBeat(up, 1).tilt, -14);
   assert.equal(resolveTimeoutBeat({ ...up, facing: 1 }, 1).tilt, 14);
   assert.equal(resolveTimeoutBeat(up, 1).pose, "hurt");
+});
+
+test("does load him into the cab before it moves, and pull it right off the window by the end", () => {
+  assert.deepEqual(resolveCabBeat(0.2), { load: 0, away: 0 });
+  assert.equal(resolveCabBeat(0.55).load, 1);
+  assert.equal(resolveCabBeat(0.55).away, 0);
+  assert.ok(resolveCabBeat(0.8).away > 0);
+  assert.ok(resolveCabBeat(1).away > 192);
+});
+
+test("does bring two of the staff in from behind him, hoist him and carry him back off the window", () => {
+  const coming = resolveTuckBeat(0.1, 120);
+  const holding = resolveTuckBeat(0.42, 120);
+  const done = resolveTuckBeat(1, 120);
+
+  assert.equal(coming.dx, 0);
+  assert.equal(coming.hoist, 0);
+  assert.ok(coming.geese.every((goose) => goose.x < -20 && goose.facing === 1));
+  assert.equal(holding.hoist, 1);
+  assert.deepEqual(holding.geese.map((goose) => goose.x), [-7, 7]);
+  assert.equal(done.dx, -120);
+  assert.ok(done.geese.every((goose) => goose.facing === -1));
+});
+
+test("does carry every downed hen out toward the back door between two of the staff, and never off the top", () => {
+  const before = resolveBinsBeat(down, 0.05);
+  const carried = resolveBinsBeat(down, 0.7);
+  const out = resolveBinsBeat(down, 1);
+
+  assert.equal(before.hen.dx, 0);
+  assert.ok(before.geese.every((goose) => goose.x > 50 && goose.facing === -1));
+  assert.ok(carried.hen.lift > 0 && carried.hen.lift < 12);
+  assert.ok(carried.hen.dx > 0);
+  assert.ok(carried.geese.every((goose) => goose.facing === 1 && goose.y === 0));
+  assert.ok(out.hen.dx > 192);
+  assert.equal(out.splash, null);
+  assert.ok(resolveBinsBeat({ ...down, slot: 4 }, 0.5).hen.dx < resolveBinsBeat(down, 0.5).hen.dx);
+  assert.deepEqual(resolveBinsBeat(away, 0.5).geese, []);
 });

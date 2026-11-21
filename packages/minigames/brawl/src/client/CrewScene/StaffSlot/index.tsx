@@ -1,13 +1,10 @@
 import { memo, useCallback, useRef } from "react";
 
-import { Goon, brawlGoonPalette, type BrawlGoonPalette } from "../Goons/index.js";
+import { Goon } from "../Goons/index.js";
+import { STAFF_PALETTE } from "../housePalette/index.js";
 import type { RoomFigure } from "../roomPaint/index.js";
 
 export type StaffRefs = { slot: SVGGElement; body: SVGGElement | null };
-
-// The house's uniform: the street's own goose in a black waistcoat with a red back, so a goose
-// that is on staff is told from a goose that is in the wave at a glance, by colour alone.
-const STAFF_PALETTE: BrawlGoonPalette = { ...brawlGoonPalette, feather: "fill-surface", featherDark: "fill-danger", rim: "stroke-muted" };
 
 const round2 = (value: number): number => Math.round(value * 100) / 100;
 

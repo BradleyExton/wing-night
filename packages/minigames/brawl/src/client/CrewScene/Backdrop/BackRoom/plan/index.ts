@@ -5,7 +5,7 @@ import { BRAWL_CREW_WORLD, type BrawlCrewBlock } from "@wingnight/shared";
  * room is a window the camera already locks to, so the walls are read off the block's own waves
  * and nothing here is a number the sim does not have. Left to right: the front lot and the doors,
  * the floor (wave 0), the back room behind its curtain (wave 1), the rear door (wave 2), then
- * outside again — the covered patio and the rear lot, where the cab waits at the way-out line.
+ * outside again — the covered patio and the rear lot, where the cab waits across the way-out line.
  */
 export type BackRoomPlan = {
   /** The front doors: outside to the left of here, the floor to the right. */
@@ -20,14 +20,15 @@ export type BackRoomPlan = {
   patioEndX: number;
   /** The couch he is found on, or null on a block that somehow has no room. */
   couchX: number | null;
-  /** The cab, parked just past the way-out line. */
+  /** The cab's tail: it stands across the way-out line, its back door on it. */
   cabX: number;
 };
 
 /** How far into the first window the front doors are: the crew starts outside them, under the pole sign. */
 const DOOR_LEAD = 60;
 const PATIO_LENGTH = 104;
-const CAB_PAST_EXIT = 7;
+/** How far short of the way-out line the cab's tail is: far enough that the whole cab is in the last window. */
+const CAB_BEFORE_EXIT = 6;
 
 export const resolveBackRoomPlan = (block: Pick<BrawlCrewBlock, "waves" | "length" | "exitX" | "backRoom">): BackRoomPlan => {
   const backDoorX = block.length - BRAWL_CREW_WORLD.width;
@@ -39,7 +40,7 @@ export const resolveBackRoomPlan = (block: Pick<BrawlCrewBlock, "waves" | "lengt
     backDoorX,
     patioEndX: backDoorX + PATIO_LENGTH,
     couchX: block.backRoom?.couchX ?? null,
-    cabX: block.exitX + CAB_PAST_EXIT
+    cabX: block.exitX - CAB_BEFORE_EXIT
   };
 };
 
@@ -56,3 +57,15 @@ export const ROOM_LINES = {
   /** Outside, the lot's tarmac starts here: the same line the building's front stands on. */
   lotTop: 62
 } as const;
+
+/** The line the cab stands on: just behind the band, like every other piece of the lot. */
+export const CAB_BASE_Y = ROOM_LINES.lotTop + 4;
+
+/** How far along the cab its back seat is, from its tail. */
+const CAB_SEAT_ALONG = 12;
+
+/** Where the cab's back seat is drawn: where the clear's ending puts him (`resolveSleeperInCab`). */
+export const resolveCabSeat = (block: Pick<BrawlCrewBlock, "waves" | "length" | "exitX" | "backRoom">): { x: number; groundY: number } => ({
+  x: resolveBackRoomPlan(block).cabX + CAB_SEAT_ALONG,
+  groundY: CAB_BASE_Y
+});

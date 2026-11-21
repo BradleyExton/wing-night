@@ -148,9 +148,12 @@ runtime dealing it per team from `minigameRules.brawl.sleeper`, and the building
 staff and his wallet on the street. The same day the building was repainted from the reference
 pictures and two of the house's dancers were put on the couch with him: they are the first out
 for him once the crew lifts him (Brad's call, replacing "nobody pecks a dancer"). Playable at `/dev/minigame/brawl?seed=fixture` (Skip block
-twice; W A S D and Space). The throwaway lab is gone. Left: Brad playing it, then naming a sleeper
-in the pack; F4 (the room's own three endings, a bill leaving, costumes, the wallet in the sign,
-sound, two awards); F5 (an extraction in e2e, `DESIGN.md` §2.14).
+twice; W A S D and Space). The throwaway lab is gone. F4 was built on 2026-11-21 (its §5.9): his
+wallet is the sign's clock with the next bill burning, the carrier is marked on her chip, the
+ready plate names him, the room has its own three endings (the cab, tucked back in, out with the
+bins), the bouncer and the floor staff are dressed, and there are two awards and four sounds.
+Left: Brad playing it and hearing it, then naming a sleeper in the pack; the rest of the wave's
+costumes and the bouncer going for the carrier; F5 (an extraction in e2e, `DESIGN.md` §2.14).
 
 ### Streets of Barrie — depth pass
 

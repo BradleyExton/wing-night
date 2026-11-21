@@ -156,3 +156,41 @@ export const resolveStaffSignature = (room: BrawlCrewBackRoomFrame | null, furni
     .map((figure) => `${figure.id}:${figure.kind}:${figure.state}:${resolveStaffDrawTick(figure, tick)}`)
     .join(",");
 };
+
+/** How high in the cab's back seat he rides, and how far over its roof sign his name does. */
+const CAB_SEAT_LIFT = 7;
+const CAB_TAG_RISE = 5;
+/** How high between two of the staff he is carried back. */
+const TUCK_LIFT = 9;
+
+const mix = (from: number, to: number, share: number): number => from + (to - from) * share;
+
+/**
+ * Him at a moment of the back room's clear (`resolveCabBeat`): slid from wherever his carrier's
+ * own beat has him to the cab's back seat, gone behind its door once he is in, and from then on
+ * wherever the cab is — his name rides on over its roof as it pulls away. `seat` is where the
+ * seat is drawn: its place along the street and the line the cab stands on.
+ */
+export const resolveSleeperInCab = (paint: SleeperPaint, beat: { load: number; away: number }, seat: { x: number; groundY: number }): SleeperPaint => ({
+  ...paint,
+  x: mix(paint.x, seat.x, beat.load) + beat.away,
+  groundY: mix(paint.groundY, seat.groundY, beat.load),
+  lift: mix(paint.lift, CAB_SEAT_LIFT, beat.load),
+  opacity: Math.round((1 - beat.load * beat.load) * 100) / 100,
+  ring: 0,
+  tagX: mix(paint.tagX, seat.x, beat.load) + beat.away,
+  tagRise: mix(paint.tagRise, CAB_TAG_RISE, beat.load)
+});
+
+/**
+ * Him at a moment of the back room's bell (`resolveTuckBeat`): hoisted from wherever he was —
+ * the floor, or the back of the hen who had him — up between two of the staff, and carried back
+ * the way he came.
+ */
+export const resolveSleeperTucked = (paint: SleeperPaint, beat: { dx: number; hoist: number }): SleeperPaint => ({
+  ...paint,
+  x: paint.x + beat.dx,
+  lift: mix(paint.lift, TUCK_LIFT, beat.hoist),
+  ring: 0,
+  tagX: paint.tagX + beat.dx
+});

@@ -138,3 +138,97 @@ export const resolveTimeoutBeat = (hen: BeatHen, progress: number): HenBeat => {
 
   return { pose: "hurt", facing: hen.facing, dx: 0, lift: 0, tilt: hen.facing * 14 * smooth((progress - hen.slot * SLOT_STAGGER) / 0.4) || 0, opacity: 1 };
 };
+
+/** Ease in only: slow away from rest, as a car pulls off. */
+const easeIn = (share: number): number => {
+  const clamped = clamp01(share);
+
+  return clamped * clamped;
+};
+
+/** The cab's part of the back room's clear: how far he is from her back to its seat, and how far it has gone. */
+export type CabBeat = {
+  /** Nought on her back, one in the cab. */
+  load: number;
+  /** World units the cab has pulled away along the lot. */
+  away: number;
+};
+
+const CAB_LOAD_FROM = 0.3;
+const CAB_LOAD_UNTIL = 0.52;
+const CAB_AWAY_FROM = 0.6;
+/** Far enough to take the cab off the side of any window. */
+const CAB_AWAY = 280;
+
+/**
+ * He's in the cab: the crew walks on over the line as it does on the street (`resolveClearedBeat`),
+ * he is slid off his carrier's back into the back seat, the door shuts on him and the cab pulls
+ * away up the lot with his name still over its roof.
+ */
+export const resolveCabBeat = (progress: number): CabBeat => ({
+  load: smooth((progress - CAB_LOAD_FROM) / (CAB_LOAD_UNTIL - CAB_LOAD_FROM)),
+  away: Math.round(CAB_AWAY * easeIn((progress - CAB_AWAY_FROM) / (1 - CAB_AWAY_FROM)) * 100) / 100
+});
+
+/** The staff's part of the back room's bell: the two who come for him, and where they have taken him. */
+export type TuckBeat = {
+  /** World units along the street from where he lay. */
+  dx: number;
+  /** Nought where he lay, one up between the two of them. */
+  hoist: number;
+  /** The two staff, as foot points off where he lay (y up off the floor). */
+  geese: GooseHold[];
+};
+
+const TUCK_ARRIVE_UNTIL = 0.3;
+const TUCK_HOIST_UNTIL = 0.42;
+/** Where each of the staff holds him: one at his head, one at his feet, both on the floor. */
+const TUCK_HOLDS: readonly number[] = [-7, 7];
+
+/**
+ * Wallet's empty: two of the staff run in from the back room's side, pick him up between them and
+ * carry him back the way he came, off the edge of the window — to the couch, as far as the room is
+ * concerned. `run` is how far that edge is from him.
+ */
+export const resolveTuckBeat = (progress: number, run: number): TuckBeat => {
+  const arrive = smooth(progress / TUCK_ARRIVE_UNTIL);
+  const carry = smooth((progress - TUCK_HOIST_UNTIL) / (1 - TUCK_HOIST_UNTIL));
+  // Never a negative nought: he has not moved until they have him.
+  const dx = carry === 0 ? 0 : -run * carry;
+
+  return {
+    dx,
+    hoist: smooth((progress - TUCK_ARRIVE_UNTIL) / (TUCK_HOIST_UNTIL - TUCK_ARRIVE_UNTIL)),
+    geese: TUCK_HOLDS.map((hold) => ({ x: hold - (1 - arrive) * run + dx, y: 0, facing: progress < TUCK_HOIST_UNTIL ? 1 : -1 }))
+  };
+};
+
+const BINS_ARRIVE_UNTIL = 0.24;
+const BINS_HOIST_UNTIL = 0.36;
+/** How high between two of the staff a hen is carried, and how far: out of any window, toward the back door. */
+const BINS_LIFT = 9;
+const BINS_CARRY = 260;
+const BINS_RUN_IN = 150;
+
+/**
+ * Out with the bins: the bay's punchline, indoors. Every hen is down, and two of the staff come
+ * in from the back door for each of them, pick her up between them and carry her out the way the
+ * crew was trying to go — slot by slot, a beat apart. Nobody goes through the ceiling and nothing
+ * splashes. A hen who sat the fight out is left sitting.
+ */
+export const resolveBinsBeat = (hen: BeatHen, progress: number): BayBeat => {
+  if (hen.state !== "down") {
+    return { hen: resolveBystander(hen), geese: [], splash: null };
+  }
+
+  const own = clamp01((progress - hen.slot * BAY_STAGGER) / (1 - LAST_SLOT * BAY_STAGGER));
+  const arrive = smooth(own / BINS_ARRIVE_UNTIL);
+  const lift = BINS_LIFT * smooth((own - BINS_ARRIVE_UNTIL) / (BINS_HOIST_UNTIL - BINS_ARRIVE_UNTIL));
+  const dx = BINS_CARRY * easeIn((own - BINS_HOIST_UNTIL) / (1 - BINS_HOIST_UNTIL));
+
+  return {
+    hen: { pose: "ko", facing: hen.facing, dx, lift, tilt: 0, opacity: 1 },
+    geese: own <= 0 ? [] : TUCK_HOLDS.map((hold) => ({ x: hold + (1 - arrive) * BINS_RUN_IN + dx, y: 0, facing: own < BINS_HOIST_UNTIL ? -1 : 1 })),
+    splash: null
+  };
+};

@@ -35,3 +35,14 @@ test("does send a tablet's next block to the tablet", () => {
     /Next: the waterfront — start it on the tablet/
   );
 });
+
+test("does say what his wallet came to under the back room's line, and nothing about a wallet on the street", () => {
+  const cab = renderToStaticMarkup(<BeatCallout outcome="cleared" setting="backRoom" next={null} nextOnTablet={false} bills={7} />);
+
+  assert.match(cab, /He&#x27;s in the cab!/);
+  assert.match(cab, /data-brawl-beat-wallet="7"[^>]*>\$140 still in his wallet/);
+  assert.match(renderToStaticMarkup(<BeatCallout outcome="cleared" setting="backRoom" next={null} nextOnTablet={false} bills={0} />), /Not a dollar left on him/);
+  assert.match(renderToStaticMarkup(<BeatCallout outcome="timeout" setting="backRoom" next={null} nextOnTablet={false} bills={0} />), /Tucked back in/);
+  assert.match(renderToStaticMarkup(<BeatCallout outcome="wipe" setting="backRoom" next={null} nextOnTablet={false} bills={3} />), /slept through the lot/);
+  assert.doesNotMatch(renderToStaticMarkup(<BeatCallout outcome="cleared" setting="beach" next={null} nextOnTablet={false} bills={null} />), /data-brawl-beat-wallet/);
+});

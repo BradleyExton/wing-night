@@ -57,3 +57,25 @@ test("does count only the players who were on the street, and give nothing befor
     [["Rosie"]]
   );
 });
+
+test("does name who carried him furthest and who dropped him most after the back room, and neither after the beach", () => {
+  const room = resolveTurnAwards(
+    {
+      p1: { ...stats({ goons: 2 }), lifts: 2, drops: 1, carried: 410, staff: 1 },
+      p2: { ...stats({ goons: 1 }), lifts: 3, drops: 3, carried: 120, staff: 0 }
+    },
+    roster
+  );
+
+  assert.deepEqual(
+    room.filter((award) => award.kind === "hauled" || award.kind === "fumbled").map((award) => [award.kind, award.winners.map((winner) => winner.name), award.value]),
+    [
+      ["hauled", ["Alex"], 410],
+      ["fumbled", ["Caitlin"], 3]
+    ]
+  );
+
+  const beach = resolveTurnAwards({ p1: { ...stats({ goons: 2 }), lifts: 0, drops: 0, carried: 0, staff: 0 }, p2: stats({ goons: 1 }) }, roster);
+
+  assert.deepEqual(beach.map((award) => award.kind), ["geese"]);
+});

@@ -13,6 +13,7 @@ import {
 } from "../drawTick/index.js";
 import { Goon, brawlGoonPalette } from "../Goons/index.js";
 import { HenSlot, paintHen, type HenPaint, type HenRefs } from "../HenSlot/index.js";
+import { BOUNCER_PALETTE } from "../housePalette/index.js";
 import { brawlNight, resolveCrewSlotColour } from "../palette.js";
 import { DancerSlot, placeDancer } from "../DancerSlot/index.js";
 import {
@@ -21,7 +22,8 @@ import {
   resolveSleeperPaint,
   resolveStaffDrawTick,
   resolveStaffSignature,
-  type RoomFigure
+  type RoomFigure,
+  type SleeperPaint
 } from "../roomPaint/index.js";
 import { SleeperSlot, paintSleeper, type SleeperRefs } from "../SleeperSlot/index.js";
 import { StaffSlot, placeStaff, type StaffRefs } from "../StaffSlot/index.js";
@@ -32,8 +34,11 @@ export type FigureLayerHandle = {
    * two figures crossed in depth. `resolveHen` says how each hen is drawn — live, or as an
    * ending's beat has her.
    */
-  paint: (frame: BrawlCrewFrame, resolveHen: (hen: BrawlCrewHen) => HenPaint) => void;
+  paint: (frame: BrawlCrewFrame, resolveHen: (hen: BrawlCrewHen) => HenPaint, moveSleeper?: MoveSleeper) => void;
 };
+
+/** How an ending redraws the sleeper, over where the frame or his carrier's paint has him. */
+export type MoveSleeper = (paint: SleeperPaint) => SleeperPaint;
 
 type GoonRefs = { slot: SVGGElement; body: SVGGElement | null };
 
@@ -47,6 +52,7 @@ const GoonSlot = memo(
     state,
     drawTick,
     clank,
+    house,
     register
   }: {
     spawnIndex: number;
@@ -54,6 +60,8 @@ const GoonSlot = memo(
     state: BrawlGoonState;
     drawTick: number;
     clank: number | null;
+    /** In the back room the wave works there: floor staff in bow ties, and the boss is the bouncer. */
+    house: boolean;
     register: RegisterGoon;
   }): JSX.Element => {
     const body = useRef<SVGGElement | null>(null);
@@ -70,7 +78,17 @@ const GoonSlot = memo(
             depth is unfair (research 3.4). Everything that walks draws its own, at its feet. */}
         {kind === "gull" && <ellipse cx={0} cy={resolveGroundY(0) + 0.4} rx={5.2} ry={1.2} fill={brawlNight.shadow} opacity={0.5} data-brawl-goon-shadow="" />}
         <g ref={body}>
-          <Goon kind={kind} x={0} y={0} facing={1} state={state} tick={drawTick} palette={brawlGoonPalette} clank={clank} />
+          <Goon
+            kind={kind}
+            x={0}
+            y={0}
+            facing={1}
+            state={state}
+            tick={drawTick}
+            palette={house && kind === "boss" ? BOUNCER_PALETTE : brawlGoonPalette}
+            clank={clank}
+            costume={house ? "house" : undefined}
+          />
         </g>
       </g>
     );
@@ -120,6 +138,7 @@ const FigureLayerInner = forwardRef<FigureLayerHandle, FigureLayerProps>(({ figu
   const [, forceRender] = useReducer((count: number) => count + 1, 0);
   const frameRef = useRef<BrawlCrewFrame | null>(null);
   const resolveHenRef = useRef<((hen: BrawlCrewHen) => HenPaint) | null>(null);
+  const moveSleeperRef = useRef<MoveSleeper | undefined>(undefined);
   const signatureRef = useRef("");
   const orderRef = useRef<string[]>([]);
   const hens = useRef(new Map<number, HenRefs>());
@@ -171,7 +190,8 @@ const FigureLayerInner = forwardRef<FigureLayerHandle, FigureLayerProps>(({ figu
       return;
     }
 
-    const paint = resolveSleeperPaint(frame.backRoom, carrier, frame.tick);
+    const live = resolveSleeperPaint(frame.backRoom, carrier, frame.tick);
+    const paint = moveSleeperRef.current?.(live) ?? live;
 
     depths?.set(SLEEPER_KEY, paint.z);
     paintSleeper(sleeperRefs.current, paint);
@@ -221,9 +241,10 @@ const FigureLayerInner = forwardRef<FigureLayerHandle, FigureLayerProps>(({ figu
   useImperativeHandle(
     ref,
     () => ({
-      paint: (frame, resolveHen): void => {
+      paint: (frame, resolveHen, moveSleeper): void => {
         frameRef.current = frame;
         resolveHenRef.current = resolveHen;
+        moveSleeperRef.current = moveSleeper;
 
         const depths = new Map<string, number>();
         let carrier: HenPaint | null = null;
@@ -308,6 +329,7 @@ const FigureLayerInner = forwardRef<FigureLayerHandle, FigureLayerProps>(({ figu
             state={goon.state}
             drawTick={resolveGoonDrawTick(goon.state, frame.tick)}
             clank={resolveClankAge(frame, goon.spawnIndex)}
+            house={room !== null}
             register={registerGoon}
           />
         );

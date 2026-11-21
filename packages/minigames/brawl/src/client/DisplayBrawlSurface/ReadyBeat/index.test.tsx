@@ -41,3 +41,16 @@ test("does name whose block it is on a turn with no phones", () => {
   assert.match(html, /data-brawl-ready="tablet"/);
   assert.match(html, /Caitlin&#x27;s block/);
 });
+
+test("does say who is asleep in there and what the block is for at the back room's door, on phones and on the tablet", () => {
+  const phones = renderToStaticMarkup(
+    <ReadyBeat roster={roster} slotByPlayerId={{ p1: 0 }} onPhones tabletPlayerName="Caitlin" isFirstBlock={false} sleeperName="The Regular" />
+  );
+  const tablet = renderToStaticMarkup(
+    <ReadyBeat roster={roster} slotByPlayerId={{}} onPhones={false} tabletPlayerName="Caitlin" isFirstBlock={false} sleeperName="The Regular" />
+  );
+
+  assert.match(phones, /data-brawl-ready-sleeper=""[^>]*>The Regular is asleep in the back room\. Get him out before his wallet&#x27;s empty\./);
+  assert.match(tablet, /data-brawl-ready-sleeper/);
+  assert.doesNotMatch(render({ p1: 0 }), /data-brawl-ready-sleeper/);
+});

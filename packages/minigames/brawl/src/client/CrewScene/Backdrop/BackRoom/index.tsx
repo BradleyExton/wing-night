@@ -9,7 +9,7 @@ import { FRONT_SIDEWALK, Front } from "./Front/index.js";
 import { Lot } from "./Lot/index.js";
 import { Patio } from "./Patio/index.js";
 import { PoolRoom } from "./PoolRoom/index.js";
-import { ROOM_LINES, resolveBackRoomPlan } from "./plan/index.js";
+import { CAB_BASE_Y, ROOM_LINES, resolveBackRoomPlan } from "./plan/index.js";
 import { RearDoor } from "./RearDoor/index.js";
 
 /** The carpet's pattern and the stock room's tiles: marks on the floor, so the band has a back and a front. */
@@ -37,7 +37,7 @@ export const BackRoom = ({ block }: { block: BrawlCrewBlock }): JSX.Element => {
       <Front from={extent.left} doorX={plan.doorX} />
       <Lot from={plan.patioEndX} to={extent.right} top={lotTop} lamps={resolveStops({ left: plan.patioEndX, right: extent.right }, 150, plan.patioEndX + 84)} />
       <Patio from={plan.backDoorX} to={plan.patioEndX} fenceTo={extent.right} />
-      <Cab x={plan.cabX} baseY={lotTop + 4} />
+      <Cab x={plan.cabX} baseY={CAB_BASE_Y} />
 
       <rect x={plan.doorX} y={ceilingTop} width={inside} height={wallBase - ceilingTop} fill={brawlNight.room} />
       <rect x={plan.doorX} y={ceilingTop} width={inside} height={12 - ceilingTop} fill={brawlNight.roomDark} />

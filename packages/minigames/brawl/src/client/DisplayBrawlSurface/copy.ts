@@ -32,7 +32,19 @@ export const displayBrawlSurfaceCopy = {
   // The back room's, in its place for that block: one line and two clauses is the limit.
   roomVerbs: "Get him out the back before his money's gone · stand over him to lift him · a peck puts him down",
   finishedPrompt: "That's the team's street.",
-  finishedTitle: (banked: number, total: number): string => (banked >= total ? "Clean streets!" : "Off the street"),
+  // `rescued` is how the back room ended — he is out, or he is still in there — and null on a turn
+  // that ended on the beach.
+  finishedTitle: (banked: number, total: number, rescued: boolean | null = null): string => {
+    if (rescued === true) {
+      return banked >= total ? "Got him out clean!" : "Got him out!";
+    }
+
+    if (rescued === false) {
+      return "He's still in there";
+    }
+
+    return banked >= total ? "Clean streets!" : "Off the street";
+  },
   finishedBlurb: (banked: number, total: number): string => `${banked} of ${total} worth`,
   points: (points: number): string => `+${points}`
 } as const;

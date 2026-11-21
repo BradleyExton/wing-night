@@ -255,8 +255,12 @@ test("brawl sandbox ends the turn at Crossover's: the room, the sleeper on the c
     await expect(scene.locator("[data-brawl-room]")).toHaveCount(4);
   }
 
-  // No wallet until the room is being fought: the clock has not started.
-  await expect(page.locator("[data-brawl-wallet]")).toHaveCount(0);
+  // His wallet is the block's clock and sits in the sign's clock slot, full before the clock has
+  // started; the ready plate says who is in there and what the block is for.
+  const wallet = page.locator("[data-neon-marquee] [data-brawl-wallet]");
+
+  await expect(wallet).toHaveAttribute("data-brawl-wallet", "8");
+  await expect(page.locator("[data-brawl-ready-sleeper]")).toHaveText(/the regular is asleep in the back room/i);
 
   await startButton(page).click();
 
@@ -271,12 +275,14 @@ test("brawl sandbox ends the turn at Crossover's: the room, the sleeper on the c
   await expect(displayScene(page).locator("[data-brawl-staff-kind='staff']")).toHaveCount(0);
   await expect(page.locator("[data-brawl-status]")).toHaveText(/get him out the back/i);
 
-  const wallet = page.locator("[data-brawl-display-arena] [data-brawl-wallet]");
-
   await expect(wallet).toHaveAttribute("data-brawl-wallet", "8");
   await expect(wallet.locator("[data-brawl-bill][data-state='left']")).toHaveCount(8);
   await expect(wallet).toContainText("$160");
+  await expect(page.locator("[data-neon-marquee] [data-brawl-wallet-line]")).toHaveCount(1);
+  // Nothing hangs over the street on either screen: the tablet reads the dollars out in its rail.
+  await expect(page.locator("[data-brawl-display-arena] [data-brawl-wallet]")).toHaveCount(0);
   await expect(page.locator("[data-brawl-street-mode] [data-brawl-wallet]")).toHaveCount(0);
+  await expect(page.locator("[data-brawl-wallet]")).toHaveCount(2);
 });
 
 test("brawl sandbox walks the tablet's hen from a keyboard", async ({ page }) => {
