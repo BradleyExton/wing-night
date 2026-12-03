@@ -1,7 +1,15 @@
 import type { BrawlGoonKind, BrawlHazard, BrawlHazardKind, BrawlSide } from "../../types.js";
 import { BRAWL_WORLD } from "../../world/index.js";
 import { createMulberry32, pickInteger } from "../../../seededRandom/index.js";
-import type { BrawlCrewBlock, BrawlCrewCourse, BrawlCrewSpawn, BrawlCrewWalk, BrawlCrewWave } from "../types.js";
+import type {
+  BrawlCrewBackRoom,
+  BrawlCrewBlock,
+  BrawlCrewCourse,
+  BrawlCrewFinaleKind,
+  BrawlCrewSpawn,
+  BrawlCrewWalk,
+  BrawlCrewWave
+} from "../types.js";
 
 /**
  * The crew's street (docs/minigames/brawl-crew-spec.md §0.4). Everything the relay's world says
@@ -73,6 +81,66 @@ export const BRAWL_CREW_WORLD = {
   bossHpPerHen: 2,
   /** A crew is never dealt for more than this many: a roster of eight is the biggest the night seats. */
   maxCrew: 8
+} as const;
+
+/**
+ * The back room's own numbers (docs/minigames/brawl-crew-spec.md §5). The staff's are the
+ * prototype's "a few" pace, which is the one Brad played and passed (2026-11-20); the rest are
+ * what the prototype started on and did not break. Speeds are per tick.
+ */
+export const BRAWL_CREW_BACK_ROOM = {
+  /** The finale's clock, which is his wallet: 120 seconds (Brad, 2026-11-18). */
+  clockTicks: 120 * 60,
+  /** Eight bills, each worth one to every hen in the crew when he gets out with it. */
+  bills: 8,
+  billWorth: 1,
+  /** A song. A bill goes at the end of each of the last eight, the eighth at the bell. */
+  songTicks: 10 * 60,
+  /** A hen with him on her back walks at this share of her speed. */
+  carryShare: 0.6,
+  /** The couch: this far into the second window, against the back wall. */
+  couchLead: 100,
+  couchZ: 6,
+  /**
+   * The pool tables, the room's hazard: authored, not dealt — they stand where the floor has them,
+   * this far into the first window, on the side the crew walks toward.
+   */
+  poolLead: 150,
+  /** The camera goes no further than this far short of him: nobody leaves without him. */
+  cameraLead: 30,
+  /**
+   * The staff: one comes out for him every `staffEveryTicks`, the first `staffFirstTicks` after
+   * the crew first lifts him. One may be out at once for every two hens (rounded up), and the gap
+   * is shared between them, so a bigger crew is sent for more often.
+   */
+  staffEveryTicks: 6 * 60,
+  staffFirstTicks: 2 * 60,
+  /**
+   * The dancers: two of the house's hens are on the couch with him, this far either side of him,
+   * and they are the first out for him — both at once, off the couch, when the first of the staff
+   * would have come. After them the staff come as they always did.
+   */
+  dancers: 2,
+  dancerSpread: 11,
+  /** Faster than a hen walks (0.9), and more than twice as fast as one carrying him. */
+  staffSpeed: 1.25,
+  staffDepthSpeed: 0.9,
+  staffHalfWidth: 5,
+  /**
+   * How far behind him one stands to pull, past its own half-width: an arm's length, so a hen
+   * stood over him pecking the way she faces does not reach it. She has to turn round.
+   */
+  staffArm: 9,
+  /** Units a tick one that has him drags him back the way he came, and what each more adds. */
+  dragSpeed: 0.45,
+  dragSpeedPerExtra: 0.15,
+  /** Pecks one that HAS him shrugs off before the next puts it down. One on its way has none. */
+  staffGrip: 1,
+  /** How close one gets to a hen carrying him, and how long it tugs before he comes off her back. */
+  staffGrabReach: 9,
+  staffGrabTicks: 24,
+  /** How long one that has been put down lies there. */
+  staffFallTicks: 30
 } as const;
 
 /**
@@ -281,6 +349,28 @@ const resolveCourseBlock = ({ blocks = 1, block = 0 }: BrawlCrewCourse): number 
   return Math.max(0, Math.min(count - 1, Math.floor(block)));
 };
 
+/** Whether this block is the course's back room: the finale is the LAST block's, and only when the course asks for it. */
+const isBackRoomBlock = (course: BrawlCrewCourse, blockIndex: number): boolean => {
+  return course.finale === "backRoom" && blockIndex === Math.max(1, Math.floor(course.blocks ?? 1)) - 1;
+};
+
+/**
+ * The room for a crew: the couch in the second window, the wallet, and the staff — one out at
+ * once for every two hens, the gap between them shared out so each still has its six seconds.
+ */
+const furnishBackRoom = (crew: number, waves: readonly BrawlCrewWave[]): BrawlCrewBackRoom => {
+  const { couchLead, couchZ, bills, staffEveryTicks } = BRAWL_CREW_BACK_ROOM;
+  const staffOut = Math.ceil(crew / 2);
+
+  return {
+    couchX: (waves[1]?.lockX ?? 0) + couchLead,
+    couchZ,
+    bills,
+    staffOut,
+    staffEveryTicks: Math.floor(staffEveryTicks / staffOut)
+  };
+};
+
 /**
  * One block of the street, furnished for the crew and laid out from the course's seed. Each block
  * draws from its own stream, so block 2 is the same street on a three-block course and a
@@ -290,11 +380,15 @@ const resolveCourseBlock = ({ blocks = 1, block = 0 }: BrawlCrewCourse): number 
 export const resolveBrawlCrewBlock = (course: BrawlCrewCourse): BrawlCrewBlock => {
   const blockIndex = resolveCourseBlock(course);
   const crew = resolveBrawlCrewSize(course.crew);
+  const isBackRoom = isBackRoomBlock(course, blockIndex);
+  // The back room is always the boss block's skeleton — three waves, the last one the bouncer's —
+  // however short the course, because the room needs a window to find him in and one to get him out of.
+  const shapeIndex = isBackRoom ? Math.max(2, blockIndex) : blockIndex;
   const random = createMulberry32((course.seed ^ Math.imul(blockIndex + 1, 0x9e3779b9)) | 0);
   const waves: BrawlCrewWave[] = [];
   let spawnCount = 0;
 
-  resolveRelayShapes(blockIndex).forEach((shape, index) => {
+  resolveRelayShapes(shapeIndex).forEach((shape, index) => {
     const wave = dealWave(random, scaleShape(shape, crew), index, spawnCount);
 
     waves.push(wave);
@@ -303,8 +397,10 @@ export const resolveBrawlCrewBlock = (course: BrawlCrewCourse): BrawlCrewBlock =
 
   const spawns = waves.flatMap((wave) => wave.spawns);
   const length = (waves.length + 1) * BRAWL_CREW_WORLD.width;
-  const { cleanWaveBonus, heartsMax, heartWorth, standingBase, bossHpPerHen, goons, henMargin } = BRAWL_CREW_WORLD;
+  const { cleanWaveBonus, heartsMax, heartWorth, standingBase, bossHpPerHen, goons, henMargin, blockTicks } = BRAWL_CREW_WORLD;
   const goonsWorth = spawns.reduce((total, spawn) => total + goons[spawn.kind].worth, 0);
+  const backRoom = isBackRoom ? furnishBackRoom(crew, waves) : null;
+  const walletWorth = backRoom === null ? 0 : backRoom.bills * BRAWL_CREW_BACK_ROOM.billWorth * crew;
 
   return {
     index: blockIndex,
@@ -313,20 +409,30 @@ export const resolveBrawlCrewBlock = (course: BrawlCrewCourse): BrawlCrewBlock =
     waves,
     exitX: length - henMargin * 3,
     spawns,
-    hazard: dealHazard(random, blockIndex, waves),
+    // The room's hazard is furniture and stands where the floor has it; the street's is dealt.
+    hazard: isBackRoom
+      ? { kind: "pool", x: (waves[0]?.lockX ?? 0) + BRAWL_CREW_BACK_ROOM.poolLead, width: BRAWL_CREW_WORLD.hazardWidth }
+      : dealHazard(random, shapeIndex, waves),
     standingCap: standingBase + crew,
     bossHp: goons.boss.hp + bossHpPerHen * (crew - 1),
-    total: goonsWorth + waves.length * cleanWaveBonus * crew + heartsMax * heartWorth * crew
+    clockTicks: backRoom === null ? blockTicks : BRAWL_CREW_BACK_ROOM.clockTicks,
+    backRoom,
+    total: goonsWorth + waves.length * cleanWaveBonus * crew + heartsMax * heartWorth * crew + walletWorth
   };
 };
 
 /** What a whole course is worth to a crew of one size: the number its banked worth is put over. */
-export const resolveBrawlCrewCourseTotal = (course: { seed: number; blocks: number; crew: number }): number => {
+export const resolveBrawlCrewCourseTotal = (course: {
+  seed: number;
+  blocks: number;
+  crew: number;
+  finale?: BrawlCrewFinaleKind;
+}): number => {
   const blocks = Math.max(1, Math.floor(course.blocks));
   let total = 0;
 
   for (let block = 0; block < blocks; block += 1) {
-    total += resolveBrawlCrewBlock({ seed: course.seed, blocks, block, crew: course.crew }).total;
+    total += resolveBrawlCrewBlock({ seed: course.seed, blocks, block, crew: course.crew, finale: course.finale }).total;
   }
 
   return total;

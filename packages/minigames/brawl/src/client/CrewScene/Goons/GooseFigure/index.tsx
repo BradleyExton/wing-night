@@ -2,7 +2,7 @@ import type { BrawlGoonState } from "@wingnight/shared";
 
 import { Honk } from "../Honk/index.js";
 import type { BrawlGoonPalette } from "../palette.js";
-import { resolveLimbPath, resolveReach, resolveWalkFrame, rotatePoint, roundUnit, type Point } from "../rig/index.js";
+import { resolveLimbPath, resolveReach, resolveWalkFrame, rotatePoint, roundUnit, type GoonCostume, type Point } from "../rig/index.js";
 import { Stars } from "../Stars/index.js";
 import { resolveGoosePose, type GoosePose } from "./pose/index.js";
 import * as styles from "./styles.js";
@@ -92,6 +92,19 @@ const Chain = ({ base, palette }: { base: Point; palette: BrawlGoonPalette }): J
   </g>
 );
 
+// Crossover's floor staff: a red bow tie at the base of the neck, two wings off one knot.
+const BowTie = ({ base, palette }: { base: Point; palette: BrawlGoonPalette }): JSX.Element => {
+  const x = roundUnit(base.x + 0.1);
+  const y = roundUnit(base.y + 0.8);
+
+  return (
+    <g data-brawl-goon-costume="house">
+      <path className={`${palette.rage} ${palette.stroke} ${styles.link}`} d={`M ${x} ${y} l -1.15 -0.7 v 1.4 Z M ${x} ${y} l 1.15 -0.7 v 1.4 Z`} />
+      <circle className={`${palette.rage} ${palette.stroke} ${styles.link}`} cx={x} cy={y} r={0.3} />
+    </g>
+  );
+};
+
 /**
  * The Barrie goose with a rig in it, in its own drawing units — feet on the origin, facing right —
  * for the goose and, bigger and angrier, the boss. The state picks the pose (`./pose`); the tick
@@ -101,12 +114,14 @@ export const GooseFigure = ({
   state,
   tick,
   palette,
-  variant
+  variant,
+  costume
 }: {
   state: BrawlGoonState;
   tick: number;
   palette: BrawlGoonPalette;
   variant: Variant;
+  costume?: GoonCostume;
 }): JSX.Element | null => {
   const pose = resolveGoosePose(state, resolveWalkFrame(tick));
 
@@ -143,6 +158,7 @@ export const GooseFigure = ({
         <Leg hip={rotatePoint(HIP_NEAR, pose.tilt)} foot={pose.near} palette={palette} />
         <path className={`${palette.neck} ${rimmed}`} d={resolveLimbPath(base, bend, head, 1.7, 1.2)} />
         {variant === "boss" && <Chain base={base} palette={palette} />}
+        {variant === "goose" && costume === "house" && <BowTie base={base} palette={palette} />}
         <g transform={`translate(${head.x} ${head.y}) rotate(${pose.bill})`}>
           <ellipse className={`${palette.neck} ${rimmed}`} cx={0} cy={0} rx={1.3} ry={1.05} />
           <path className={palette.plumage} d={CHIN} />

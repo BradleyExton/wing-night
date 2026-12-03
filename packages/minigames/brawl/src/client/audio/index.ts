@@ -34,7 +34,11 @@ export type BrawlCueName =
   | "handoff"
   | "bay"
   | "bell"
-  | "boss";
+  | "boss"
+  | "till"
+  | "snore"
+  | "cab"
+  | "bins";
 
 export const BRAWL_CUE_NAMES: readonly BrawlCueName[] = [
   "peck",
@@ -55,7 +59,11 @@ export const BRAWL_CUE_NAMES: readonly BrawlCueName[] = [
   "handoff",
   "bay",
   "bell",
-  "boss"
+  "boss",
+  "till",
+  "snore",
+  "cab",
+  "bins"
 ];
 
 // The pack folder its recorded takes live in: `assets/sfx/brawl/honk-1.mp3` is a take of `honk`.
@@ -97,7 +105,13 @@ export const BRAWL_CUE_MIN_GAP_MS: Record<BrawlCueName, number> = {
   handoff: 900,
   bay: 1500,
   bell: 1500,
-  boss: 2500
+  boss: 2500,
+  // The back room's four. A bill goes once a song; he is put down as often as a thumb slips, and
+  // one snore covers a flurry of it; the cab and the bins are endings, told twice like the others.
+  till: 800,
+  snore: 1500,
+  cab: 2500,
+  bins: 2500
 };
 
 /**
@@ -269,6 +283,56 @@ const CUE_VOICES: Record<BrawlCueName, CueVoice> = {
     playTone(rig, { startAt, durationSeconds: 1.2, type: "sawtooth", fromHz: 65.4, toHz: 61, peak: 0.3, attackSeconds: 0.35 });
     playTone(rig, { startAt, durationSeconds: 1.2, type: "sawtooth", fromHz: 98, toHz: 92, peak: 0.2, attackSeconds: 0.4 });
     playNoise(rig, { startAt, durationSeconds: 1, peak: 0.08, filterType: "lowpass", fromHz: 300, toHz: 140 });
+  },
+  // A bill leaves his wallet: an old till. Two clicks of the keys, the bright double ring of its
+  // bell, and the drawer knocking open under it.
+  till: (rig, startAt) => {
+    for (const at of [0, 0.06]) {
+      playNoise(rig, { startAt: startAt + at, durationSeconds: 0.03, peak: 0.3, filterType: "bandpass", fromHz: 3200, q: 2 });
+    }
+
+    playTone(rig, { startAt: startAt + 0.12, durationSeconds: 0.5, type: "sine", fromHz: 2637, peak: 0.24, attackSeconds: 0.003 });
+    playTone(rig, { startAt: startAt + 0.12, durationSeconds: 0.4, type: "sine", fromHz: 3951, peak: 0.12, attackSeconds: 0.003 });
+    playTone(rig, { startAt: startAt + 0.2, durationSeconds: 0.5, type: "sine", fromHz: 3136, peak: 0.2, attackSeconds: 0.003 });
+    playTone(rig, { startAt: startAt + 0.3, durationSeconds: 0.14, type: "sine", fromHz: 150, toHz: 70, peak: 0.3 });
+  },
+  // He is off her back and has not noticed: one snore. A low rattling breath in, and a thin
+  // whistle out through the beak.
+  snore: (rig, startAt) => {
+    playTone(rig, { startAt, durationSeconds: 0.55, type: "sawtooth", fromHz: 58, toHz: 74, peak: 0.26, attackSeconds: 0.12 });
+    playNoise(rig, { startAt, durationSeconds: 0.55, peak: 0.2, filterType: "bandpass", fromHz: 260, toHz: 420, q: 2.4 });
+    playTone(rig, { startAt: startAt + 0.62, durationSeconds: 0.5, type: "sine", fromHz: 1250, toHz: 780, peak: 0.1, attackSeconds: 0.08 });
+    playNoise(rig, { startAt: startAt + 0.62, durationSeconds: 0.45, peak: 0.07, filterType: "highpass", fromHz: 3200 });
+  },
+  // He's in the cab: the clear's three notes up, then — as he is slid onto the back seat — the
+  // door thumping shut, two toots of the horn and the engine pulling away up the lot.
+  cab: (rig, startAt) => {
+    playTone(rig, { startAt, durationSeconds: 0.1, type: "triangle", fromHz: 659, peak: 0.26 });
+    playTone(rig, { startAt: startAt + 0.09, durationSeconds: 0.1, type: "triangle", fromHz: 880, peak: 0.26 });
+    playTone(rig, { startAt: startAt + 0.18, durationSeconds: 0.3, type: "triangle", fromHz: 1319, peak: 0.28 });
+    playTone(rig, { startAt: startAt + 1.2, durationSeconds: 0.16, type: "sine", fromHz: 120, toHz: 48, peak: 0.5 });
+    playNoise(rig, { startAt: startAt + 1.2, durationSeconds: 0.09, peak: 0.36, filterType: "lowpass", fromHz: 1400, toHz: 300 });
+
+    for (const at of [1.42, 1.62]) {
+      playTone(rig, { startAt: startAt + at, durationSeconds: 0.13, type: "square", fromHz: 392, peak: 0.12, attackSeconds: 0.01 });
+      playTone(rig, { startAt: startAt + at, durationSeconds: 0.13, type: "square", fromHz: 494, peak: 0.1, attackSeconds: 0.01 });
+    }
+
+    playTone(rig, { startAt: startAt + 1.5, durationSeconds: 0.9, type: "sawtooth", fromHz: 62, toHz: 148, peak: 0.2, attackSeconds: 0.2 });
+    playNoise(rig, { startAt: startAt + 1.5, durationSeconds: 0.9, peak: 0.1, filterType: "lowpass", fromHz: 300, toHz: 900 });
+  },
+  // Out with the bins: the scuffle of the staff taking hold, and then the crew landing among the
+  // bins out the back — lids, cans and one long clatter settling.
+  bins: (rig, startAt) => {
+    playNoise(rig, { startAt, durationSeconds: 0.18, peak: 0.22, filterType: "bandpass", fromHz: 900, toHz: 500, q: 1.2 });
+
+    for (const [index, hz] of [2400, 1500, 3100, 1900, 2700, 1300].entries()) {
+      playNoise(rig, { startAt: startAt + 1.7 + index * 0.075, durationSeconds: 0.07, peak: 0.34 - index * 0.03, filterType: "bandpass", fromHz: hz, q: 4 });
+      playTone(rig, { startAt: startAt + 1.7 + index * 0.075, durationSeconds: 0.12, type: "square", fromHz: hz / 3, toHz: hz / 3.4, peak: 0.05, attackSeconds: 0.002 });
+    }
+
+    playTone(rig, { startAt: startAt + 1.7, durationSeconds: 0.3, type: "sine", fromHz: 130, toHz: 44, peak: 0.46 });
+    playNoise(rig, { startAt: startAt + 2.15, durationSeconds: 0.4, peak: 0.12, filterType: "bandpass", fromHz: 2200, toHz: 1200, q: 3 });
   }
 };
 

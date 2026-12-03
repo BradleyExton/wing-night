@@ -17,7 +17,13 @@ import type { RecreatePrompt } from "../content/recreate/index.js";
 import { isContestantPhoneLeg, type ContestantTurn, type RoundDeviceModes } from "../contestantTurn/index.js";
 import type { CrewTurn } from "../crewTurn/index.js";
 import type { BordenBottle, BordenFrame, BordenHenStats, BordenOutcome } from "../borden/types.js";
-import type { BrawlCrewFrame, BrawlCrewHenStats, BrawlCrewOutcome } from "../brawl/crew/types.js";
+import type {
+  BrawlCrewBackRoomTally,
+  BrawlCrewFinaleKind,
+  BrawlCrewFrame,
+  BrawlCrewHenStats,
+  BrawlCrewOutcome
+} from "../brawl/crew/types.js";
 import type {
   MountClimbRules,
   MountInputSample,
@@ -634,6 +640,15 @@ export type BrawlBestTurn = {
   total: number;
 };
 
+// The body the back room is about (docs/minigames/brawl-crew-spec.md §5), as a surface names and
+// draws him: a cast figure like any player's. On tonight's roster he is his own hen in his own
+// team's colour; named by the pack alone he has no player id, no team and no outfit.
+export type BrawlSleeperFigure = Omit<BrawlPlayerFigure, "playerId"> & { playerId: string | null };
+
+// One player's numbers over a turn: the street's, and the back room's beside them (all nought on
+// a turn that ended on the beach). `carried` is whole units toward the door.
+export type BrawlTurnStats = BrawlCrewHenStats & BrawlCrewBackRoomTally;
+
 // Nothing about a block is secret — the whole street is on the TV as it happens — so the host
 // and display carry the same fields. The course is a RULE, not a roll: every team fights the same
 // `blocksPerTurn` blocks off `courseSeed`, each furnished for the crew that showed up.
@@ -643,6 +658,13 @@ export type BrawlMinigameViewFields = {
   blockIndex: number;
   blocksPerTurn: number;
   courseSeed: number;
+  // The level this team's turn ends on, dealt when the turn starts: the back room when the pack
+  // names a sleeper who is not on this team, otherwise the beach. With `courseSeed` and
+  // `blocksPerTurn` it is everything a screen needs to lay a block out.
+  finale: BrawlCrewFinaleKind;
+  // Who the pack says is asleep at Crossover's, or null when it names nobody. Carried on every
+  // team's turn, his own included, so a surface can say why that team gets the beach.
+  sleeper: BrawlSleeperFigure | null;
   // The team's players in roster order: who could step out, for the ready beat's "not out yet".
   roster: BrawlPlayerFigure[];
   blocks: BrawlMinigameBlock[];
@@ -653,7 +675,7 @@ export type BrawlMinigameViewFields = {
   // The turn to beat, fixed for the whole turn; null until a team before this one has banked.
   bestTurn: BrawlBestTurn | null;
   // Once the turn is over: what each player did, by player id, for the results card.
-  turnStats: Record<string, BrawlCrewHenStats> | null;
+  turnStats: Record<string, BrawlTurnStats> | null;
 };
 
 export type BrawlMinigameHostView = MinigameHostViewBase & BrawlMinigameViewFields;

@@ -39,7 +39,9 @@ export type BrawlWave = {
 };
 
 /** The thing on each block's street a goon can be shoved into: Dunlop's patio railing, the bay, the plinth. */
-export type BrawlHazardKind = "railing" | "bay" | "plinth";
+// `pool` is the crew game's alone: the pool tables on the floor at Crossover's
+// (docs/minigames/brawl-crew-spec.md §5). The relay never deals it.
+export type BrawlHazardKind = "railing" | "bay" | "plinth" | "pool";
 
 /**
  * A spot on the street, `x` to `x + width` in block x. Goons and the hen walk over it freely; a

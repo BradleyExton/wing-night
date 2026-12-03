@@ -4,10 +4,19 @@ import { BRAWL_CREW_WORLD, type BrawlCrewBlock } from "@wingnight/shared";
  * Which stretch of Barrie a block is (docs/minigames/brawl-crew-spec.md §0.7): Dunlop Street
  * first, then the waterfront, then Centennial Beach ending at the Spirit Catcher — and every block
  * past the third is the beach again, because the course only gets harder, not longer in Barrie.
+ * `backRoom` is the other way a turn can end: indoors, at Crossover's (§5).
  */
-export type BrawlSetting = "dunlop" | "waterfront" | "beach";
+export type BrawlSetting = "dunlop" | "waterfront" | "beach" | "backRoom";
 
-export const resolveBrawlSetting = (blockIndex: number): BrawlSetting => {
+/**
+ * `isBackRoom` is whether the block is the turn's finale at Crossover's (§5): the last block of a
+ * turn that was dealt it, whichever index that is. It is not on the street at all.
+ */
+export const resolveBrawlSetting = (blockIndex: number, isBackRoom = false): BrawlSetting => {
+  if (isBackRoom) {
+    return "backRoom";
+  }
+
   if (blockIndex <= 0) {
     return "dunlop";
   }
@@ -44,6 +53,11 @@ export const STREET_BANDS = {
   railTop: 57,
   boardwalkTop: 65.5
 } as const;
+
+/** Whether a block of the turn a view describes is its back room: the last block of a turn dealt that finale. */
+export const isBackRoomBlock = (view: { finale?: string; blocksPerTurn: number }, blockIndex: number): boolean => {
+  return view.finale === "backRoom" && blockIndex === view.blocksPerTurn - 1;
+};
 
 /** The screen y of a figure's feet at depth `z`: the only depth cue a flat brawler gets. */
 export const resolveGroundY = (z: number): number => STREET_BANDS.bandBackY + z;

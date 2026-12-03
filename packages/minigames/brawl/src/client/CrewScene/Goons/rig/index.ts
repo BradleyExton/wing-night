@@ -19,7 +19,11 @@ export type GoonProps = {
   tick: number;
   palette: BrawlGoonPalette;
   clank?: number | null;
+  /** What it wears over its own drawing: `house` is Crossover's floor staff, a goose in a bow tie. */
+  costume?: GoonCostume;
 };
+
+export type GoonCostume = "house";
 
 /** A walk frame lasts this many ticks: two frames a stride, about four steps a second. */
 export const GOON_WALK_FRAME_TICKS = 8;

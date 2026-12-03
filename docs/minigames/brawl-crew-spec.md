@@ -4,9 +4,10 @@ Status: **Spec (draft)** — replaces the relay in [brawl-spec.md](brawl-spec.md
 game, same id (`BRAWL`), same name; the relay's spec stays the record of what is in the code
 until step 8 below folds this file into it.
 
-Last updated: 2026-11-17 (steps 1–5 of §0.8 built: a team plays it from its own phones on the real street, with the wall's crew strip, wave meter, endings, sound and results — §0.10. Unplayed on real phones, the TV or the tablet. Steps 6–9 remain.)
+Last updated: 2026-11-21 (the back room's five steps are all built: a whole extraction is now played in the e2e suite and the room is in `DESIGN.md` §2.14A — §5.10, step F5. Earlier the same day the back room got its own clock in the sign, its own three endings, its own awards and its own sounds — §5.9, step F4. Before that, 2026-11-20: two of the house's dancers are now on the couch with the sleeper and are the first out for him, and the building has been repainted from the reference pictures — §5.3, §5.7. Earlier the same day the back room at Crossover's was built through its scene — §5, steps F1 to F3: the sim has the room, the runtime deals it when the pack names a sleeper, and the street draws it and him, with his wallet on the wall. It plays end to end in the dev sandbox, where the fixture names one. No real pack names one yet, so a night still ends on the beach; Brad has not played the real thing. Before that, 2026-11-17: steps 1–5 of §0.8 built: a team plays it from its own phones on the real street, with the wall's crew strip, wave meter, endings, sound and results — §0.10. Unplayed on real phones, the TV or the tablet. Steps 6–9 remain.)
 
-> **§0 is the build plan; §1–§3 are the reasoning it rests on; §4 is what is still open.**
+> **§0 is the build plan; §1–§3 are the reasoning it rests on; §4 is what is still open; §5 is
+> the finale slot and the first level built for it, the back room.**
 > Decisions are marked with whose they are: **(Brad)** is a call he made on 2026-11-16, in chat or
 > on a question card; **(prototype)** is a value he played and called fine; everything else is
 > mine and is his to overrule. The ones I most want overruled or confirmed are collected in §4.
@@ -278,7 +279,7 @@ Actions: `stepOut {}` (phone; a team player, block `ready`), `walk { dir }`, `pe
 (phone, or the tablet's own hen in tablet mode), `startBlock {}` (host any time a block is
 ready; or a crew phone on blocks ≥ 1 after `readyAtMs`), `pulse {}` (server), `skipBlock {}`,
 `resetTurn {}` (host). Rules (`minigameRules.brawl`): `blocksPerTurn` (3), `courseSeed`
-(20261001); `heartPrice` is removed.
+(20261001); `heartPrice` is removed; `sleeper` (nobody) is §5.2's.
 
 The phone plumbing changes, and AGENTS.md §3.5 changes with it in the same commit:
 
@@ -782,4 +783,401 @@ job, and the fix is more geese per hen, not a wider camera.
    2026-11-16 ruling that phones on the night are for the arcade games only — his call.
    **First concrete candidate (2026-11-17):** the last block as a swappable finale level, the
    first of them indoors at Crossover's — [ideas/brawl-back-room-finale.md](ideas/brawl-back-room-finale.md).
-   An idea file with options and a prototype to play first; nothing built.
+   Prototyped, played and passed by Brad (2026-11-18 and 2026-11-20); now §5, with its sim built.
+
+## 5) The finale: a slot, and the back room in it
+
+The last block of a turn is a **finale**: a level dealt to the turn, of which more will be built
+**(Brad, 2026-11-17)**. The first is the back room at Crossover's. The reasoning, the references
+for the building, the options that were not picked and the principles check are in
+[ideas/brawl-back-room-finale.md](ideas/brawl-back-room-finale.md); this section is what was
+decided and what is built. Decisions are marked as in §0.
+
+**Where it stands (2026-11-21):** all five steps of §5.6 are built and pinned: the sim has the
+room, the runtime deals it to a team, scores it and carries it to every screen, the scene draws
+the building, the sleeper, the dancers and the staff (§5.7), the room has its own clock in the
+sign, its own three endings, its own awards and its own sounds (§5.9), and a whole extraction is
+played in the e2e suite (§5.10). **It is playable at
+`/dev/minigame/brawl?seed=fixture`**: Skip block twice, Start, then W A S D or the arrows and
+Space. The throwaway lab is deleted. No real pack names a sleeper yet — that is one line in the
+pack's `gameConfig.json`, and it is Brad's to add once he has played the room and likes it.
+Nobody has played it but a script (§5.7).
+
+### 5.1 Locked
+
+- **Finales are swappable, and Crossover's is the first (Brad).** The two blocks of street before
+  it are every team's.
+- **Centennial Beach stays, as the finale for the sleeper's own team (Brad).** When his team is the
+  crew he is on the street, so they finish against the boss at the Spirit Catcher as today.
+- **Geese on staff, and two dancers on him (Brad, 2026-11-20).** Two of the house's hens are on
+  the couch with him and come for the crew once they try to take him; after them it is the geese
+  on staff. This replaces his earlier call that nobody pecks a dancer. The two on the stage are
+  still scenery.
+- **He is carried, not herded (Brad, after playing both).**
+- **A press of PECK puts him down, and that is inside the two-verb rule (Brad).**
+- **The finale's clock is 120 seconds (Brad).** It is his wallet.
+- **The staff are their own geese and they drag him back (Brad, 2026-11-20, after playing the
+  rebuilt prototype: "its good").** He was not asked which pace he played. The lab opens on "a
+  few" (one every six seconds), so that is the pace built; "a lot" is not.
+- **The repo calls him "the sleeper" (Brad).** His name and head come from the pack on the night.
+  No real name, story or reference photo goes into a commit.
+
+### 5.2 The slot
+
+- **A course names its finale.** `BrawlCrewCourse.finale` is `"beach"` or `"backRoom"`, and
+  furnishes the course's **last block only**. Left out it is the beach, so every caller that
+  exists today gets exactly the street it got before.
+- **A finale is still a block.** It has waves, a camera that locks on each, an exit line and a
+  total, and it ends in the same three outcomes (`cleared`, `wipe`, `timeout`). So the runtime's
+  reducer, pulse, settling and scoring take one without knowing which it is. What a finale may
+  add is its own clock (`block.clockTicks`, which every block now carries), its own furniture on
+  the block (`block.backRoom`) and its own part of the frame (`frame.backRoom`).
+- **No plug-in interface yet, on purpose.** There is one finale that is not the street. The shape
+  a second one needs is not known, and the rule for which team gets which is worth designing once,
+  against two. Until then the back room's hooks are five named calls in `simulate` (below).
+- **Who gets which is the runtime's job, not the sim's, and it is dealt once, when a turn
+  starts** (`resolveFinale`): the back room for every team unless the sleeper is on the active
+  team; and **no sleeper named in the pack means the beach for everybody**, which is the
+  committed sample, the sandbox and the public teaser. The view carries `finale` beside
+  `courseSeed` and `blocksPerTurn` — the three things a screen lays a block out from — and
+  `sleeper`, his figure, on every team's turn including his own.
+- **The pack names him** in `minigameRules.brawl.sleeper`, in one of two ways:
+
+  ```json
+  "sleeper": { "playerId": "p7" }
+  "sleeper": { "name": "…", "avatarSrc": "avatars/….png" }
+  ```
+
+  A `playerId` on tonight's roster makes him his own cast hen in his team's colour, and gives
+  that team the beach. A `name` (and optionally a head, pack-relative like any avatar) is
+  somebody who is not at the party: a bare hen, and **every team rescues him**. Both together use
+  the roster's hen under the pack's name and head. An id nobody has tonight falls back to the
+  name; with no name either there is nobody to rescue and no back room. The config loader refuses
+  a sleeper with neither. "Every team rescues an absent sleeper" is what the idea file suggested
+  and is Brad's to overrule (§5.8); the other answer is one line in `resolveFinale`.
+
+### 5.3 The back room's rules, as built
+
+`packages/shared/src/brawl/crew/backRoom`, with its numbers in `BRAWL_CREW_BACK_ROOM` (`world`).
+The street's step calls in at five places: a press of PECK, the camera, a beak, the end of a
+tick, and the block's ending. Every call is a no-op on a block of street.
+
+- **The room is the boss block's skeleton**: the same three waves the beach deals from the same
+  seed, the last one the boss's, and an exit run. Always three waves, even on a one-block course.
+- **He lies on the couch**, 100 into the second window, at the back wall.
+- **Lifting him is the revive.** An up hen standing still (stick centred, beak shut, not reeling)
+  within the revive's reach of him for `reviveTicks` (90) has him on her back. The count is his:
+  two hens do not halve it, and it restarts the tick nobody is standing over him.
+- **Carrying him** she walks at 60% of her speed, in every direction, and he is wherever she is.
+- **He comes off her back** when she presses PECK (and the press still pecks), when she is hit
+  (he stays where she stood, she is knocked on), when she goes down or sits out, and when one of
+  the staff has tugged at her for 24 ticks unpecked.
+- **The dancers are the first out for him.** Two of the house's hens are on the couch with him,
+  11 either side of him on his line. Two seconds after the crew first lifts him they both get up
+  off it at once — whatever the room allows out — and are from then on two of the staff in every
+  rule below: the same speed, the same tug, the same drag, the same pecks. Only where they start
+  and what is drawn differ (`kind: "dancer"`). They do not hurt a hen; the fight is over him.
+- **The staff** come after the dancers, one every six seconds, in from behind at the window's
+  left edge on his line, at 1.25 a tick (a hen walks 0.9, a carrier 0.54). **One may be out at once for every two hens, rounded up, and
+  the six seconds is shared between them** — 1, 1, 2, 2, 3 out for crews of one to five, the next
+  due after 6, 6, 3, 3 and 2 seconds. That scaling is mine and unfelt: Brad played alone, with one
+  out at a time (§5.8).
+- **On the floor they drag him back.** One runs to an arm's length behind him, takes hold and
+  pulls him back the way he came at 0.45 a tick, and each more that has him adds 0.15. A hen stood
+  over him pecking the way she faces does not reach it. He is never dragged out of the window the
+  camera holds, and stops far enough in that the one pulling is still on the screen.
+- **A beak finds the nearest thing in its box**, goose or staff. One of the staff on its way goes
+  down to one peck; one that has hold of him shrugs the first off and goes down to the second.
+  They hurt nobody, nothing shoves them, the wave does not wait for them and they are worth
+  nothing. A peck slides her onto a staff's line as it does a goose's.
+- **The camera waits for him.** Its left edge goes no further than 30 short of him, so a wave he
+  has not been brought to never opens, and a crew that walks on without him stands at the edge of
+  the screen until the bell.
+- **The room is cleared when he is over the way-out line on a hen's back**, the last wave down.
+  A hen over it without him is nothing.
+- **The wallet is the clock.** Eight bills. None goes in the first 50 seconds; then one at the end
+  of every ten, the eighth at the bell (`resolveBrawlCrewBills`). Each bill left when he gets out
+  is worth one for every hen in the crew, banked beside the hearts, and the eight are in the
+  block's total. So the room is marked out of the beach's kit plus `8 × crew`.
+- **The bell** is `timeout` at 120 s: what was banked stays, no hearts, no bills. **A wipe** is the
+  street's.
+- **What the frame says happened**: `lift`, `putDown`, `tug`, `grab`, `shrug`, `shoo`, `bill`, for
+  the scene and the sound to ring. Per hen, by slot, `frame.backRoom.tallies` counts lifts, drops,
+  distance carried toward the door and staff seen off.
+- **Still pure**: the same thumbs give the same frame, and a screen that picks the room up
+  part-way lands on the server's (pinned, through JSON). No transcendentals.
+
+### 5.4 What the bots say
+
+`brawlCrewRescuer` is a crew that has learnt the room: she revives, sees off the staff that is
+hers, fights a wave that is up (putting him down first), and with the room quiet lifts him,
+carries him or walks behind him. On the street she is the brawler. 30 seeds a cell, block 2 of a
+three-block course:
+
+| Crew | Beach, brawlers | Back room, rescuers | Bills kept | Share banked, beach / room |
+|---|---|---|---|---|
+| 1 | 30 of 30, 35 s | 30 of 30, 49 s | 7.5 | 100% / 97% |
+| 2 | 30 of 30, 32 s | 30 of 30, 45 s | 8.0 | 100% / 99% |
+| 3 | 30 of 30, 33 s | 30 of 30, 44 s | 8.0 | 96% / 97% |
+| 4 | 30 of 30, 34 s | 30 of 30, 44 s | 8.0 | 96% / 97% |
+| 5 | 30 of 30, 34 s | 30 of 30, 45 s | 8.0 | 93% / 98% |
+
+Run again on 2026-11-20 with the two dancers in: they start nearer him than the staff did, and a
+crew that answers them still loses nothing to speak of.
+
+- **The two finales are worth much the same to a crew that plays properly**: within five points
+  of each other at every size, pinned at six. This is the balance the two-finales rule needed.
+- **Mashers never get him out** (0 of 150): they never stand still. They bank about a quarter of
+  the room.
+- **A crew that carries him and never turns round never gets him out** (0 of 90, dragged back
+  about 850 units a block). The staff are the rule that matters, as in the lab.
+- **A crew that never lifts him** fights two waves, waits at the edge of the screen and banks
+  about 43% at the bell.
+- **What this does not say.** Bots answer the staff the tick they appear and never fumble a lift,
+  so these are ceilings: perfect play keeps the whole wallet, and nothing here measures how many
+  bills a table of people loses. The lab's scripted crews paid six to fourteen seconds for the
+  staff; a person will pay more.
+
+### 5.5 Not built, and where this differs from the idea file
+
+- **The bouncer does not go for the carrier.** The idea file gave the boss that one new rule.
+  Brad did not play it, so the boss is the street's boss. Worth trying once it can be seen.
+- **The pool tables are built**: the room's hazard is its own kind (`pool`), authored 150 into
+  the first window rather than dealt, drawn as two tables down the whole depth of the band. The
+  pins of §5.4 were run again with it and did not move.
+- **Herding, staff "off" and "a lot", the 90-second clock and "no charges"** were the lab's
+  toggles and are gone.
+- **Staff seen off is counted and nobody is named for it.** The sim keeps four numbers a hen
+  (`frame.backRoom.tallies`: lifts, drops, whole units carried, staff seen off) and the runtime
+  sums them into the view's `turnStats`. Two of them are awards now (§5.9); lifts and staff seen
+  off are on no card.
+
+### 5.6 Order of work
+
+Each step ends with the gate green, as §0.8.
+
+| Step | Where | What |
+|---|---|---|
+| **F1. Sim — DONE 2026-11-20** | `packages/shared/src/brawl/crew` | The slot, the room's rules, the rescuer bot, the pins of §5.4 |
+| **F2. Runtime — DONE 2026-11-20** | `packages/minigames/brawl/src/runtime`, `client/useCrewFrame` | Rules gain the sleeper; the finale dealt per team; totals with the wallet from the first screen; views carry `finale` and his figure; `tallies` into the turn's stats; every screen lays the last block out as the server dealt it. Pinned through the reducer: two rescuers fight the room to the cab on the server's clock |
+| **F3. Scene — DONE 2026-11-20, and repainted from the references the same day** | `client/CrewScene`, `DisplayBrawlSurface` | The building end to end, the pool tables, the cab; the sleeper on the couch, on the floor and across a hen's back, with the lift's ring; the staff in the house's colours; the dancers; his wallet on the wall; the room's own verb line and ending lines. The lab is deleted, the sandbox fixture names a sleeper, and the tablet's pad answers a keyboard. §5.7 has what a first pass leaves |
+| **F4. Surfaces and sound — DONE 2026-11-21** | display, host, `CrewScene`, `audio` | His wallet in the sign's clock slot with the next bill burning and the track under the sign lit by it; the carrier marked on her chip; the ready plate naming him; the room's own three endings drawn; the bouncer and the floor staff dressed; two awards and the room's own results title; a till, a snore, a cab and the bins. §5.9 |
+| **F5. E2E and docs — DONE 2026-11-21** | `tests/e2e`, `DESIGN.md` §2.14A | One whole extraction in the sandbox, played from the keyboard on a clock the test owns; the surface language gains the room. §5.10 |
+
+### 5.7 The scene, as built
+
+`client/CrewScene/Backdrop/BackRoom` is the building, drawn once like any block's street and slid
+by the camera. Its walls stand on the block's own windows (`plan`), so nothing in it is a number
+the sim does not have:
+
+| Stretch | Where | What is drawn |
+|---|---|---|
+| The front lot | up to 60 into window 0 | The listing's front: a long low box of dark red brick under a pale coping, an orange fascia with yellow words over each pair of steel doors (CROSSOVER'S, and the parody HENS HENS HENS), clipped cedars, the little white sign about parking at the rear, a sidewalk with a yellow kerb, cracked tarmac. The pole sign (`@wingnight/scenery`, `signOnly`) stands in front of it. One doorway stands open with the floor's light in it. The crew starts here |
+| The floor | to the curtain, wave 0 | Violet tube lights with a blue halo across a black ceiling; the stage under a canopy edged in red and amber bulbs with a chequered valance, two brass poles, mirrors behind and red rope light along its lip; two house hens dancing on it; a lit chequered-flag panel by the doors; the chairs put up on a table. Then the pool room, which opens straight onto it: a wall of TVs with a blue beer neon among them (BIRD LIGHT, not a real beer), pale disc lamps hung over the tables, the cues racked on the wall, and the tables themselves — slate felt in acid-green rails on a black cabinet |
+| The back room | window 1, wave 1 | The bead curtain and a velvet rope, a pink neon that says "private", a low table of empties, a lamp, a mirror, a palm, and the red couch at the sim's `couchX` — its seat comes down to the back of the band, so a body lying there is lying on it. Invented: no reference shows this room |
+| The rear | window 2, wave 2 | Back of house under a strip light: painted block, kegs, cases on shelving, the rota on a pin-board, a mop bucket, and the steel door under a lit EXIT |
+| Out the back | the exit run | The listing's patio: a cream block wall with the numbered steel door and the black drink ledges on it, dark timber posts under a slatted roof that stripes the concrete slab, pine benches, a cedar in a planter. Then a board fence, the bins, the rear lot, and the cab — chequered down its side, its lamps on — parked just past the way-out line |
+
+Every colour is still a house token, set as a `--bn-*` custom property on the scene's root
+(`CrewScene/styles.ts`). Where the building's own colour sits between two tokens it is mixed from
+them with `color-mix` — the violet of the tubes from the blue and the pink, the acid of the rails
+from the lime and the gold, the brick from the red and the hearth — so no literal colour entered.
+The reference pictures are Brad's and are not in the repo; what each shows is in
+[the idea file](ideas/brawl-back-room-finale.md).
+
+- **The sleeper** is a figure in the one depth-sorted layer (`SleeperSlot`): his own cast hen, in
+  his own team's colour when he has one, in the cast's `ko` pose, under his name and "zzz". The
+  ring that closes round a downed hen closes round him while somebody stands over him. On a hen's
+  back he is drawn from HER paint, a step in front of her, so an ending that moves her takes him.
+- **The two dancers** (`DancerSlot`) are the cast's hen in the house's pink (`HouseDancer`, the
+  same drawing as the two on the stage): the cast's free-running jig while they are on him, his
+  name lifted over their heads; then, from the same slot, walking, pecking while they have hold,
+  and out cold. No ring and no name. They are drawn on the couch from the sim's own spots
+  (`resolveBrawlCrewDancerSpots`), so each gets up from exactly where she was dancing.
+- **The staff** are the street's own goose in a black coat with a red back (`StaffSlot`, a palette
+  swap, so they are told from the wave's geese by colour alone): walking while they run, the
+  lunge's stretched neck while they have hold of him or of his carrier, on their backs once seen
+  off.
+- **The wallet** is in the sign (§5.9).
+- **Words**: the status line under the street is the room's own for this block; the three endings
+  are called "He's in the cab!", "Wallet's empty!" and "Out with the bins!".
+- **The sandbox** (`/dev/minigame/brawl`): its fixture is now three blocks and names a sleeper who
+  is on nobody's team, so every sandbox team ends at Crossover's. With the server running the
+  sandbox reads the pack instead, which names nobody; add `?seed=fixture`.
+- **A keyboard** drives the tablet's pad (W A S D or the arrows, and Space), so a laptop can play.
+
+What the scene still leaves is listed with F4, in §5.9.
+
+**Verified by a script, not by a person.** A keyboard script plays the fixture's room through the
+real sandbox in headless Chrome, one hen alone (§5.9 has the runs). Brad has not played it.
+
+**One thing the script turned up, worth knowing at a table.** A screen draws the fight a tick or
+two ahead of the frame the server holds (§0.5: it never steps back). So a thumb that moves in the
+same instant the ring closes — or stops in the instant she crosses the line — can land a tick
+before the server gets there: the count restarts, or she is standing a step short of the line.
+The script did this every time until it was made to wait a quarter of a second, as a person does.
+Over a network the thumb arrives late and the effect runs the other way; on the tablet's own
+block and the teaser it is real but two ticks wide. It is the revive's too, and has been since
+§0.5 was built.
+
+### 5.8 Open
+
+Brad's:
+
+- **When the sleeper is not at the party**: everyone rescues him, or nobody does? Built as
+  everyone (§5.2).
+- **The public teaser**: with nobody named it never shows the interior. Right, or should it have a
+  stock regular to rescue?
+- **A cab from the waterfront to the highway**: good enough for the geography?
+- **Does he know?** His head will be asleep on a couch on the TV in front of the room.
+- **The back room itself**: where it is off the floor and what is in it. No reference shows it.
+- **Are the staff worth anything, and does the wave meter show them?** Built as worth nothing.
+- **What "fight you" means for the dancers.** Built as the staff's own rules: they come for HIM,
+  tug him off her back and drag him to the couch, and go down to a peck. They do not peck a hen.
+  If they should cost a heart, that is a new rule and the pins of §5.4 have to be run again.
+- **Both dancers get up at once at every crew size**, so a hen alone has two on her where she had
+  one of the staff. The bots do not mind (§5.4); a person alone might.
+
+- **The two awards' names.** "The mule" for whoever carried him furthest and "Butterfingers" for
+  whoever dropped him most are mine.
+- **At the bell with him still on the couch** nothing is drawn happening to him: nobody had moved
+  him, so there is nobody to tuck him back in. The words still say he was.
+
+Mine, for a table:
+
+- **Whether the carrier's chip should lose her name.** While she has him her chip says "Has him"
+  in gold in place of it; her head and her slot's ring are still there to find her by.
+- **How the staff scale with the crew.** One out for every two hens is the specials' rule borrowed.
+  Five people may make them trivial (five beaks) or three at once may be too many to see.
+- **Whether the lift should take the revive's full second and a half.** It happens more often.
+- **The stick's dead zone.** The room's central act is standing still on a spot, and the eight-way
+  stick has still not been felt on a real phone (§4.3).
+
+### 5.9 The sign, the endings and the sound, as built (F4)
+
+**His wallet is the sign's clock.** `DisplayBrawlSurface/Wallet` sits in the house marquee's
+clock slot — which this game otherwise leaves empty, because BRAWL has no engine timer — for the
+whole of the room's block, the ready beat included, so the room has seen the clock full before it
+starts.
+
+- **Eight notes and the dollars left.** A note still in the wallet is green; one that has gone is
+  its dashed outline.
+- **The next note burns.** The one that is next to go burns down from its top edge through its own
+  song, the first through the whole of the long opening one, so something on the clock is always
+  moving (`resolveBrawlCrewBillShare`, in the sim beside the rule it draws). The wall redraws it
+  in twentieths, which is twice a second at most.
+- **A note that goes leaves the sign.** It lifts off its place, tips and drops away down the wall
+  (`bill-fly`, in the client's stylesheet), once. Nobody on the stage catches it: the stage is two
+  rooms behind the crew by the time the first one goes.
+- **The track under the sign is lit by it.** The house clock line's own look, drawn from the sim's
+  tick: full at the start, out at the bell.
+- **Under the last bill** the note, the dollars and the line go to `heat`, the line pulses and the
+  dollars grow: the largest, loudest thing on the sign (principle 1).
+- **The tablet reads the dollars out in its rail**, beside the worth. No notes: its street has the
+  thumbs over it.
+
+**The crew strip marks the carrier.** While a hen has him her chip is lit gold from behind and
+says "Has him" where her name was, so the room knows whose back to watch. Down and away still win.
+
+**The ready plate names him.** At the room's door the plate adds one line — who is asleep in the
+back room, and to get him out before his wallet is empty — on a phones turn and a tablet's. It is
+the block's one new rule, read before the clock starts (principle 16).
+
+**The three endings are the room's own** (`beatTimeline`, `roomPaint`, painted by `scenePainter`).
+Each is 2.4 seconds, inside the server's hold like the street's.
+
+| Ending | The words | What is drawn |
+|---|---|---|
+| Cleared | "He's in the cab!", and what his wallet came to | The crew walks on over the line and hops, as on the street. He is slid off his carrier's back into the cab's back seat and gone behind its door; the cab pulls away up the lot and off the window, his name still over its roof |
+| The bell | "Wallet's empty!", "Tucked back in, pockets inside out" | The bell, and the crew slumps. Two of the staff run in from the back room's side, hoist him from wherever he was — the floor, or the back of the hen who had him — and carry him back the way he came, off the window's edge |
+| A wipe | "Out with the bins!", "And he slept through the lot" | The bay's punchline, indoors: two of the staff come in from the back door for each downed hen, pick her up between them and carry her out toward it, slot by slot. He is left where he lies |
+
+- **The cab** was turned to face the way it leaves and moved to stand across the way-out line,
+  whole inside the last window; before, more than a third of it was off the wall's right edge.
+  It is still part of the street's own drawing: the ending slides one group of it for a second.
+- **The staff in the endings** are the bay's own two geese a body (`BayLift`) in the house's
+  colours.
+- **The turn's card** is titled for the room: "Got him out!" ("Got him out clean!" at full worth)
+  or "He's still in there".
+
+**Two awards** join the street's three on the turn's card, after a turn that ended in the room:
+**The mule**, who carried him furthest toward the door (shown in metres, ten of the street's units
+each), and **Butterfingers**, who dropped him most. Like the others, neither is given when nobody
+scored or the whole crew tied.
+
+**Costumes.** The bouncer is the boss with the palette swapped: a black T-shirt, back and front,
+under the same red eye and gold chain. A goose in the room's waves is floor staff: the street's
+goose in a red bow tie. Both, and the staff's waistcoat, are in `CrewScene/housePalette`.
+
+**Sound.** Four voices on BRAWL's board, synthesised like the rest:
+
+| Cue | When | What it is |
+|---|---|---|
+| `till` | A bill leaves his wallet | Two clicks of the keys, a bright double ring, the drawer |
+| `snore` | He is off her back: her own peck, a hit, or the staff's tug | One rattling breath in and a whistle out. It replaces the going-down whistle the tug had borrowed |
+| `cab` | The room is cleared | The clear's three notes, then the door, two toots and the engine pulling away, timed to the picture |
+| `bins` | A wipe in the room | A scuffle, then lids and cans a second and a half later, as the last hen leaves |
+
+The room's bell is the street's bell. A recorded take in the pack (`assets/sfx/brawl/till-1.mp3`
+and so on) replaces a voice, as for every other cue; there are none yet.
+
+What F4 leaves:
+
+- **The rest of the wave is not dressed.** The raccoon, the gull, the swan and the helmet goose
+  come in as the street draws them.
+- **The bouncer still does not go for the carrier** (§5.5).
+- **"Has him" stays lit on her chip through the cab ending**: the ending plays over the block's
+  last frame, in which she still has him.
+- **Nobody has heard the four sounds.** They are tables of numbers written without a speaker; the
+  timings against the picture were worked out, not listened to.
+
+**Verified by a script, not by a person (2026-11-21).** The keyboard script played the fixture's
+room through the real sandbox in headless Chrome, one hen alone, and each ending was photographed
+through its beat:
+
+- **Out**, three runs of four. The two logged in full took 52 seconds and kept seven bills: the
+  cab, "Got him out!", and the two awards on the card.
+- **A wipe**, the fourth run: the same script went down to the room's last wave on a machine that
+  was busy with other work — it answers on a 40 ms timer and is sensitive to that — and the staff
+  carried her out toward the back door.
+- **The bell**: a script that lifts him once, lets him go and then only guards him. The bills
+  went one every ten seconds from the fiftieth, the last at the bell; the staff carried him back.
+
+Brad has not played it.
+
+### 5.10 The extraction in the suite (F5)
+
+`tests/e2e/brawl-sandbox.spec.ts` now plays the room from its door to the turn's card: "gets the
+sleeper out of Crossover's". The player is a script (`tests/e2e/brawl-rescuer.ts`) at the tablet's
+own keyboard pad, one hen alone against the fixture's room.
+
+- **She reads the street off the page.** Every figure carries the sim's numbers for a harness
+  (where the hen is, what each goon is doing, where he is and whether he is on the couch, the
+  floor or a back), and she decides from those alone: go to him, stand over him, carry him right,
+  put him down when the house or a wave is close, see them off, pick him up again.
+- **The clock is the test's.** The fight is stepped off `Date.now()` and drawn off
+  `performance.now()` and `requestAnimationFrame`, so the spec installs Playwright's clock, stops
+  it before Start and steps it a twentieth of a second between her decisions. A busy machine can
+  no longer starve her: this is the fix for the run in §5.9 where the same script, on the wall
+  clock, went down to the room's last wave. It also plays faster than life when the machine lets
+  it: a 53-second extraction took 20 to 48 seconds of test across five runs.
+- **It is close to one fight, not exactly one.** Five runs in a row, on a machine at a load
+  average over 30, all got him out with seven bills left, in 52.85 to 53.2 seconds of the
+  block's clock. The spread is React's own commits,
+  which are not on the page's clock: a goon's state can reach the page a decision late.
+- **What it pins**: he starts on the couch, is carried, and is put down on the floor on the way;
+  her chip in the sign is marked while she has him; the dancers get up; the block clears with
+  money left; the callout says he is in the cab and what is still in his wallet, to the dollar;
+  the cab stands still, then pulls away, on the wall and on the tablet; the beat ends; the card
+  says he is out and gives The mule, on both screens.
+- **The lesson of §5.7, met again.** The first draft let go of the keys the moment the page drew
+  the ending and she stopped a tick short of the line in the fight that counts. She now plays on
+  for three tenths of a second, as a person does.
+
+`DESIGN.md` §2.14A is the room's surface language: the building, the sleeper, how the house is
+told from the street, the wallet in the sign, the carrier's chip, the ready plate, the three
+endings, the card and the sounds.
+
+Not in the suite: the bell and the wipe in the room (the reducer's tests and `beatTimeline`'s pin
+them; only a script's photographs in §5.9 show them drawn), a crew of more than one in the room
+(the sandbox has one pad until §0.8 step 7), and anything a speaker would tell you.

@@ -1,6 +1,14 @@
 import { isBrawlGoonGuarded } from "../../world/index.js";
-import type { BrawlCrewBlock, BrawlCrewFrame, BrawlCrewGoon, BrawlCrewHen, BrawlCrewInput, BrawlCrewWalk } from "../types.js";
-import { BRAWL_CREW_WORLD } from "../world/index.js";
+import type {
+  BrawlCrewBlock,
+  BrawlCrewFrame,
+  BrawlCrewGoon,
+  BrawlCrewHen,
+  BrawlCrewInput,
+  BrawlCrewStaff,
+  BrawlCrewWalk
+} from "../types.js";
+import { BRAWL_CREW_BACK_ROOM, BRAWL_CREW_WORLD } from "../world/index.js";
 
 /**
  * Hens that play themselves: what the balance tests pin the street against, and what the dev
@@ -132,6 +140,137 @@ export const brawlCrewBrawler: BrawlCrewBot = (frame, block, slot) => {
   // She presses in time with the cooldown rather than leaving the thumb down: a fresh press opens
   // a peck a rest sooner than a held one repeats (`peckHoldRestTicks`).
   return { dir: 0, held: !isBrawlGoonGuarded(goon) && frame.tick >= hen.peckCooldownUntilTick };
+};
+
+/** How close one of the staff gets to a hen carrying him alone before she puts him down to deal with it. */
+const RESCUER_ALONE_REACH = 40;
+/** Where an escort walks: this far behind him, between him and the edge the staff come in from. */
+const RESCUER_ESCORT_BEHIND = 12;
+
+/**
+ * Which of the staff is this hen's to see off, if any: each one standing, in the order they came
+ * out, goes to the nearest up hen who is not carrying him and has none yet. A crew with nobody
+ * free leaves them to the carrier herself (`resolveLoneThreat`).
+ */
+const resolveStaffFor = (hen: BrawlCrewHen, frame: BrawlCrewFrame, carrier: number | null): BrawlCrewStaff | null => {
+  const taken = new Set<number>();
+
+  for (const staff of frame.backRoom?.staff ?? []) {
+    if (staff.koTick !== null) {
+      continue;
+    }
+
+    let guard: BrawlCrewHen | null = null;
+    let guardDistance = 0;
+
+    for (const other of frame.hens) {
+      if (other.state !== "up" || other.slot === carrier || taken.has(other.slot)) {
+        continue;
+      }
+
+      const distance = Math.abs(other.x - staff.x) + Math.abs(other.z - staff.z) * 2;
+
+      if (guard === null || distance < guardDistance) {
+        guard = other;
+        guardDistance = distance;
+      }
+    }
+
+    if (guard === null) {
+      return null;
+    }
+
+    if (guard.slot === hen.slot) {
+      return staff;
+    }
+
+    taken.add(guard.slot);
+  }
+
+  return null;
+};
+
+/** Seeing one of the staff off: onto its line, turned to face it, into reach, and a peck in time with the cooldown. */
+const peckStaff = (hen: BrawlCrewHen, staff: BrawlCrewStaff, tick: number): BrawlCrewBotThumbs => {
+  const dx = staff.x - hen.x;
+  const dz = staff.z - hen.z;
+  const side: -1 | 1 = dx >= 0 ? 1 : -1;
+  const isInReach = Math.abs(dx) <= WORLD.henRadius + WORLD.peckReach + BRAWL_CREW_BACK_ROOM.staffHalfWidth - 3;
+  const isOnLine = Math.abs(dz) <= WORLD.peckDepthBand - 2;
+
+  if (!isInReach || !isOnLine) {
+    return { dir: resolveDir(isInReach ? 0 : side, Math.abs(dz) > 2 ? signOf(dz) : 0), held: false };
+  }
+
+  if (hen.facing !== side) {
+    return { dir: resolveDir(side, 0), held: false };
+  }
+
+  return { dir: 0, held: tick >= hen.peckCooldownUntilTick };
+};
+
+/**
+ * The rescuer: a crew that has learnt the back room. On a block of street she is the brawler. In
+ * the back room, in this order: she gets a downed teammate up; she sees off the one of the staff
+ * that is hers; while a wave is up she fights it (and, carrying him, puts him down first); with
+ * the room quiet she lifts him if she is the nearest free hen to him, carries him toward the door
+ * if he is on her back, and otherwise walks a few steps behind him, where the staff come from. A
+ * hen carrying him with nobody free to guard her puts him down herself when one of them is close.
+ */
+export const brawlCrewRescuer: BrawlCrewBot = (frame, block, slot) => {
+  const room = frame.backRoom;
+  const hen = frame.hens[slot];
+
+  if (room === null || hen === undefined || hen.state !== "up") {
+    return brawlCrewBrawler(frame, block, slot);
+  }
+
+  const { sleeper } = room;
+  const isCarrier = sleeper.carrier === slot;
+  const PUT_DOWN: BrawlCrewBotThumbs = { dir: 0, held: true };
+  const isAlone = !frame.hens.some((other) => other.state === "up" && other.slot !== slot);
+
+  if (resolveFallen(hen, frame.hens) !== null && (!isCarrier || isAlone)) {
+    return isCarrier ? PUT_DOWN : brawlCrewBrawler(frame, block, slot);
+  }
+
+  const mine = resolveStaffFor(hen, frame, sleeper.carrier);
+
+  if (mine !== null) {
+    return peckStaff(hen, mine, frame.tick);
+  }
+
+  if (isCarrier && isAlone && room.staff.some((one) => one.koTick === null && Math.abs(one.x - hen.x) < RESCUER_ALONE_REACH)) {
+    return PUT_DOWN;
+  }
+
+  if (frame.cameraLocked && frame.goons.some(isFightable)) {
+    return isCarrier ? PUT_DOWN : brawlCrewBrawler(frame, block, slot);
+  }
+
+  if (isCarrier) {
+    return { dir: 1, held: false };
+  }
+
+  const distanceTo = (other: BrawlCrewHen): number => Math.abs(other.x - sleeper.x) + Math.abs(other.z - sleeper.z);
+  const isLifter =
+    sleeper.carrier === null &&
+    frame.hens.every((other) => {
+      return other.state !== "up" || other.slot === slot || distanceTo(other) > distanceTo(hen) ||
+        (distanceTo(other) === distanceTo(hen) && other.slot > slot);
+    });
+  const dz = sleeper.z - hen.z;
+
+  if (isLifter) {
+    const dx = sleeper.x - hen.x;
+    const isOver = Math.abs(dx) <= WORLD.reviveReach - 2 && Math.abs(dz) <= WORLD.peckDepthBand - 2;
+
+    return isOver ? STAND : { dir: resolveDir(Math.abs(dx) > WORLD.reviveReach - 4 ? signOf(dx) : 0, Math.abs(dz) > 2 ? signOf(dz) : 0), held: false };
+  }
+
+  const behind = sleeper.x - RESCUER_ESCORT_BEHIND - hen.x;
+
+  return { dir: resolveDir(Math.abs(behind) > 6 ? signOf(behind) : 0, Math.abs(dz) > WORLD.peckDepthBand - 2 ? signOf(dz) : 0), held: false };
 };
 
 /**

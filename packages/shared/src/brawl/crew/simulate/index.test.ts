@@ -31,6 +31,8 @@ const handBlock = (crew: number, goons: HandSpawn[] = []): BrawlCrewBlock => {
     hazard: null,
     standingCap: WORLD.standingBase + crew,
     bossHp: WORLD.goons.boss.hp,
+    clockTicks: WORLD.blockTicks,
+    backRoom: null,
     total:
       spawns.reduce((total, spawn) => total + WORLD.goons[spawn.kind].worth, 0) +
       WORLD.cleanWaveBonus * crew +

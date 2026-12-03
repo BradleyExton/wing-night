@@ -11,6 +11,8 @@ export const readyBeatCopy = {
 
     return out >= roster ? "Everybody's out — over to the host" : "No phone? You sit this one out. Host starts the fight.";
   },
+  // The back room's one rule, said before its clock starts.
+  rescue: (sleeperName: string): string => `${sleeperName} is asleep in the back room. Get him out before his wallet's empty.`,
   tabletLead: "On the tablet",
   tabletLine: (playerName: string | null): string => (playerName === null ? "One hen, one block" : `${playerName}'s block`)
 } as const;

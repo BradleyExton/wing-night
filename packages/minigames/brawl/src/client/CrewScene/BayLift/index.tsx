@@ -5,6 +5,7 @@ import { resolveGroundY } from "../Backdrop/layout/index.js";
 import { resolveGoonBodyTransform } from "../drawTick/index.js";
 import { Goose, brawlGoonPalette } from "../Goons/index.js";
 import type { BayBeat } from "../beatTimeline/index.js";
+import { STAFF_PALETTE } from "../housePalette/index.js";
 import * as styles from "./styles.js";
 
 /** One hen's share of the bay beat's cast, by her slot: her two geese, and her splash. */
@@ -39,7 +40,7 @@ const round2 = (value: number): number => Math.round(value * 100) / 100;
  * null beat. `x` and `z` are where she lies; the splash lands at the bottom of the window under
  * her, where Kempenfelt Bay is as far as the room is concerned.
  */
-export const paintBayLift = (refs: BayLiftRefs | null, slot: number, at: { x: number; z: number }, beat: BayBeat | null): void => {
+export const paintBayLift = (refs: BayLiftRefs | null, slot: number, at: { x: number; z: number }, beat: Pick<BayBeat, "geese" | "splash"> | null): void => {
   if (refs === null) {
     return;
   }
@@ -73,11 +74,15 @@ export const paintBayLift = (refs: BayLiftRefs | null, slot: number, at: { x: nu
  * The bay beat's cast, for a crew of `crew`: two geese a hen that swoop in and carry her off the
  * top of the frame, and the splash Kempenfelt Bay throws up at the bottom of it when she lands
  * (`data-brawl-bay`). The geese are the street's own goose drawing, mid-lunge, so the room knows
- * exactly who did it. Mounted only while the beat plays: a fight pays nothing for it.
+ * exactly who did it. Mounted only while the beat plays: a fight pays nothing for it. The back
+ * room's endings borrow the same cast in the house's colours (`house`) — two of the staff a body,
+ * walking it out or back along the floor — and never show the splash.
  */
-export const BayLift = forwardRef<BayLiftRefs, { crew: number }>(({ crew }, ref): JSX.Element => {
+export const BayLift = forwardRef<BayLiftRefs, { crew: number; house?: boolean }>(({ crew, house = false }, ref): JSX.Element => {
   const geese = useRef<(SVGGElement | null)[][]>([]);
   const splashes = useRef<(SVGGElement | null)[]>([]);
+  // In the back room the geese who carry a body off are the house's own staff, in its waistcoat.
+  const palette = house ? STAFF_PALETTE : brawlGoonPalette;
 
   useImperativeHandle(ref, () => ({ geese: geese.current, splashes: splashes.current }));
 
@@ -94,7 +99,7 @@ export const BayLift = forwardRef<BayLiftRefs, { crew: number }>(({ crew }, ref)
               display="none"
               data-brawl-bay-goose={`${slot}:${index}`}
             >
-              <Goose x={0} y={0} facing={1} state="attack" tick={(slot * 2 + index) * 8} palette={brawlGoonPalette} />
+              <Goose x={0} y={0} facing={1} state="attack" tick={(slot * 2 + index) * 8} palette={palette} />
             </g>
           ))}
           <g

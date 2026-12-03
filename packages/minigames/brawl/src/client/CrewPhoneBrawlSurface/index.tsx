@@ -44,6 +44,7 @@ export const CrewPhoneBrawlSurface = ({ view, pad, status, serverOrigin, onWalk,
           street={street}
           layout={layout}
           crew={shown.crew}
+          sleeper={view.sleeper}
           activeTurnTeamId={view.activeTurnTeamId}
           serverOrigin={serverOrigin}
           label={copy.sceneLabel}

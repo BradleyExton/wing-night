@@ -3,8 +3,8 @@ import type { MinigameDisplayRendererProps } from "@wingnight/minigames-core";
 import { BRAWL_CREW_WORLD, CONTESTANT_CONTROLLERS, type BrawlCrewFrame, type BrawlMinigameDisplayView } from "@wingnight/shared";
 import { NeonMarquee, ResultPlaque } from "@wingnight/surface";
 
-import { BEAT_MS } from "../../beats/index.js";
-import { resolveBrawlSetting } from "../../CrewScene/Backdrop/index.js";
+import { resolveBeatMs } from "../../beats/index.js";
+import { isBackRoomBlock, resolveBrawlSetting } from "../../CrewScene/Backdrop/index.js";
 import { CrewScene } from "../../CrewScene/index.js";
 import { resolveLiveBanked, resolveShownBlock } from "../../shownBlock/index.js";
 import { TurnAwards } from "../../TurnAwards/index.js";
@@ -18,15 +18,19 @@ import { BeatCallout } from "../BeatCallout/index.js";
 import { CrewStrip, type CrewStripHen } from "../CrewStrip/index.js";
 import { displayBrawlSurfaceCopy } from "../copy.js";
 import { ReadyBeat } from "../ReadyBeat/index.js";
+import { Wallet, WalletLine } from "../Wallet/index.js";
+import { useWallet } from "../Wallet/useWallet/index.js";
 import { WaveMeter } from "../WaveMeter/index.js";
 import * as styles from "./styles.js";
 
 const MemoCrewStrip = memo(CrewStrip);
 const MemoWaveMeter = memo(WaveMeter);
 
-/** The strip's hens as one short string: each one's hearts, state and star. It changes a handful of times a block. */
+/** The strip's hens as one short string: each one's hearts, state, star and whether she has him. It changes a handful of times a block. */
 const resolveStripSignature = (frame: BrawlCrewFrame | null): string => {
-  return frame === null ? "" : frame.hens.map((hen) => `${hen.hearts}${hen.state[0]}${hen.hitInWave ? "x" : "c"}`).join("|");
+  const carrier = frame?.backRoom?.sleeper.carrier ?? null;
+
+  return frame === null ? "" : frame.hens.map((hen) => `${hen.hearts}${hen.state[0]}${hen.hitInWave ? "x" : "c"}${hen.slot === carrier ? "z" : ""}`).join("|");
 };
 
 type StageProps = Pick<MinigameDisplayRendererProps, "activeTeamName" | "clock" | "clockLine" | "serverOrigin" | "handset"> & {
@@ -40,7 +44,7 @@ const resolveStatusLine = (view: BrawlMinigameDisplayView): string => {
   }
 
   if (view.phase === "running") {
-    return displayBrawlSurfaceCopy.verbs;
+    return isBackRoomBlock(view, view.blockIndex) ? displayBrawlSurfaceCopy.roomVerbs : displayBrawlSurfaceCopy.verbs;
   }
 
   if (view.blockIndex === 0) {
@@ -68,14 +72,19 @@ export const Stage = ({ view, activeTeamName, clock, clockLine, serverOrigin, ha
   const { street, layout } = useCrewFrame(shown, view);
   const drawnBanked = useStreetValue(street, (frame) => frame?.banked ?? null);
   const outcome = useStreetValue(street, (frame) => frame?.outcome ?? null);
+  // The back room's clock: null on a block of street, which has no wallet to show.
+  const wallet = useWallet(street, layout);
   const stripSignature = useStreetValue(street, resolveStripSignature);
   const meterSignature = useStreetValue(street, (frame) => (frame === null || layout === null ? "" : resolveWaveMeterSignature(resolveWaveMeter(frame, layout))));
   const figures = useCrewFigures(shown?.crew ?? [], stripSignature === "" ? 0 : stripSignature.split("|").length, view.activeTurnTeamId, serverOrigin);
   const hens = useMemo((): CrewStripHen[] => {
-    return (street.read()?.hens ?? []).flatMap((hen) => {
+    const frame = street.read();
+    const carrier = frame?.backRoom?.sleeper.carrier ?? null;
+
+    return (frame?.hens ?? []).flatMap((hen) => {
       const figure = figures[hen.slot];
 
-      return figure === undefined ? [] : [{ slot: hen.slot, figure, hearts: hen.hearts, state: hen.state, clean: !hen.hitInWave }];
+      return figure === undefined ? [] : [{ slot: hen.slot, figure, hearts: hen.hearts, state: hen.state, clean: !hen.hitInWave, carrying: hen.slot === carrier }];
     });
     // The signature IS the hens: the frame itself is a new object sixty times a second.
   }, [street, stripSignature, figures]);
@@ -87,10 +96,13 @@ export const Stage = ({ view, activeTeamName, clock, clockLine, serverOrigin, ha
   const isFinished = view.phase === "finished";
   const isFighting = shown?.status === "running";
   const isOnTheLine = shown?.status === "ready" && !isFinished;
+  const isRoom = shown !== null && isBackRoomBlock(view, shown.blockIndex);
   // The ending on screen: the shown block is over and this screen has drawn its last frame.
   const ending = shown !== null && shown.status === "done" ? outcome : null;
-  const hasResults = useAfter(isFinished ? `${shown?.blockIndex ?? ""}:${ending ?? "skipped"}` : null, ending === null ? 0 : BEAT_MS[ending]);
+  const hasResults = useAfter(isFinished ? `${shown?.blockIndex ?? ""}:${ending ?? "skipped"}` : null, ending === null ? 0 : resolveBeatMs(ending, isRoom));
   const next = view.blocks[view.blockIndex] ?? null;
+  // How the back room ended, for the turn's card: he is out, he is not, or the turn never had one.
+  const rescued = !isFinished || !isRoom ? null : ending === "cleared";
   const awards = useMemo(() => resolveTurnAwards(view.turnStats, view.roster), [JSON.stringify(view.turnStats), JSON.stringify(view.roster)]);
 
   useCrewSounds({ street, hazard: layout?.hazard?.kind ?? null, serverOrigin });
@@ -117,8 +129,8 @@ export const Stage = ({ view, activeTeamName, clock, clockLine, serverOrigin, ha
             </span>
           </>
         }
-        clock={clock}
-        clockLine={clockLine}
+        clock={wallet === null ? clock : <Wallet bills={wallet.bills} billsMax={wallet.billsMax} burn={wallet.burn} />}
+        clockLine={wallet === null ? clockLine : <WalletLine left={wallet.left} isLast={wallet.bills <= 1} />}
       />
       <div className={styles.arenaArea} data-brawl-display-arena>
         {layout !== null && shown !== null ? (
@@ -127,6 +139,7 @@ export const Stage = ({ view, activeTeamName, clock, clockLine, serverOrigin, ha
               street={street}
               layout={layout}
               crew={shown.crew}
+              sleeper={view.sleeper}
               activeTurnTeamId={view.activeTurnTeamId}
               serverOrigin={serverOrigin}
               label={displayBrawlSurfaceCopy.sceneLabel}
@@ -144,21 +157,23 @@ export const Stage = ({ view, activeTeamName, clock, clockLine, serverOrigin, ha
             onPhones={handset === CONTESTANT_CONTROLLERS.PHONE || shown.crew.length > 0}
             tabletPlayerName={view.roster.length === 0 ? null : (view.roster[shown.blockIndex % view.roster.length]?.name ?? null)}
             isFirstBlock={shown.blockIndex === 0}
+            sleeperName={isRoom ? (view.sleeper?.name ?? null) : null}
           />
         )}
         {ending !== null && shown !== null && !hasResults && (
           <BeatCallout
             outcome={ending}
-            setting={resolveBrawlSetting(shown.blockIndex)}
-            next={isFinished || next === null ? null : resolveBrawlSetting(next.blockIndex)}
+            setting={resolveBrawlSetting(shown.blockIndex, isBackRoomBlock(view, shown.blockIndex))}
+            next={isFinished || next === null ? null : resolveBrawlSetting(next.blockIndex, isBackRoomBlock(view, next.blockIndex))}
             nextOnTablet={shown.tablet}
+            bills={wallet?.bills ?? null}
           />
         )}
         {hasResults && (
           <div className={styles.resultOverlay} data-brawl-result="finished">
             <ResultPlaque
               tone={(view.points ?? 0) > 0 ? "hit" : "neutral"}
-              title={displayBrawlSurfaceCopy.finishedTitle(view.banked, view.total)}
+              title={displayBrawlSurfaceCopy.finishedTitle(view.banked, view.total, rescued)}
               detail={displayBrawlSurfaceCopy.finishedBlurb(view.banked, view.total)}
               points={displayBrawlSurfaceCopy.points(view.points ?? 0)}
               pointsCaption={activeTeamName}

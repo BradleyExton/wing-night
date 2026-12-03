@@ -12,6 +12,8 @@ type BeatCalloutProps = {
   next: BrawlSetting | null;
   /** Whether the next block is the tablet's own (one hen, the host's Start) rather than the crew's. */
   nextOnTablet: boolean;
+  /** Bills still in his wallet when the back room ended, or null on a block of street. */
+  bills?: number | null;
 };
 
 /**
@@ -21,16 +23,27 @@ type BeatCalloutProps = {
  * the pavement on a dark pool, because every beat ends on the hens and the words must not take
  * them.
  */
-export const BeatCallout = ({ outcome, setting, next, nextOnTablet }: BeatCalloutProps): JSX.Element => (
+export const BeatCallout = ({ outcome, setting, next, nextOnTablet, bills = null }: BeatCalloutProps): JSX.Element => {
+  const isRoom = setting === "backRoom";
+  const isLastClear = next === null && outcome === "cleared" && !isRoom;
+  const line = isRoom ? beatCalloutCopy.roomLine[outcome] : beatCalloutCopy.line[outcome];
+
+  return (
   <div className={styles.overlay} data-brawl-beat-callout={outcome}>
-    <span className={styles.lead}>{next === null && outcome === "cleared" ? beatCalloutCopy.lastLead : beatCalloutCopy.lead[outcome](beatCalloutCopy.setting[setting])}</span>
+    <span className={styles.lead}>{isLastClear ? beatCalloutCopy.lastLead : beatCalloutCopy.lead[outcome](beatCalloutCopy.setting[setting])}</span>
     <p className={outcome === "wipe" ? styles.lineBay : styles.line} data-brawl-beat-line={outcome}>
-      {next === null && outcome === "cleared" ? beatCalloutCopy.lastLine : beatCalloutCopy.line[outcome]}
+      {isLastClear ? beatCalloutCopy.lastLine : line}
     </p>
+    {isRoom && bills !== null && (
+      <span className={styles.wallet} data-brawl-beat-wallet={bills}>
+        {beatCalloutCopy.roomWallet[outcome](bills)}
+      </span>
+    )}
     {next !== null && (
       <span className={styles.next} data-brawl-beat-next>
         {beatCalloutCopy.next(beatCalloutCopy.settingNext[next], nextOnTablet)}
       </span>
     )}
   </div>
-);
+  );
+};

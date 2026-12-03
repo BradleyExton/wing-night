@@ -16,3 +16,6 @@ export const name =
 export const dot = "block h-[0.85em] w-[0.85em]";
 
 export const hint = "text-[clamp(0.9rem,1.25vw,1.5rem)] italic text-text/75";
+
+// What the back room's block is for, in the show's voice: the one line the plate adds at its door.
+export const rescue = "m-0 max-w-[32em] font-voice text-[clamp(1.1rem,1.9vw,2.3rem)] font-bold italic leading-tight text-gold";

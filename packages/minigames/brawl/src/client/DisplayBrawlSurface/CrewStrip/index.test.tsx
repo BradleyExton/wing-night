@@ -55,3 +55,13 @@ test("does keep her star only while the wave has not touched her and she is up",
   assert.match(render([hen(0, "Alex", { clean: false })]), /data-clean="false"/);
   assert.match(render([hen(0, "Alex", { state: "down" })]), /data-clean="false"/);
 });
+
+test("does say which hen has him on her back, in place of her name, and never while she is down", () => {
+  const html = render([hen(0, "Alex", { carrying: true }), hen(1, "Caitlin")]);
+
+  assert.match(html, /data-brawl-crew-chip="0"[^>]*data-carrying="true"/);
+  assert.match(html, /data-brawl-crew-chip="1"[^>]*data-carrying="false"/);
+  assert.match(html, /Has him/);
+  assert.doesNotMatch(html, />Alex</);
+  assert.match(render([hen(0, "Alex", { carrying: true, state: "down" })]), /Down!/);
+});

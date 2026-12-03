@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { BRAWL_CREW_WORLD, type BrawlCrewBlock, type BrawlCrewMember } from "@wingnight/shared";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { BRAWL_CREW_WORLD, type BrawlCrewBlock, type BrawlCrewMember, type BrawlSleeperFigure } from "@wingnight/shared";
 
+import { resolveHenFigure } from "../resolveHenFigure/index.js";
 import { useCrewFigures } from "../useCrewFigures/index.js";
 import { useStreetValue, type CrewStreet } from "../useCrewFrame/index.js";
 import { SKY_EXTENT, Sky, Street, resolveBrawlSetting, resolveStreetExtent } from "./Backdrop/index.js";
@@ -20,6 +21,8 @@ type CrewSceneProps = {
   street: CrewStreet;
   layout: BrawlCrewBlock;
   crew: readonly BrawlCrewMember[];
+  /** Who is asleep in the back room, when the block is one: drawn as his own cast hen. */
+  sleeper?: BrawlSleeperFigure | null;
   activeTurnTeamId: string | null;
   serverOrigin: string | null;
   label: string;
@@ -46,7 +49,7 @@ type CrewSceneProps = {
  * the figure layer redrawing a goon whose picture changed. The three endings — block clear, the bay, the bell — are played
  * here over the block's last frame, on this screen's own clock.
  */
-export const CrewScene = ({ street, layout, crew, activeTurnTeamId, serverOrigin, label, fit }: CrewSceneProps): JSX.Element => {
+export const CrewScene = ({ street, layout, crew, sleeper = null, activeTurnTeamId, serverOrigin, label, fit }: CrewSceneProps): JSX.Element => {
   const rootRef = useRef<HTMLDivElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<SVGGElement>(null);
@@ -60,6 +63,17 @@ export const CrewScene = ({ street, layout, crew, activeTurnTeamId, serverOrigin
   const bayRef = useRef<BayLiftRefs>(null);
   const henCount = useStreetValue(street, (frame) => frame?.hens.length ?? 0);
   const figures = useCrewFigures(crew, henCount, activeTurnTeamId, serverOrigin);
+  // His own hen in his own team's colour — never the crew's: on their turn he is one of the rivals.
+  const sleeperKey = layout.backRoom === null || sleeper === null ? null : JSON.stringify(sleeper);
+  const sleeperFigure = useMemo(() => {
+    if (sleeperKey === null) {
+      return null;
+    }
+
+    const figure = JSON.parse(sleeperKey) as BrawlSleeperFigure;
+
+    return resolveHenFigure({ figure: { ...figure, playerId: figure.playerId ?? "" }, activeTurnTeamId: null, serverOrigin });
+  }, [sleeperKey, serverOrigin]);
   // The bay's geese are only on the street while the bay beat plays: how many hens they are for.
   const [bayCrew, setBayCrew] = useState<number | null>(null);
   const figuresNow = useRef(figures);
@@ -98,7 +112,7 @@ export const CrewScene = ({ street, layout, crew, activeTurnTeamId, serverOrigin
     };
   }, [street]);
 
-  const setting = resolveBrawlSetting(layout.index);
+  const setting = resolveBrawlSetting(layout.index, layout.backRoom !== null);
   const streetExtent = resolveStreetExtent(layout);
 
   // Each slid layer is stood in the window by its own extent: a style no class can carry.
@@ -144,8 +158,8 @@ export const CrewScene = ({ street, layout, crew, activeTurnTeamId, serverOrigin
           <g ref={worldRef} data-brawl-world>
             <PickupLayer ref={pickupsRef} />
             <DunkSplash ref={dunkRef} kind={layout.hazard?.kind ?? null} />
-            <FigureLayer ref={figuresRef} figures={figures} />
-            {bayCrew !== null && <BayLift ref={bayRef} crew={bayCrew} />}
+            <FigureLayer ref={figuresRef} figures={figures} sleeper={sleeperFigure} room={layout.backRoom} />
+            {bayCrew !== null && <BayLift ref={bayRef} crew={bayCrew} house={layout.backRoom !== null} />}
           </g>
           <GoArrow ref={goRef} />
           <Bell ref={bellRef} />

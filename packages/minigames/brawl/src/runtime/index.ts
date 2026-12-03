@@ -1,10 +1,12 @@
 import type {
   BrawlBestTurn,
   BrawlCrewBlock,
+  BrawlCrewFinaleKind,
   BrawlCrewFrame,
   BrawlCrewMember,
   BrawlCrewWalk,
   BrawlPlayerFigure,
+  BrawlSleeperFigure,
   CrewPad,
   Player,
   Team
@@ -34,7 +36,8 @@ import {
   BRAWL_PULSE_TICKS,
   BRAWL_READY_HOLD_MS,
   type BrawlRuntimeBlock,
-  type BrawlRuntimeState
+  type BrawlRuntimeState,
+  type BrawlSleeperRule
 } from "./types/index.js";
 import { cloneBestTurn, resolveBrawlPhase, toBrawlDisplayView, toBrawlHostView } from "./views/index.js";
 
@@ -75,17 +78,60 @@ const resolveTeamFigures = (
   });
 };
 
+/**
+ * The sleeper as the surfaces draw him (docs/minigames/brawl-crew-spec.md §5). On tonight's roster
+ * he is his own cast figure, in the colour of whatever team he is seated with. Not on it — no id,
+ * or an id nobody has tonight — he is the name and head the pack gave, on a bare hen. An id nobody
+ * has and no name is nobody to rescue.
+ */
+const resolveSleeper = (rule: BrawlSleeperRule | null, players: readonly Player[], teams: readonly Team[]): BrawlSleeperFigure | null => {
+  if (rule === null) {
+    return null;
+  }
+
+  const player = rule.playerId === null ? undefined : players.find((entry) => entry.id === rule.playerId);
+
+  if (player !== undefined) {
+    const figure = toCastPlayerFigure(player, teams.find((team) => team.playerIds.includes(player.id)) ?? null);
+
+    return { ...figure, name: rule.name ?? figure.name, avatarSrc: rule.avatarSrc ?? figure.avatarSrc };
+  }
+
+  if (rule.name === null) {
+    return null;
+  }
+
+  return { playerId: null, name: rule.name, avatarSrc: rule.avatarSrc, teamId: null, genre: null, outfit: null };
+};
+
+/**
+ * Which level this team's turn ends on. The back room for everybody but the sleeper's own team:
+ * when his team is the crew he is on the street with them, not asleep at Crossover's, so they
+ * finish on the beach (Brad, 2026-11-17). With nobody named there is no back room at all.
+ */
+const resolveFinale = (sleeper: BrawlSleeperFigure | null, roster: readonly BrawlPlayerFigure[]): BrawlCrewFinaleKind => {
+  if (sleeper === null) {
+    return "beach";
+  }
+
+  return roster.some((figure) => figure.playerId === sleeper.playerId) ? "beach" : "backRoom";
+};
+
 // The street a block is fought on, for the crew it has. Laid out again on every action that steps
-// the fight, so the last one is kept: the layout is a pure function of these four numbers.
+// the fight, so the last one is kept: the layout is a pure function of these five values.
 let lastLayout: { key: string; block: BrawlCrewBlock } | null = null;
 
-const resolveLayout = (state: Pick<BrawlRuntimeState, "courseSeed" | "blocksPerTurn">, block: number, crew: number): BrawlCrewBlock => {
-  const key = `${state.courseSeed}:${state.blocksPerTurn}:${block}:${crew}`;
+const resolveLayout = (
+  state: Pick<BrawlRuntimeState, "courseSeed" | "blocksPerTurn" | "finale">,
+  block: number,
+  crew: number
+): BrawlCrewBlock => {
+  const key = `${state.courseSeed}:${state.blocksPerTurn}:${state.finale}:${block}:${crew}`;
 
   if (lastLayout === null || lastLayout.key !== key) {
     lastLayout = {
       key,
-      block: resolveBrawlCrewBlock({ seed: state.courseSeed, blocks: state.blocksPerTurn, block, crew })
+      block: resolveBrawlCrewBlock({ seed: state.courseSeed, blocks: state.blocksPerTurn, block, crew, finale: state.finale })
     };
   }
 
@@ -106,7 +152,8 @@ const createReadyBlock = (blockIndex: number, crew: BrawlCrewMember[] = [], read
     banked: 0,
     total: 0,
     skipped: false,
-    stats: null
+    stats: null,
+    tallies: null
   };
 };
 
@@ -248,7 +295,8 @@ const settleBlock = (
     frame,
     outcome: frame.outcome,
     banked: frame.banked,
-    stats: frame.hens.map((hen) => ({ ...hen.stats }))
+    stats: frame.hens.map((hen) => ({ ...hen.stats })),
+    tallies: frame.backRoom === null ? null : frame.backRoom.tallies.map((tally) => ({ ...tally }))
   };
 
   return finishBlock(state, done, atMs, pointsMax);
@@ -305,12 +353,17 @@ export const brawlRuntimePlugin: MinigameRuntimePlugin = {
     // The turn to beat, if a team before this one has set one. Fixed for the whole turn.
     const bestTurn = isBrawlRoundMemory(input.roundMemory) ? cloneBestTurn(input.roundMemory.bestTurn) : null;
 
+    const roster = resolveTeamFigures(activeTurnTeamId, input.players, input.teams);
+    const sleeper = resolveSleeper(rules.sleeper, input.players, input.teams);
+
     const initialState: BrawlRuntimeState = withTotals({
       activeTurnTeamId,
       activeTurnTeamName: input.teams.find((team) => team.id === activeTurnTeamId)?.name ?? null,
-      roster: resolveTeamFigures(activeTurnTeamId, input.players, input.teams),
+      roster,
       blocksPerTurn: rules.blocksPerTurn,
       courseSeed: rules.courseSeed,
+      finale: resolveFinale(sleeper, roster),
+      sleeper,
       blockIndex: 0,
       blocks: Array.from({ length: rules.blocksPerTurn }, (_unused, blockIndex) => createReadyBlock(blockIndex)),
       turnStartPoints: activeTurnTeamId === null ? 0 : (input.pendingPointsByTeamId[activeTurnTeamId] ?? 0),

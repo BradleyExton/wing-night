@@ -9,7 +9,18 @@ import type {
   BrawlCrewInput,
   BrawlCrewSpawn
 } from "../types.js";
-import { BRAWL_CREW_WALKS, BRAWL_CREW_WORLD, resolveBrawlCrewHenStart } from "../world/index.js";
+import {
+  createBrawlCrewBackRoomStart,
+  isBrawlCrewCarrier,
+  isBrawlCrewSleeperOut,
+  putDownBrawlCrewSleeperOnPress,
+  resolveBrawlCrewCameraCap,
+  resolveBrawlCrewStaffBoxes,
+  resolveBrawlCrewStaffPeck,
+  resolveBrawlCrewWalletWorth,
+  stepBrawlCrewBackRoom
+} from "../backRoom/index.js";
+import { BRAWL_CREW_BACK_ROOM, BRAWL_CREW_WALKS, BRAWL_CREW_WORLD, resolveBrawlCrewHenStart } from "../world/index.js";
 
 const WORLD = BRAWL_CREW_WORLD;
 
@@ -51,7 +62,8 @@ export const createBrawlCrewStart = (block: BrawlCrewBlock): BrawlCrewFrame => {
     wingDropped: false,
     banked: 0,
     events: [],
-    outcome: null
+    outcome: null,
+    backRoom: createBrawlCrewBackRoomStart(block)
   };
 };
 
@@ -127,18 +139,17 @@ const applyInputs = (frame: BrawlCrewFrame, inputs: readonly BrawlCrewInput[]): 
  * (and a little past it, so a goon about to arrive counts) within `peckDepthBand` of her line.
  * She slides onto that line while the peck is out, so the beak meets it.
  */
-const resolveAlignLine = (hen: BrawlCrewHen, goons: readonly BrawlCrewGoon[]): number | null => {
-  let best: BrawlCrewGoon | null = null;
+const resolveAlignLine = (hen: BrawlCrewHen, frame: BrawlCrewFrame): number | null => {
+  const goons = frame.goons
+    .filter((goon) => isStanding(goon) && goon.state !== "entering")
+    .map((goon) => ({ x: goon.x, z: goon.z, halfWidth: WORLD.goons[goon.kind].halfWidth }));
+  let best: number | null = null;
   let bestScore = 0;
 
-  for (const goon of goons) {
-    if (!isStanding(goon) || goon.state === "entering") {
-      continue;
-    }
-
-    const { halfWidth } = WORLD.goons[goon.kind];
-    const ahead = (goon.x - hen.x) * hen.facing;
-    const off = Math.abs(goon.z - hen.z);
+  // The back room's staff can be pecked too, so a beak slides onto one of their lines as it would a goose's.
+  for (const { x, z, halfWidth } of [...goons, ...resolveBrawlCrewStaffBoxes(frame)]) {
+    const ahead = (x - hen.x) * hen.facing;
+    const off = Math.abs(z - hen.z);
 
     if (ahead < -WORLD.henRadius - halfWidth || ahead > WORLD.henRadius + WORLD.peckReach + halfWidth + 4) {
       continue;
@@ -151,12 +162,12 @@ const resolveAlignLine = (hen: BrawlCrewHen, goons: readonly BrawlCrewGoon[]): n
     const score = off * 2 + Math.abs(ahead);
 
     if (best === null || score < bestScore) {
-      best = goon;
+      best = z;
       bestScore = score;
     }
   }
 
-  return best === null ? null : best.z;
+  return best;
 };
 
 /**
@@ -164,7 +175,7 @@ const resolveAlignLine = (hen: BrawlCrewHen, goons: readonly BrawlCrewGoon[]): n
  * `awayTicks`; a wanted peck opens once the cooldown and any reel allow; and she walks where the
  * stick points — slower while the beak is out, and across the band toward her peck's line rather
  * than where the stick says while she has one. She faces the way she walks along the street, never
- * the way she pecks.
+ * the way she pecks. With the back room's sleeper on her back she walks at `carryShare` of all of it.
  */
 const stepHen = (hen: BrawlCrewHen, frame: BrawlCrewFrame, tick: number): BrawlCrewHen => {
   if (hen.state !== "up") {
@@ -187,7 +198,7 @@ const stepHen = (hen: BrawlCrewHen, frame: BrawlCrewFrame, tick: number): BrawlC
       peckCooldownUntilTick: tick + WORLD.peckCooldownTicks,
       peckWantedUntilTick: -1,
       peckLanded: false,
-      alignZ: resolveAlignLine(hen, frame.goons)
+      alignZ: resolveAlignLine(hen, frame)
     };
   }
 
@@ -202,7 +213,7 @@ const stepHen = (hen: BrawlCrewHen, frame: BrawlCrewFrame, tick: number): BrawlC
   }
 
   const step = BRAWL_CREW_WALKS[next.walk];
-  const share = pecking ? WORLD.peckWalkShare : 1;
+  const share = (pecking ? WORLD.peckWalkShare : 1) * (isBrawlCrewCarrier(frame, hen.slot) ? BRAWL_CREW_BACK_ROOM.carryShare : 1);
   const isDiagonal = step.x !== 0 && step.z !== 0;
   const dx = step.x * (isDiagonal ? WORLD.henDiagonalX : WORLD.henWalkSpeed) * share;
   const dz =
@@ -249,14 +260,17 @@ const moveCamera = (frame: BrawlCrewFrame, block: BrawlCrewBlock, tick: number):
     return frame;
   }
 
-  const limit = resolveCameraLimit(frame, block);
+  const waveLimit = resolveCameraLimit(frame, block);
+  // In the back room the window also waits for the sleeper: a wave he has not been brought to does not open.
+  const cap = resolveBrawlCrewCameraCap(frame);
+  const limit = cap === null ? waveLimit : Math.min(waveLimit, Math.max(frame.cameraX, cap));
   const target = Math.min(limit, lead - WORLD.width * WORLD.cameraLeadShare);
   const cameraX = target > frame.cameraX ? Math.min(target, frame.cameraX + WORLD.cameraUnlockSpeed) : frame.cameraX;
 
-  if (cameraX >= limit && frame.waveIndex < block.waves.length) {
+  if (cameraX >= waveLimit && frame.waveIndex < block.waves.length) {
     return {
       ...frame,
-      cameraX: limit,
+      cameraX: waveLimit,
       cameraLocked: true,
       waveOpenedTick: tick,
       wingDropped: false,
@@ -683,6 +697,13 @@ const resolvePeck = (frame: BrawlCrewFrame, block: BrawlCrewBlock, tick: number,
     }
   }
 
+  // One of the back room's staff takes the peck if it is nearer than any goose in the box.
+  const staffed = resolveBrawlCrewStaffPeck(frame, hen, left, right, target === null ? null : Math.abs(target.x - hen.x), tick);
+
+  if (staffed !== null) {
+    return staffed;
+  }
+
   if (target === null) {
     return frame;
   }
@@ -1008,11 +1029,22 @@ const resolveOutcome = (frame: BrawlCrewFrame, block: BrawlCrewBlock): BrawlCrew
     return { ...frame, outcome: "wipe" };
   }
 
-  if (frame.waveIndex >= block.waves.length && frame.hens.some((hen) => hen.state === "up" && hen.x >= block.exitX)) {
-    return { ...frame, banked: frame.banked + resolveBrawlCrewHeartsCarried(frame.hens), outcome: "cleared" };
+  // The street is cleared by any hen at the way-out line. The back room only by him, on a hen's
+  // back, and what is left in his wallet is banked beside the hearts.
+  const isOut =
+    frame.backRoom === null
+      ? frame.hens.some((hen) => hen.state === "up" && hen.x >= block.exitX)
+      : isBrawlCrewSleeperOut(frame, block);
+
+  if (frame.waveIndex >= block.waves.length && isOut) {
+    return {
+      ...frame,
+      banked: frame.banked + resolveBrawlCrewHeartsCarried(frame.hens) + resolveBrawlCrewWalletWorth(frame, block),
+      outcome: "cleared"
+    };
   }
 
-  if (frame.tick >= WORLD.blockTicks) {
+  if (frame.tick >= block.clockTicks) {
     return { ...frame, outcome: "timeout" };
   }
 
@@ -1022,8 +1054,9 @@ const resolveOutcome = (frame: BrawlCrewFrame, block: BrawlCrewBlock): BrawlCrew
 /**
  * The whole fight, one tick. A terminal frame steps to itself. The inputs stamped at this frame's
  * tick apply first; then the hens walk and open their pecks, the camera follows or holds, the
- * wave's goons step in and run their scripts, the pecks land, the lunges land, the fallen are
- * stood over, a wing is eaten, and the wave and the block are checked for their ends.
+ * wave's goons step in and run their scripts, the pecks land, the lunges land, the back room (when
+ * the block is one) moves its sleeper and its staff, the fallen are stood over, a wing is eaten,
+ * and the wave and the block are checked for their ends.
  */
 export const stepBrawlCrew = (
   frame: BrawlCrewFrame,
@@ -1035,11 +1068,12 @@ export const stepBrawlCrew = (
   }
 
   const tick = frame.tick + 1;
-  const thumbed = applyInputs(frame, inputs);
+  const thumbed = applyInputs(putDownBrawlCrewSleeperOnPress(frame, inputs, tick), inputs);
   const walked: BrawlCrewFrame = { ...thumbed, tick, hens: thumbed.hens.map((hen) => stepHen(hen, thumbed, tick)) };
   const placed = spawnGoons(clampHens(moveCamera(walked, block, tick)), block, tick);
   const pecked = resolvePecks(stepGoons(placed, tick), block, tick);
-  const fought = resolvePickups(resolveRevives(resolveHits(pecked, tick), tick), tick);
+  const roomed = stepBrawlCrewBackRoom(resolveHits(pecked, tick), block, tick);
+  const fought = resolvePickups(resolveRevives(roomed, tick), tick);
 
   return resolveOutcome(resolveWaveDown(tidy(fought, tick), block), block);
 };

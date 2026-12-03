@@ -1,5 +1,7 @@
 import { CONTESTANT_CONTROLLERS, type ContestantController } from "@wingnight/shared";
 
+import { walletCopy } from "../DisplayBrawlSurface/Wallet/copy.js";
+
 export const hostBrawlSurfaceCopy = {
   // Read out on the briefing. A phones turn picks up phones, not the tablet (`handset`).
   introDescription: (handset: ContestantController): string =>
@@ -13,6 +15,9 @@ export const hostBrawlSurfaceCopy = {
   blockCounter: (blockNumber: number, blocksTotal: number): string => `Block ${blockNumber} of ${blocksTotal}`,
   tally: (banked: number, total: number): string => `${banked} / ${total}`,
   tallyLabel: "Worth",
+  // The back room's clock, in the rail: the tablet's street has the thumbs over it.
+  wallet: walletCopy.dollars,
+  walletLabel: "His wallet",
   crewCounter: (out: number, roster: number): string => `${out} of ${roster} out`,
   bestTally: (banked: number, total: number): string => `${Math.round((banked / Math.max(1, total)) * 100)}%`,
   bestLabel: (teamName: string | null): string => (teamName === null ? "To beat" : `To beat · ${teamName}`),

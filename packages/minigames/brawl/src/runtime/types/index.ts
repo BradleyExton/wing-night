@@ -1,4 +1,25 @@
-import type { BrawlBestTurn, BrawlCrewHenStats, BrawlMinigameBlock, BrawlPlayerFigure } from "@wingnight/shared";
+import type {
+  BrawlBestTurn,
+  BrawlCrewBackRoomTally,
+  BrawlCrewFinaleKind,
+  BrawlCrewHenStats,
+  BrawlMinigameBlock,
+  BrawlPlayerFigure,
+  BrawlSleeperFigure
+} from "@wingnight/shared";
+
+/**
+ * Who is asleep in the back room, as the pack says it (docs/minigames/brawl-crew-spec.md §5).
+ * `playerId` is his id on tonight's roster, when he is on it: his hen is then his own, and his
+ * own team finishes on the beach. `name` and `avatarSrc` (pack-relative, like any avatar) name
+ * and draw him when he is not, and override the roster's when he is. One of `playerId` and
+ * `name` is always set.
+ */
+export type BrawlSleeperRule = {
+  playerId: string | null;
+  name: string | null;
+  avatarSrc: string | null;
+};
 
 export type BrawlRuntimeRules = {
   /** How many blocks the street has, end to end. */
@@ -8,14 +29,21 @@ export type BrawlRuntimeRules = {
    * an easier street than the one before it has not won a fight, it has won a lottery.
    */
   courseSeed: number;
+  /**
+   * The sleeper, or null: with nobody named there is no back room and every team's turn ends on
+   * the beach. Content, never code — the repo's own packs name nobody.
+   */
+  sleeper: BrawlSleeperRule | null;
 };
 
 /**
  * One block as the runtime holds it: the view's block, plus what the turn's results card needs of
- * a block whose frame has been let go (`stats`, by slot, taken off its terminal frame).
+ * a block whose frame has been let go (`stats`, by slot, taken off its terminal frame, and the
+ * back room's `tallies` beside them when the block was one).
  */
 export type BrawlRuntimeBlock = BrawlMinigameBlock & {
   stats: BrawlCrewHenStats[] | null;
+  tallies: BrawlCrewBackRoomTally[] | null;
 };
 
 export type BrawlRuntimeState = {
@@ -26,6 +54,10 @@ export type BrawlRuntimeState = {
   roster: BrawlPlayerFigure[];
   blocksPerTurn: number;
   courseSeed: number;
+  /** The level this turn ends on, dealt once when it starts and never moved inside it. */
+  finale: BrawlCrewFinaleKind;
+  /** The sleeper as the surfaces draw him, or null when the pack names nobody. */
+  sleeper: BrawlSleeperFigure | null;
   /** The block in hand; equal to `blocksPerTurn` once the team is through. */
   blockIndex: number;
   blocks: BrawlRuntimeBlock[];
@@ -50,7 +82,8 @@ export type BrawlRoundMemory = {
 // rules share.
 export const DEFAULT_BRAWL_RULES: BrawlRuntimeRules = {
   blocksPerTurn: 3,
-  courseSeed: 20261001
+  courseSeed: 20261001,
+  sleeper: null
 };
 
 /**

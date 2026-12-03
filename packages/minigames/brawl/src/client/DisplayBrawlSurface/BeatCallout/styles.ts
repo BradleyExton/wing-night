@@ -18,3 +18,6 @@ export const lineBay =
 
 // Where the street goes next and who starts it: the room's cue to pick the phones back up.
 export const next = "text-[clamp(1rem,1.5vw,1.8rem)] font-bold text-text/85";
+
+// The wallet's count under the back room's line: gold, because it is the score landing.
+export const wallet = "font-score text-[clamp(1.2rem,2vw,2.4rem)] font-extrabold leading-none text-gold [text-shadow:0_0_10px_theme(colors.gold/50%)]";

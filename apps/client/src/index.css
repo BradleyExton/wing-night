@@ -254,6 +254,23 @@ body {
   }
 }
 
+/* Streets of Barrie's back room: a bill leaving his wallet in the sign for the stage below it.
+   It lifts off its place, tips, and drops away down the wall as it fades. */
+@keyframes bill-fly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(-18%, -70%, 0) rotate(-16deg) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-240%, 420%, 0) rotate(-70deg) scale(0.7);
+  }
+}
+
 @keyframes strike-in {
   from {
     text-decoration-color: transparent;
