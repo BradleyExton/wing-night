@@ -1,6 +1,6 @@
 # Drawing Minigame Spec (MVP)
 
-Status: Draft for implementation
+Status: **Shipped** — `packages/minigames/drawing/`. The body is the 2026-04-29 implementation draft, kept as written; where it and the code disagree, the code is right.
 
 Last updated: 2026-09-24 (information asymmetry named; body is the 2026-04-29 spec)
 

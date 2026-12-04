@@ -1,6 +1,9 @@
 # Team Identity — Design Decisions
 
-Teams are currently told apart by a colour and a name. This doc turns each team's `genre` into a
+**Status (checked 2026-12-03): phases 1–3 are built, 4 is partly built; 5 and 6 are open** — see "Phases". The audit
+table below is the before picture, as it stood on 2026-09-18.
+
+Before this work, teams were told apart by a colour and a name. This doc turns each team's `genre` into a
 full visual kit — typeface, wordmark treatment, emblem, ambient texture, entrance beat — so a metal
 team reads as metal from across the room, not merely as "the red one". Decisions below were settled
 up front (2026-09-18) from the audit in this session; implementation should not relitigate them
@@ -244,8 +247,11 @@ after each.
    night pack at 1920×1080: lobby, metal and pop intros, turn results. Entrance beats take their
    cue from a `[--enter-delay:…]` utility so they slot into a surface's existing reveal sequence.
 4. **Host surfaces.** Mini-rail pill, team setup rows, player chips, turn order, score override.
-5. **Minigames.** Core contract and fixture, then drawing, joust, trivia.
-6. **Authoring and docs.** Wizard genre field and preview (closes the "Team genre and anthems are
+   **Partly done 2026-09-21** (`fadf392a`): the mini-rail pill, team setup rows and player chips read
+   the theme the TV already resolved. **Open:** turn order and score override do not read it.
+5. **Minigames.** Core contract and fixture, then drawing, joust, trivia. **Open:** nothing in
+   `packages/minigames/core` carries a theme yet.
+6. **Authoring and docs.** **Open:** the wizard has no genre field. Wizard genre field and preview (closes the "Team genre and anthems are
    unreachable from the wizard" backlog item's genre half), `DESIGN.md` §0.1 exemption for genre
    type, emblems and textures as content-not-chrome, §2.8 pointing here, and the standings/intro
    sections updated.

@@ -49,50 +49,11 @@ Implement one DRY/readability epic as stacked PR slices (`R4.1` to `R4.8`) with 
 2. Test updates are required to preserve behavior parity through refactors.
 3. Over-abstraction risk must be managed per PR by guardrails.
 
-## Verification Strategy
+## Outcome
 
-Per slice: `pnpm test`.
+Epic completed 2026-02-18. All eight slices (`R4.1` to `R4.8`) landed and the gate passed: tests,
+lint, typecheck and the Playwright smoke run. The task ledger that tracked the slices has been
+removed; the history is in git. Today's gate and the pinned e2e command are in `CLAUDE.md`.
 
-End-of-epic gate:
-
-1. `pnpm test`
-2. `pnpm lint`
-3. `pnpm typecheck`
-4. `pnpm playwright test`
-
-## Rollout
-
-Tracked in `TASKS.md` as:
-
-1. `R4.1 Epic Spec + Tracker Wiring`
-2. `R4.2 Client Host-Secret Request Helper`
-3. `R4.3 Server Authorized Mutation Gate Helper`
-4. `R4.4 Server Broadcast Wrapper`
-5. `R4.5 Content Loader Base Utility`
-6. `R4.6 Copy Simplification`
-7. `R4.7 Countdown Math + Dead Style Cleanup`
-8. `R4.8 Epic Hardening + Final Regression Gate`
-
-## Implementation Outcome (2026-02-18)
-
-Completed slices:
-
-1. `R4.1 Epic Spec + Tracker Wiring`
-2. `R4.2 Client Host-Secret Request Helper`
-3. `R4.3 Server Authorized Mutation Gate Helper`
-4. `R4.4 Server Broadcast Wrapper`
-5. `R4.5 Content Loader Base Utility`
-6. `R4.6 Copy Simplification`
-7. `R4.7 Countdown Math + Dead Style Cleanup`
-8. `R4.8 Epic Hardening + Final Regression Gate`
-
-Verification outcomes:
-
-1. `pnpm test`: pass
-2. `pnpm lint`: pass
-3. `pnpm typecheck`: pass
-4. `pnpm playwright test`: pass (smoke baseline)
-
-Residual risk:
-
-1. End-to-end command wiring is now available, but full host/display sync and reconnect E2E scenarios are intentionally deferred to Phase 9 (`9.1`, `9.2`).
+The guardrails above outlived the epic. Later ADRs and code comments cite them by number (for
+example "ADR-0002 guardrail 2"), so the numbering must not change.

@@ -1,5 +1,8 @@
 # Bird wardrobe: the build plan
 
+**Status: shipped.** Runs 1–5 are on main and were deployed 2026-10-25; gate 2's feel test was done
+2026-10-30. Open: a real `pnpm pack:pull` once guests have dressed their birds.
+
 Date: 2026-10-14. How the wardrobe recommended in
 [research/bird-wardrobe.md](research/bird-wardrobe.md) gets built. Brad took the doc's defaults
 (see its open questions), so the target is all seven slots: Top, Sleeve, Tail and Boots as kit;

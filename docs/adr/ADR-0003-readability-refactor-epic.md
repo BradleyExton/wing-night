@@ -60,29 +60,11 @@ Execute one readability/DRY epic as stacked slices (`R5.1` to `R5.11`):
 2. Requires careful regression verification to avoid behavior drift.
 3. Temporary churn while module boundaries settle.
 
-## Verification Strategy
+## Outcome
 
-Per slice: run required checks for changed surfaces.
+Epic completed in February 2026: all eleven slices (`R5.1` to `R5.11`) landed, ending on the
+hardening gate. The task ledger that tracked the slices has been removed; the history is in git.
+Today's gate and the pinned e2e command are in `CLAUDE.md`.
 
-Epic hardening gate:
-
-1. `pnpm test`
-2. `pnpm lint`
-3. `pnpm typecheck`
-4. `pnpm playwright test`
-
-## Rollout
-
-Tracked in `TASKS.md` as:
-
-1. `R5.1 Epic Wiring`
-2. `R5.2 RoomState Domain Split`
-3. `R5.3 RoomState Guard/Mutation Wrapper`
-4. `R5.4 Phase Side-Effect Extraction`
-5. `R5.5 Socket Handler Registration Cleanup`
-6. `R5.6 HostControlPanel Decomposition`
-7. `R5.7 Display Stage Selector Cleanup`
-8. `R5.8 Content Loader Parse/Root Helper`
-9. `R5.9 Test Suite Decomposition`
-10. `R5.10 Server Complexity Guardrails`
-11. `R5.11 Epic Hardening Gate`
+The guardrails above outlived the epic. Later ADRs cite them by number (for example "ADR-0003
+guardrail 4"), so the numbering must not change.

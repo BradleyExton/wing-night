@@ -2,6 +2,11 @@
 
 # Depth and strategy for a two-verb beat 'em up — research notes for Streets of Barrie
 
+**Outcome (noted 2026-12-03):** all three tiers recommended here were built the same day
+(`a9547ad2`), on the relay version of the game. The crew rebuild of 2026-11-17 replaced the relay
+(`docs/minigames/brawl-crew-spec.md`), so the § references below point at the superseded
+`brawl-spec.md`.
+
 Researched 2026-10-02. Scope: what gives beat 'em ups depth and strategy, how enemy design makes
 mashing lose without adding player verbs, how scoring and run structure add decisions to a
 simple-input action game, and how party and co-op games give the room a job. Primary sources:

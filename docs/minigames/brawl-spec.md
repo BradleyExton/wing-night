@@ -1,12 +1,10 @@
 # Streets of Barrie (BRAWL) Minigame Spec
 
-Status: **Shipped** — `packages/minigames/brawl/`
+Status: **Superseded 2026-11-17** by [brawl-crew-spec.md](brawl-crew-spec.md). This file is the record of the relay that shipped on 2026-10-02 and nothing else: `packages/minigames/brawl/` now runs the crew game (the whole team at once from their phones), and the surfaces this file names (`BrawlScene` and the relay's host and display views) are gone from the package. The relay's sim still sits in `packages/shared/src/brawl/` beside `crew/` until the crew spec's step 8 deletes it.
 
 Last updated: 2026-10-02 (depth pass, tier 3: the handoff pick — buy a fourth heart with banked worth, or keep the three — §0.11; tiers 1 and 2 landed the same day)
 
-Next (2026-11-16): the relay is to be replaced by the whole team playing at once from their phones,
-on a street with depth — drafted in [brawl-crew-spec.md](brawl-crew-spec.md), not built. This file
-stays the record of the code until that lands.
+What follows is as it was written while the relay was the game.
 
 Before that: the depth pass is built. What it added, and why, is argued from primary sources in
 [docs/research/brawl-depth-and-strategy.md](../research/brawl-depth-and-strategy.md) (its

@@ -1,5 +1,8 @@
 # PETMON — Design Decisions
 
+**Status: design and mockups only; the runtime is not started.** There is no PETMON package and no
+`PETMON` minigame type.
+
 Pokémon Red/Blue-style gym battle minigame: friend-group pets as the
 monsters, friend personas as gym leaders. TV renders a Game Boy battle
 screen; the host tablet is the controller. Decisions below were settled

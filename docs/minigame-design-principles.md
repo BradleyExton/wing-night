@@ -11,7 +11,7 @@ paper; the evidence, with quotes and URLs, is in
 here are that file's finding numbers (`3.1`, `7.1`). Where a principle is our inference
 rather than something a source says, it is marked *(synthesis)* there too.
 
-Last updated: 2026-09-24
+Last updated: 2026-12-03 (names and the unscheduled games; the principles are as of 2026-09-24)
 
 ---
 
@@ -82,7 +82,7 @@ question, or whose outcome the player cannot affect, has none.
   physical: testers squatting because the game told them to (`2.3`). Passing a greasy tablet,
   flapping with a burning mouth, a whole team miming an emoji: the body is the joke.
 - **A human judge with a final say is fast, legitimate, and funny.** Apples to Apples licenses
-  lobbying the judge and then closes the argument in one line (`2.4`). Who's That Song's "the host
+  lobbying the judge and then closes the argument in one line (`2.4`). Name That Cheese's "the host
   is the judge" and RECREATE's host-ticked ingredients are already this. Never replace a
   human judge with a fuzzy matcher to seem fair; the argument is the content.
 - **Fun and funny are different, and both die when someone *has* to win.** DeKoven: "If you
@@ -212,8 +212,13 @@ Worked example, the current pack schedule (`~/wing-night-content/local/gameConfi
 | 7 | RECREATE | mimicry, judged | write, slow reveal |
 | 8 | JOUST | agon + alea | aim, hard commit, spectator physics |
 
-Streets of Barrie (BRAWL) is unscheduled. When it is, it takes the slot SCHLONIC or FAPPY
-holds (twitch, two thumbs, relay) and must not sit next to either.
+Streets of Barrie (BRAWL) is unscheduled. It is a crew game now, not a relay: the whole team
+plays at once, each on a phone as a gamepad, with the TV as the picture
+(`minigames/brawl-crew-spec.md`). It is still twitch and two thumbs, so when it is scheduled it
+must not sit next to SCHLONIC or FAPPY; the crew spec's §5 is written for the finale slot.
+
+Base Borden (BORDEN) is unscheduled as well, and on purpose: it is teaser only, played online in
+pairs on phones, and is not added to the pack's schedule (`minigames/base-borden-spec.md`).
 
 Mount Your Hens (MOUNT) is unscheduled too. It is agon and ilinx with a drag-and-release
 input, the same shape as Slingshlong's pull, so it must never sit next to JOUST; a slot after
@@ -339,7 +344,7 @@ decisions.
 - **Trivia is the flattest game we ship** against items 2, 9, 10 and 13: one person can
   answer, the room has nothing to do but know the answer too, and there is no commit beat.
   It is not in the pack schedule, and this is a reason to keep it out or redesign it.
-- **Who's That Song has no commit beat**: answers are verbal and the host marks them. Item 2
+- **Name That Cheese has no commit beat**: answers are verbal and the host marks them. Item 2
   wants a visible lock before the title appears on the TV. The reveal half is closed
   2026-09-24: the second mark puts a held card on the TV (title, artist, hit or miss per
   half, points) for two seconds before the next clip (`song-guess-spec.md` §0).

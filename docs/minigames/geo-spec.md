@@ -1,6 +1,6 @@
 # GEO Minigame V1 Spec
 
-Status: Ready for implementation  
+Status: **Shipped** — `packages/minigames/geo/` (the body is the 2026-04-29 implementation spec; the surface language has since moved to `DESIGN.md` §2.4)  
 Owner: Wing Night  
 Updated: 2026-09-24 (information asymmetry named; body is the 2026-04-29 spec)
 
@@ -321,7 +321,7 @@ content/local/minigames/geo.additions.json           (removed — not needed, lo
   - `pnpm test`
   - `pnpm typecheck`
   - `pnpm lint`
-  - `pnpm playwright test` (milestone pass)
+  - `pnpm test:e2e` with the pinned ports from `CLAUDE.md` (milestone pass)
 
 ## 10) Acceptance Criteria
 

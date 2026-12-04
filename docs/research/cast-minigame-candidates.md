@@ -6,6 +6,10 @@ host tablet). Idea files under `docs/minigames/ideas/` cite findings here as `C.
 principle numbers (§5, finding 6.2) refer to [docs/minigame-design-principles.md](../minigame-design-principles.md)
 and the research behind it.
 
+**Outcome (noted 2026-12-03):** of the four idea files this produced, Mount Your Hens shipped on
+2026-10-03. Base Borden (a run-and-gun, not from this list) shipped on 2026-11-21, so "the four
+cast games" below are six now.
+
 ## The question
 
 The four cast games are each a known game wearing the players' heads: Dunlop Dash is a

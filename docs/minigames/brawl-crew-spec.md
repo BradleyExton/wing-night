@@ -1,8 +1,9 @@
 # Streets of Barrie (BRAWL) — the whole team at once
 
-Status: **Spec (draft)** — replaces the relay in [brawl-spec.md](brawl-spec.md) when built. Same
-game, same id (`BRAWL`), same name; the relay's spec stays the record of what is in the code
-until step 8 below folds this file into it.
+Status: **Built through step 5 of §0.8, plus the back-room finale (§5, F1–F5)** — on main since
+2026-12-03 (`878def17`; steps 1–5 since 2026-11-17). This is the game `packages/minigames/brawl/`
+runs; it replaced the relay recorded in [brawl-spec.md](brawl-spec.md). Same game, same id
+(`BRAWL`), same name. Steps 6–9 of §0.8 are open, and step 8 folds this file into that one.
 
 Last updated: 2026-11-21 (the back room's five steps are all built: a whole extraction is now played in the e2e suite and the room is in `DESIGN.md` §2.14A — §5.10, step F5. Earlier the same day the back room got its own clock in the sign, its own three endings, its own awards and its own sounds — §5.9, step F4. Before that, 2026-11-20: two of the house's dancers are now on the couch with the sleeper and are the first out for him, and the building has been repainted from the reference pictures — §5.3, §5.7. Earlier the same day the back room at Crossover's was built through its scene — §5, steps F1 to F3: the sim has the room, the runtime deals it when the pack names a sleeper, and the street draws it and him, with his wallet on the wall. It plays end to end in the dev sandbox, where the fixture names one. No real pack names one yet, so a night still ends on the beach; Brad has not played the real thing. Before that, 2026-11-17: steps 1–5 of §0.8 built: a team plays it from its own phones on the real street, with the wall's crew strip, wave meter, endings, sound and results — §0.10. Unplayed on real phones, the TV or the tablet. Steps 6–9 remain.)
 

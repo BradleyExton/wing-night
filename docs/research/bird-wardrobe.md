@@ -1,5 +1,9 @@
 # The bird wardrobe: a fuller outfit picker for wingnight.tv
 
+**Outcome:** signed off 2026-10-14 (Brad took the defaults), built, and deployed 2026-10-25. §3's
+phased plan was replaced by [bird-wardrobe-build-plan.md](../bird-wardrobe-build-plan.md), which is
+the record of what was built. The text below is as written before sign-off.
+
 Date: 2026-10-14. Research and recommendation, no app code. It builds on
 [guest-portal-team-pick-plan.md](../guest-portal-team-pick-plan.md): milestone 1 (self-pick teams) is
 shipped, and milestone 2 (the two-slot wardrobe mockups, `apps/client/public/mockups/cast/wardrobe-*.html`)

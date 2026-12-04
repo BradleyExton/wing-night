@@ -1,6 +1,6 @@
-# Who's That Song Minigame Spec (MVP)
+# Name That Cheese (SONG_GUESS) Minigame Spec (MVP)
 
-Status: **Shipped** — `packages/minigames/song-guess/`
+Status: **Shipped** — `packages/minigames/song-guess/`. The game's one name is its `displayName`, "Name That Cheese" (renamed 2026-10-01); the draft below was written under the earlier title "Who's That Song".
 
 Last updated: 2026-09-24 (held reveal beat, information asymmetry named)
 
@@ -30,7 +30,7 @@ Last updated: 2026-09-24 (held reveal beat, information asymmetry named)
   pack has and only returns `null` (no round) when the pack is empty. A dead round
   mid-party is worse than a short one.
 - **The content file is `{ prompts: [...] }`, not `{ songs: [...] }`.** Every
-  content pack in the repo shares one shape, which buys Who's That Song
+  content pack in the repo shares one shape, which buys the game
   `validatePromptPackFile` (unique ids, per-entry issue paths) and
   `createPromptContentAdapter` for free rather than forking both for a key rename.
 - **The TV is the speaker; the host tablet is silent.** The draft had both
@@ -60,10 +60,11 @@ Last updated: 2026-09-24 (held reveal beat, information asymmetry named)
   registered game that declares one, scheduled or not — the draft's
   "required iff scheduled" rule was left alone as unrelated scope.
 - **Sample content ships as metadata only.** `content/sample/minigames/song-guess.json`
-  lists 12 songs and no audio is committed; drop MP3s into
-  `content/local/minigames/song-guess/audio/`. SONG_GUESS is deliberately NOT
-  scheduled in the sample `gameConfig.json`, so the default demo night is
-  unchanged — schedule it in your local config for a real run.
+  lists 12 songs and no audio is committed; drop MP3s into the night pack at
+  `~/wing-night-content/local/minigames/song-guess/audio/` (the repo's
+  `content/local/` is read only when no pack exists). SONG_GUESS was left out of
+  the sample `gameConfig.json` when it shipped; it is round 3 of the sample
+  lineup now.
 - **The reveal is a held beat on the TV, and it lands on the second mark, not
   on the Reveal tap** (2026-09-24). The answer fields stay host-only until the
   host has ruled on BOTH title and artist — the reveal phase before that shows

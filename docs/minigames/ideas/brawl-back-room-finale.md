@@ -1,11 +1,13 @@
 ---
 name: Streets of Barrie — the back room (a finale level)
 oneLiner: The last block of a BRAWL turn goes indoors: the crew fights through Crossover's to the back room, lifts a sleeping friend onto a hen's back and carries him out the rear door to a cab, while his wallet — which is the block's clock — loses a bill a song.
-confidence: sketch
+confidence: built (see brawl-crew-spec.md §5)
 ---
 
-> **Superseded for what is decided and built by [brawl-crew-spec.md](../brawl-crew-spec.md) §5
-> (2026-11-20).** Brad played the rebuilt drag-back and passed it ("its good"), and the rules are
+> **Not an open idea: the back room is built (F1–F5) and on main since 2026-12-03.** This file is
+> superseded for what is decided and built by [brawl-crew-spec.md](../brawl-crew-spec.md) §5
+> (2026-11-20). It stays in `ideas/` only because the mockup at
+> `apps/client/public/mockups/brawl-back-room/index.html` names this path. Brad played the rebuilt drag-back and passed it ("its good"), and the rules are
 > in the crew sim and drawn on the street; the lab named below is deleted (it is in the history at
 > commit `c93dcccc`). This file stays as the reasoning: the references, the options not picked, the
 > principles check. Where the two disagree, the spec is right.

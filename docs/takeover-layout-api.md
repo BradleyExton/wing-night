@@ -672,7 +672,8 @@ away from the thumb instead, say so and DRAWING becomes the pattern rather than 
 ## 12) Verified facts
 
 Every claim above, with where to check it. All paths are relative to the repo root in this
-worktree.
+worktree. File and line numbers are as of 2026-09-23, when the consolidation finished; the files
+have moved on since, so treat a line number as a place to start looking.
 
 **The shell**
 - `apps/client/src/components/HostControlPanel/HostPhaseBody/MinigamePlayTakeover/index.tsx:19-28`

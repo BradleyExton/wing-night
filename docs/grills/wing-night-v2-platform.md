@@ -5,6 +5,12 @@ Status: **in progress — paused at Q12.** Not a spec. This is the decision log 
 spec documents will be written from.
 Method: `grill-me` (four lenses, one question at a time, recommendation-first).
 
+> **Read with the date in mind.** Written 2026-09-07 against `1f00b7b`. Every "today" and "what
+> exists" below describes the app as it was then. Since then the repo has gained PLAYER phones,
+> twelve minigames, a public teaser with a guest portal on Cloudflare, and a room Durable Object
+> for online play. The decisions are still the record of this session; the baseline they were
+> taken against has moved.
+
 ## What this is
 
 The starting idea: turn the LAN-first, single-room Wing Night into a **hosted, paid,

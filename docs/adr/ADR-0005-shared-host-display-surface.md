@@ -57,6 +57,10 @@ package rather than a client component "so a minigame package can draw a player'
 6. The house component idiom is enforced on `packages/minigames/*/src/client/**` and
    `packages/surface/src/**`, not only on `apps/client`. The three colour rules follow with the
    colour migration and not before — see Cost 3.
+   *Update 2026-09-24 (`59914304`): the colour pass landed the next day. The minigame trees are on
+   the path list in `houseComponentPaths.mjs` and the colour rules gate them; licensed scene art
+   sits in `scene*` exports the rule exempts by name. Non-goal 4, Cost 3 and open item 4 below
+   describe the day this ADR was written.*
 
 The anatomy itself — the slot maps, the corner arithmetic, the z-index bands — is specified in
 `DESIGN.md` §2.0B and, with the full derivations, in `docs/takeover-layout-api.md`. This ADR records

@@ -1,7 +1,20 @@
-# Wardrobe round — the 76px screenshots
+# Wardrobe screenshots
 
-The portal's wardrobe (docs/guest-portal-team-pick-plan.md, decision 7 and "The wardrobe
-itself") gives each guest a `torso` slot and a `wing` slot with a rail per genre. The first-cut
+What is in this folder, oldest first. The wardrobe that shipped is the seven-slot one in
+`docs/bird-wardrobe-build-plan.md`.
+
+| Where | What it records |
+|---|---|
+| `wardrobe-<genre>-76px.png` (four files, here) | The first, two-slot round (`torso` and `wing`). Superseded 2026-10-14 and never built; described below. |
+| `../wardrobe-gate-1/` | The gate 1 sheets Brad cut from on 2026-10-20 (`docs/bird-wardrobe-gate-1.md`). |
+| `run-5/` | The shipped wardrobe after run 5: `cast/`, `games/`, `parade/` and `portal/`. |
+| `variant-collapse/` | Every idea with its kept and cut drawings side by side, from the pass that left one drawing per idea. |
+| `one-page/` | `/me/wardrobe` as one page on a phone, the layout that shipped in place of the picker mockup's Looks row and slot tabs. |
+
+## The first round — the 76px screenshots (superseded)
+
+The portal's first wardrobe plan (docs/guest-portal-team-pick-plan.md, decision 7 and "The wardrobe
+itself") gave each guest a `torso` slot and a `wing` slot with a rail per genre. The first-cut
 rails are drawn in four prototype pages, each on the genre's shipping silhouette
 (`packages/cast/src/Character/shapes`), on a drawn head and on a costume head:
 

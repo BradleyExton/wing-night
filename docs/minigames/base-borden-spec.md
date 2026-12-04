@@ -1,8 +1,9 @@
-# Base Borden (working title) Minigame Spec
+# Base Borden (BORDEN) Minigame Spec
 
 Status: **Shipped** to main 2026-11-21 — all seven steps built (the room, the sim, the cast's duck
-and sauce, the runtime, the phone and its page, these docs), and the jump lab deleted. Live on
-wingnight.tv once Brad runs `pnpm teaser:deploy`; not yet played by a person.
+and sauce, the runtime, the phone and its page, these docs), and the jump lab deleted. Recorded by the
+deploying session, not re-checked here: `pnpm teaser:deploy` put `/base-borden` live on wingnight.tv
+on 2026-12-03 (Worker version `41a36d94`). Not yet played by a person on a real phone.
 Promoted from the idea file on 2026-11-19, after Brad played the lab.
 
 Last updated: 2026-11-21 (step 7: shipped, as-built list in §0.7 step 7, the jump lab deleted)
@@ -359,8 +360,8 @@ Gate: `pnpm lint && pnpm typecheck && pnpm test`, plus `pnpm test:e2e:portal` fo
    `wingnight-lab` Worker's config, `src/labWorker.ts`, `src/labRoom`, the third Vite entry and its
    `dist-lab`, `pnpm lab:deploy`, and the two `wing-night-lab-online*` launch entries). The general
    `wing-night-lab-server` and `wing-night-lab-client*` launch entries stay; other labs use them.
-   The lab Worker still runs on `workers.dev` until Brad removes it (`wrangler delete --name
-   wingnight-lab` from `apps/teaser-worker`); nothing links to it.
+   The lab Worker ran on `workers.dev` until it was deleted on 2026-12-03 (recorded by the session
+   that deployed that day, not re-checked here); nothing linked to it.
 
    As built, where everything is:
    - The wire: `packages/shared/src/teaserRoom` (`TEASER_ROOM_GAMES`, `TEASER_ROOM_GAME_RULES`,

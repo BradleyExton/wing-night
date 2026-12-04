@@ -41,19 +41,8 @@ NPM extraction is explicitly deferred in this phase. The goal now is modular bou
 2. Temporary complexity while transitioning existing trivia code.
 3. Additional test maintenance to verify boundary behavior and no regressions.
 
-## Rollout
+## Outcome
 
-Implementation will follow the task sequence in `TASKS.md`:
-
-1. `8.3 Host Phase-Focused Layout (Non-Game)`
-2. `8.4 Host Compact Phase Views (Non-Game)`
-3. `8.5 Minigame Module Boundary (Architecture)`
-4. `8.6 Trivia Migration to Module Boundary`
-5. `8.7 Host/Display Minigame Surface Shell`
-
-Documentation follow-ups are intentionally tracked separately in `TASKS.md`:
-
-1. `D1 SPEC Architecture Alignment (after 8.7)`
-2. `D2 README Architecture Alignment (after 8.7)`
-3. `D3 AGENTS Guardrail Update (after boundary stabilizes)`
-4. `D4 DESIGN Surface Rule Update (only if host/display rules materially change)`
+Built in February 2026: the host phase layouts, the module boundary, the trivia migration and the
+host/display minigame surface shell all landed, and SPEC, README, AGENTS and DESIGN were aligned
+afterwards. The task ledger that tracked the slices has been removed; the history is in git.

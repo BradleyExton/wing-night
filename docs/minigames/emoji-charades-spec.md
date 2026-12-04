@@ -1,6 +1,6 @@
 # Emoji Charades Minigame Spec (MVP)
 
-Status: Draft for implementation
+Status: **Shipped** — `packages/minigames/emoji-charades/`, round 4 of the sample lineup. The body is the implementation draft, kept as written; where it and the code disagree, the code is right.
 
 Last updated: 2026-09-24 (information asymmetry named)
 
@@ -105,7 +105,7 @@ type MinigameRules = {
 };
 ```
 
-Schedule in sample `gameConfig.json` rounds twice (once per logical "round per team" in the original idea spec).
+Schedule in sample `gameConfig.json` rounds twice (once per logical "round per team" in the original idea spec). *(As built: the sample schedules it once, as round 4.)*
 
 ### 5.2 Emoji charades content file
 
@@ -175,7 +175,7 @@ Example:
 }
 ```
 
-Local override path: `content/local/minigames/emoji-charades.json` (gitignored, optional). Local file overrides sample entirely (same pattern as trivia/geo).
+Local override path: `<content root>/local/minigames/emoji-charades.json` — the night pack's `~/wing-night-content/local/` by default, the repo's gitignored `content/local/` only when no pack exists (optional). Local file overrides sample entirely (same pattern as trivia/geo).
 
 ### 5.3 Loader integration
 

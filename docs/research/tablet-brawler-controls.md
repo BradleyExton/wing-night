@@ -2,6 +2,11 @@
 
 # Touch controls for a tablet beat 'em up — research notes for Streets of Barrie
 
+**Outcome (noted 2026-12-03):** written for the relay version of the game, played on the host
+tablet. The crew rebuild of 2026-11-17 moved play to the players' phones as gamepads and added
+movement up and down the street (`docs/minigames/brawl-crew-spec.md`), so "today" and the §
+references below describe the superseded relay in `brawl-spec.md`.
+
 Researched 2026-10-02. Scope: developers' own words, store pages, platform guidelines, published
 studies, and reviews that describe a game's controls precisely. Where a primary source could not be
 reached, the finding says so.

@@ -18,7 +18,7 @@ Use this to keep implementation small, modular, and compatible with current host
   override score (`AGENTS.md` §11). During the takeover they live behind the
   corner dock, not on your canvas.
 - New host controls go through the override surface, not inline phase chrome
-  (`SPEC.md:380`). A minigame's `actions` row is the *turn's* controls, not the
+  (`SPEC.md`, "Host Override Access"). A minigame's `actions` row is the *turn's* controls, not the
   room's.
 - Touch targets stay 44x44 CSS px or larger (`SPEC.md`, "Interaction and
   Accessibility") — including in `actions`, where the dock gutter has already
@@ -27,7 +27,7 @@ Use this to keep implementation small, modular, and compatible with current host
 ## 1) The Discovery Invariant
 
 Shared registration lives in one place: `MINIGAME_DEFINITIONS` in
-`packages/shared/src/content/gameConfig/index.ts`. Adding an entry there
+`packages/shared/src/content/gameConfig/minigameDefinitions/index.ts`. Adding an entry there
 extends `MinigameType`, and **every `Record<MinigameType, ...>` map in the
 repo then fails to compile until your new game is registered in it**:
 
@@ -42,8 +42,8 @@ Timer and rules config keys are also derived from `MINIGAME_DEFINITIONS`
 
 **A game has exactly one name.** The definition carries three strings and each has one job:
 `id` (`SONG_GUESS`) is the enum key the code, the config and the package folder use; `slug`
-(`song-guess`) is the URL and file form of the same identifier; `displayName` ("Who's That
-Song") is the only title a human ever reads. Every surface that names a game — the TV marquee,
+(`song-guess`) is the URL and file form of the same identifier; `displayName` ("Name That
+Cheese") is the only title a human ever reads. Every surface that names a game — the TV marquee,
 the host rail, the briefing, the lobby card, the admin wizard, a sandbox link, an SVG's
 `aria-label` — reads `displayName` (on the client through `formatMinigameName`), and docs and
 comments call the game by that name too. Do not coin a second title in copy ("Sketch Booth"),
@@ -160,8 +160,8 @@ In `packages/minigames/<slug>/src/client/index.ts`:
 In `packages/minigames/<slug>/src/dev/index.ts`:
 
 - Export the manifest for `/dev/minigame/<slug>`:
-  `createDevManifest({ rules, content })` supplies the standard two-team
-  fixture (`team-alpha`/`team-beta`, `pointsMax: 15`); you provide only the
+  `createDevManifest({ rules, content })` supplies the standard four-team,
+  twelve-player fixture (`team-alpha` to `team-delta`, `pointsMax: 15`); you provide only the
   game-specific `rules` and `content` literals, mirroring `content/sample/`
   so sandbox play matches a real night. (Keep them literals — packages do not
   import JSON across package boundaries.)
@@ -176,7 +176,7 @@ anatomy. 4.1–4.7 are what an author has to *do*; `DESIGN.md` §2.0B is why, an
 
 `packages/minigames/*/src/client/**` is governed by the same lint rules as
 `apps/client/src/components` (`eslint.config.mjs`). It was not when most of the
-nine were written, which is why the older surfaces do not all look like this:
+first nine were written, which is why the older surfaces do not all look like this:
 
 - A component is a folder with `index.tsx`, a colocated `styles.ts` imported as
   `import * as styles from "./styles.js"`, and a `copy.ts` for every
@@ -189,12 +189,11 @@ nine were written, which is why the older surfaces do not all look like this:
 - No inline `style` prop, no hardcoded JSX text, no `*.json` imports.
 - No hex colours and no raw Tailwind palette names in a `styles.ts` — only
   `bg surface surfaceAlt text muted primary heat success danger gold teamA-teamH`,
-  plus `mutedWarm`, `mutedWarmDim` and `ember`. **Lint does not yet catch this in
-  your package**: the three colour rules gate on the marker list in
-  `tools/eslint-plugin-wingnight/rules/houseComponentPaths.mjs`, which is
-  `apps/client/src/components/`, `packages/cast/src/` and `packages/surface/src/`
-  — the minigame trees join it with the hex migration (BACKLOG). Write it right
-  anyway. A green lint is not a licence.
+  plus `mutedWarm`, `mutedWarmDim` and `ember`. Lint enforces this in your
+  package: `packages/minigames/` is on the path list in
+  `tools/eslint-plugin-wingnight/rules/houseComponentPaths.mjs`. Licensed scene
+  art (a sky, a map's ground) goes in a `scene*` export, which the rule exempts
+  by name.
 
 ### 4.2 Choosing a takeover layout
 
@@ -224,7 +223,7 @@ word?
 Two precedents, both measured rather than guessed, and both worth knowing before
 reaching for the bigger number:
 
-- **DRAWING has the largest body of the nine and is still a Stage.** Full bleed
+- **DRAWING has the largest body of the nine measured and is still a Stage.** Full bleed
   was measured at **78.3%** of the tablet against the Stage's **59.1%**, and
   refused: a floating `actions` row for DRAWING is five buttons — undo, clear,
   skip, correct, incorrect — and under 4.5's pointer rule a button takes the
@@ -239,7 +238,7 @@ reaching for the bigger number:
   Stage — and it dropped its deck anyway. Layout and deck are separate axes.
 
 Today: Stage for TRIVIA, DRAWING, EMOJI_CHARADES, RECREATE and SONG_GUESS;
-Canvas for GEO, JOUST, FAPPY and SCHLONIC. Read one of each before writing
+Canvas for GEO, JOUST, FAPPY, SCHLONIC, BRAWL, MOUNT and BORDEN. Read one of each before writing
 yours — `packages/minigames/trivia/src/client/HostTriviaSurface/index.tsx` is
 the smallest Stage, `packages/minigames/geo/src/client/HostGeoSurface/index.tsx`
 the reference Canvas.
@@ -360,7 +359,7 @@ exactly 1280x800, front the pane, and read **`offsetWidth`/`offsetHeight`** —
 never `getBoundingClientRect()`, which returns post-transform numbers in a
 CSS-scaled frame and will report your element far smaller than it is. Divide by
 the 1,024,000px² device box. The ledger to measure against is in
-`docs/host-surface-consolidation-plan.md`: a Canvas game lands at ~89.9%, a Stage
+`docs/host-surface-consolidation-plan.md` (the first nine games, September 2026): a Canvas game lands at ~89.9%, a Stage
 between 59.1% and 82.5%.
 
 Then prove the corner **behaviourally**, not just geometrically:
@@ -370,7 +369,7 @@ sat latent because the sample question is short enough to miss it.
 
 ### 4.7 When to share, and when not to
 
-You are writing the tenth game with nine to copy from, and the temptation is to
+You are writing the thirteenth game with twelve to copy from, and the temptation is to
 hoist whatever looks alike. The bar is ADR-0002's: **three or more call sites
 with identical semantics**, no behaviour-switch props, no multi-flag
 configuration objects. Applied to this canvas it produced two layouts, one
@@ -398,6 +397,29 @@ Note the second finding from `RunningTotals` before you hoist anything: the
 dusk-desert hexes, and had to be re-expressed in house tokens value for value
 before it could move, because a `styles.ts` under `packages/surface/src` may not
 carry a raw hex. An abstraction is not free just because the strings match.
+
+### 4.8 Crew games: a whole team on its phones
+
+Most games are played on the host tablet, and the arcade relays (FAPPY, SCHLONIC, JOUST) hand one
+leg to one player. A crew game is the third shape: every player on the active team plays at once,
+each phone is a gamepad, and the TV is the only picture. BRAWL and BORDEN are the two today. The
+design and its reasons are in `docs/minigames/brawl-crew-spec.md`; read it before writing a third.
+What the code asks of you:
+
+- Add the type to `CREW_MINIGAME_TYPES` in `packages/shared/src/crewTurn`. The server's registry
+  test pins the crew hook to that list.
+- The runtime plugin implements `selectCrew` in place of `selectContestant`. It returns the stage
+  in hand (`ready`, `running` or `done`) and a `CrewPad` per player, or null when the turn is
+  over. `contestantActionTypes` lists what a phone may send — inputs only, never anything that
+  paces the turn for the room.
+- A phone's action arrives with `actorPlayerId` on the envelope, stamped by the server from the
+  face that socket holds. Map the player from that, never from the payload.
+- The renderer bundle can add a `PadSurface`: the gamepad drawn on each team player's phone. It is
+  handed `MinigamePadRendererProps` (that player's own pad, the stage status, a dispatch) and
+  nothing of the game's views. BRAWL's is `PadBrawlSurface`.
+- The simulation lives in `packages/shared/src/<game>` (`brawl/crew`, `borden`), not in the
+  minigame package. More than one machine re-runs it from the same seed and input log and must
+  land on the same bits, which is what its colocated `noTranscendentals.test.ts` guards.
 
 ## 5) Content and Assets
 
@@ -444,9 +466,9 @@ For GEO, `pnpm import:geo <photo-folder>` turns GPS-tagged JPEGs into prompts: i
 
   Mount **local first, then sample**, mirroring `loadContentFileWithFallback`'s local-wins fallback: `express.static` defaults to `fallthrough: true`, so a miss — or an absent `local/` directory — falls through to the sample mount and then to a 404. Path traversal is handled for you.
 
-  Declare the route path as a constant in `packages/shared` and import it from **both** the mount and whatever builds the client-side URL, so the two cannot drift and a rename is a typecheck failure rather than a silent 404. Used by team anthems (`TEAM_AUDIO_ROUTE_PATH`), the lobby playlist (`LOBBY_AUDIO_ROUTE_PATH`) and Who's That Song.
+  Declare the route path as a constant in `packages/shared` and import it from **both** the mount and whatever builds the client-side URL, so the two cannot drift and a rename is a typecheck failure rather than a silent 404. Used by team anthems (`TEAM_AUDIO_ROUTE_PATH`), the lobby playlist (`LOBBY_AUDIO_ROUTE_PATH`) and Name That Cheese.
 
-  **The client-side URL must be absolute.** There is no `vite.config` anywhere in this repo, so there is no dev proxy and the client is always a different origin from the server — a root-relative `src="/team-audio/x.mp3"` resolves against the Vite origin (5173 dev, 5273 under the e2e gate) and 404s. Build it from `apps/client/src/utils/resolveServerOrigin`, and read the origin **inside an effect**, never at module or render scope, which `react-dom/server` cannot do.
+  **The client-side URL must be absolute.** The party app has no `vite.config` (the only one in the repo is `apps/client/vite.teaser.config.ts`, for the public teaser), so there is no dev proxy and the client is always a different origin from the server — a root-relative `src="/team-audio/x.mp3"` resolves against the Vite origin (5173 dev, 5273 under the e2e gate) and 404s. Build it from `apps/client/src/utils/resolveServerOrigin`, and read the origin **inside an effect**, never at module or render scope, which `react-dom/server` cannot do.
 
 Server-served assets do not get bundled with the client; they stream on demand. Use this when the content is event-night-specific and shouldn't bloat the client bundle.
 
@@ -534,7 +556,8 @@ Run:
 - `pnpm test`
 - `pnpm typecheck`
 - `pnpm lint`
-- `pnpm playwright test` (when host/display sync, routing, or reconnect behavior changed)
+- `pnpm test:e2e` with the pinned ports from `CLAUDE.md` — `pnpm test` excludes Playwright, and
+  any change under `packages/minigames/**/*.tsx` or `apps/client/src/**` needs the e2e run
 
 ## 7) Definition of Done
 

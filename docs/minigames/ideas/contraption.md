@@ -37,11 +37,11 @@ Recommending a hand-rolled verlet integrator over pulling in matter.js: circles 
 ## Open questions
 
 - **One shot or best-of-N?** One shot maximizes tension but punishes a team that misread the scene; best-of-3 lets them iterate and turns it into a puzzle game with a much flatter emotional curve. Leaning **two attempts, best score counts** — one to learn the scene, one to actually try.
-- **Track size vs snapshot weight.** Needs a real number before committing to option (1). If a full run is heavy, 20fps + display-side interpolation probably looks identical on a TV.
+- **Track size vs snapshot weight.** *(Answered, see `BACKLOG.md` "CONTRAPTION": measured at 8,610 B @30fps / 5,770 B @20fps for a whole ~4 s run, about 1,600 B at real piece counts, so option (1) is settled and a sim exists at `packages/shared/src/contraption`.)* As first asked: needs a real number before committing to option (1). If a full run is heavy, 20fps + display-side interpolation probably looks identical on a TV.
 - **How much does the room see before GO?** Showing the static layout on the TV invites backseat engineering from other teams — which is either the best part or a fairness problem. Leaning: show it, and let the heckling happen (consistent with how loud this game already is).
 - **Piece set and level content.** Are levels authored (bucket + obstacle positions in a content pack, same local-overrides-sample loading as Trivia/Geo) or procedurally generated from a seed? Authored is more tunable and much easier to guarantee solvable. Leaning authored for MVP.
 - **Solvability guarantee.** An unsolvable level is a genuinely bad party moment. Authored levels can ship with a known-good solution in the content file and a test that asserts the sim still solves it — cheap insurance and a nice regression test.
-- **Reduced motion.** The replay is the game, not ambient decoration, so [DESIGN.md](../../DESIGN.md) §8's infinite-animation rule doesn't bite here — it's a discrete, user-initiated event. Worth stating explicitly in the spec so nobody "fixes" it later.
+- **Reduced motion.** The replay is the game, not ambient decoration, so [DESIGN.md](../../../DESIGN.md) §8's infinite-animation rule doesn't bite here — it's a discrete, user-initiated event. Worth stating explicitly in the spec so nobody "fixes" it later.
 
 ## References / inspiration
 

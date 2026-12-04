@@ -1,7 +1,11 @@
 # Guest portal: pick your team, dress your bird
 
-Status: plan, 2026-10-09. Replaces the private vote on `/me` (SPEC "Before the party", DESIGN
-§2.2I). Nothing here is built yet.
+Status: **shipped.** Written as a plan on 2026-10-09; it replaced the private vote on `/me`. The
+team pick (milestone 1) was built and deployed 2026-10-14 (`migrations/0005_team_picks.sql`,
+`packages/shared/src/guestPortal/teamPick`). The wardrobe was built to a different, larger design:
+[bird-wardrobe-build-plan.md](bird-wardrobe-build-plan.md), deployed 2026-10-25. The numbered
+decisions below still hold and code comments cite them by number. The wardrobe section and
+milestones 2–4 are the superseded first cut, kept as the record.
 
 ## What changes, in one paragraph
 
@@ -112,10 +116,12 @@ untouched.
 
 ## The wardrobe itself
 
-> **Proposed replacement (2026-10-14, pending Brad):** [research/bird-wardrobe.md](research/bird-wardrobe.md)
-> recommends seven slots (Top, Sleeve, Tail, Boots as kit; Prop, Stage, Move as showpieces), richer
-> per-team rails, Looks and Shuffle, and a `/me/wardrobe` editor. It replaces this section and
-> milestones 3–4 below once signed off.
+> **Superseded (signed off 2026-10-14, built, deployed 2026-10-25):**
+> [research/bird-wardrobe.md](research/bird-wardrobe.md) replaced this section and milestones 2–4
+> below. What shipped is seven slots (`OUTFIT_SLOTS` in `packages/shared/src/outfit`: top, sleeve,
+> tail, boots, prop, stage, move), kept per genre as `outfits` on a player, with a `/me/wardrobe`
+> editor. The two-slot `torso`/`wing` rails and the single `Player.outfit` described here were
+> never built. See [bird-wardrobe-build-plan.md](bird-wardrobe-build-plan.md).
 
 The item set is a design round, not a code task, and it comes before any cast code: every item
 is drawn in the existing apparel harness (`apps/client/public/mockups/cast/apparel-harness.js`)

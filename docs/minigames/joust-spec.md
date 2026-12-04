@@ -225,14 +225,14 @@ it is.
   server's echo when the drag ends.
 - **Nothing is secret.** Host and display views carry the same fields; the projection test pins
   the display to exactly those and no runtime-only field.
-- **Lane per team.** Chosen by turn-order slot, like Who's That Song's setlists, so no two teams face
+- **Lane per team.** Chosen by turn-order slot, like Name That Cheese's setlists, so no two teams face
   the same lane and a reconnect rehydrates the same one. Because the slot picks the lane, the
   shipped lanes have to pay alike — `world/index.test.ts` pins the spread of available points
   across the four to one point at every realistic rack size, or going first is a prize.
 
 ## 5) Content
 
-`content/local/minigames/joust.json` (falls back to `content/sample/minigames/joust.json`):
+`<content root>/local/minigames/joust.json` — the night pack's `~/wing-night-content/local/` by default — (falls back to `content/sample/minigames/joust.json`):
 
 ```json
 {
@@ -400,9 +400,9 @@ every existing pack keeps working unchanged. The sample ships four: `standard` (
 pack `joust.json` replaces the WHOLE sample file, prompts included: there is no per-key merge,
 so a pack that wants the sample lanes with its own kinds copies the lanes across.
 
-The sample pack is deliberately **not** scheduled in the sample `gameConfig.json`, so the default
-demo night is unchanged. Schedule it with `"minigame": "JOUST"` on a round in
-`content/local/gameConfig.json` (or through `/admin`).
+The sample `gameConfig.json` schedules JOUST as its last round (round 6). For a real night,
+schedule it with `"minigame": "JOUST"` on a round in the pack's `local/gameConfig.json` (or
+through `/admin`).
 
 ## 6) Escape hatches (AGENTS.md §11)
 

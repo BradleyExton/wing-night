@@ -4,11 +4,18 @@ Written 2026-09-21 from a measured audit of all nine minigame host surfaces at t
 size. This file is self-contained: an orchestrator picking it up cold should not need to re-run
 the audit. Everything below is evidence, not impression.
 
+> **COMPLETE 2026-09-23 — historical.** All six phases landed (see the progress log at the end).
+> Nothing here is open work. The decision and its guardrails are
+> [ADR-0005](adr/ADR-0005-shared-host-display-surface.md); the rules an author needs are
+> `DESIGN.md` §2.0B and [minigame-authoring-guide.md](minigame-authoring-guide.md). File and line
+> references are as of September 2026. `TASKS.md`, named below, was the old task ledger; it has since
+> been removed and lives in git history.
+
 ---
 
 ## 0) The goal prompt
 
-Paste this into a fresh chat to start the work.
+The prompt the work was started from, kept as the record. The work is done; do not run it again.
 
 > You are the orchestrator for the Wing Night host/display surface consolidation.
 >
@@ -730,6 +737,8 @@ recreate, schlonic) from nine.
    it was live. A plain `pointer-events-none` on the hint is inert (equal specificity, the layout's rule
    ordered later), so the fix belongs in `packages/surface`, not in FAPPY. JOUST has the same shape but
    not the same cost — its body is a drag surface, not one big button. **Not fixed; needs a call.**
+   *(Fixed since, in `packages/surface`: the row hands the pointer back to
+   `:is(button,a,input,select,textarea)` only — `TakeoverCanvas/styles.ts`, ADR-0005 guardrail 5.)*
 2. **P3 is now decidable and the answer has moved.** With SONG_GUESS off the deck, `<TakeoverStage>`'s
    `deck` slot has **zero** call sites today and a projected **two** after phase 4 (EMOJI_CHARADES,
    RECREATE) — below ADR-0002's three-call-site bar. §4's "exactly three, with nothing to spare" no
