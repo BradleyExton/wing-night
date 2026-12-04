@@ -47,6 +47,7 @@ heat #EF4444 (intense red)\
 success #22C55E\
 danger #DC2626\
 gold #FBBF24\
+wardrobeGold #D4A72C (the cast's outfit gold, never the winner's)\
 teamA #F97316\
 teamB #06B6D4\
 teamC #84CC16\
@@ -90,6 +91,10 @@ The warm set is material, not accent, and counts against no accent budget:
 - `shade` is pure black for the dark half of light: drop shadows,
   vignettes, scrims. Never a surface — `bg` is the darkest thing the show
   paints.
+- `wardrobeGold` is what a bird's outfit paints when a guest picks an
+  item's gold style (§2.8, "Outfits"). It is duller than `gold` on purpose,
+  so a gold Flying V never reads as the room's winner colour. Only outfit
+  items and the wardrobe's gold swatch use it.
 
 A token colour that needs an alpha inside an arbitrary value is written
 `theme(colors.gold/35%)`, never `rgba(251,191,36,0.35)`. Lint enforces it:
@@ -156,7 +161,7 @@ cost the show a host who relearned the tablet between games: the turn counter
 appeared in four places, the primary advance in five, and two surfaces put a
 verdict button underneath the corner dock. This section is the anatomy that
 should have been written down. The full contract, with the arithmetic, is
-`docs/takeover-layout-api.md`; what follows is the law a tenth minigame needs.
+`docs/takeover-layout-api.md`; what follows is the law the next minigame needs.
 
 The correct reading of §2.0A is narrower than it sounds: **the shell stops
 rendering the control deck. It does not stop rendering the room's context.**
@@ -197,7 +202,7 @@ are concentrated — a chip over them covers a word.
 Two games measured the rule rather than guessing at it, and both are worth
 knowing before reaching for the bigger number:
 
--   **DRAWING has the largest body of the nine and is still a Stage.** Full
+-   **DRAWING had the largest body of the nine games migrated and is still a Stage.** Full
     bleed was measured, not assumed: an 1133x708 board, **78.3%** of the tablet
     against the **59.1%** the Stage gives. It was refused, because a floating
     `actions` row for DRAWING is five `<button>`s — undo, clear, skip, correct,
@@ -214,7 +219,8 @@ knowing before reaching for the bigger number:
     axes.
 
 Today: Stage for TRIVIA, DRAWING, EMOJI_CHARADES, RECREATE and SONG_GUESS;
-Canvas for GEO, JOUST, FAPPY, SCHLONIC and BRAWL (§2.14). The migrations more than doubled
+Canvas for GEO, JOUST, FAPPY, SCHLONIC, BRAWL (§2.14), MOUNT (§2.15) and BORDEN
+(§2.16). The migrations more than doubled
 TRIVIA's share of the tablet and RECREATE's, took the three arcade games from
 about three-fifths of it to about nine-tenths, and left GEO on the nine-tenths
 it already had.
@@ -244,7 +250,7 @@ optional actions row at the foot.
     clock, which is exactly where a host will not look for it. It may not repeat
     the team name or the minigame name.
 -   **`clock` (shell).** `<TakeoverTimerChip />`, which renders nothing when the
-    room has no timer — six of the nine minigames carry `timerKey: null`.
+    room has no timer — nine of the twelve minigames carry `timerKey: null`.
 -   **`children` — the body (game).** Everything the host reads. It may **not**
     hold a control that reaches the bottom-right corner; that is the rule that
     fixed TRIVIA's `INCORRECT` and RECREATE's `Next target`, both of which sat
@@ -376,7 +382,7 @@ Nine games had grown four beat-ending recipes (solid primary, tinted primary,
 a gold 3D arcade gradient, a green gradient), about eight secondaries and five
 verdict styles, three disabled opacities and focus rings on two games of nine.
 Since 2026-09-24 there is one of each, as tokens in `packages/surface`
-(`@wingnight/surface`), and all nine games use them:
+(`@wingnight/surface`), and every game uses them:
 
 -   **`takeoverPrimary`** — the beat-ender: Lock it in, Next shot, Reveal,
     Next photo. Flat `primary` with `bg` text, the shell CTA bar's colour, and
@@ -422,8 +428,8 @@ canvas it produced two layouts, one component and a set of tokens — and five
 refusals, which are as much a part of the anatomy as the slots.
 
 -   **The history strips are not one strip.** `ShotHistory` pads to a fixed slot
-    count with no active notion, `LegHistory` is data-length with an active chip
-    and a crash badge, `RunHistory` is a vertical list of two cells per row.
+    count with no active notion, FAPPY's `LegHistory` (since replaced by
+    `RelayLineup`) was data-length with an active chip and a crash badge, `RunHistory` is a vertical list of two cells per row.
     Three call sites but three *shapes*: collapsing them needs
     `items` + `renderItem` + `isActive` + `padTo` + `tone`, which is the
     configuration object the ADR forbids, or a render prop wearing a hat.
@@ -465,9 +471,9 @@ refusals, which are as much a part of the anatomy as the slots.
     class string, so there is no container to configure (§2.2D). The three
     tokens and `marqueeMeta` are gone with the containers they dressed.
 
-**The pattern worth carrying into the tenth minigame: share the thing that would
+**The pattern worth carrying into the next minigame: share the thing that would
 drift dangerously, refuse the thing that merely looks alike.** `RunningTotals`
-is shared across four games because four copies of a scoring panel will
+is shared across six games because six copies of a scoring panel will
 eventually disagree about a number — and sharing it closed a real bug no one
 could see from inside a deck, a row with `justify-between` and no gap that put
 a team's name flush against its points at a measured 0px. An arena frame that
@@ -487,7 +493,7 @@ looks like another arena frame will not hurt anybody.
     its own turn on a clock.
 -   The layouts never branch on phase. They take elements and place them; a game
     computes its slot contents however its own view type requires — `phase` for
-    eight of the nine, `hostView.status` for EMOJI_CHARADES — and passes nothing
+    most, `hostView.status` for EMOJI_CHARADES — and passes nothing
     for a slot it has nothing for this beat. A slot left unfilled collapses to no
     space at all, which is what makes both the clock and the deck work.
 
@@ -559,27 +565,30 @@ SETUP alone; every other host phase keeps the stage/deck split of §2.0A.
     lobby playlist is a primary control, not something to scroll past twenty players to reach.
 -   Degrades to ~6 teams before names start truncating; 3–4 teams is the tuned case.
 
-### 2.2A Now-Playing Strip
+### 2.2A Now-Playing Pill
 
-A single full-bleed row directly above the fixed standings footer, shown only on the phases that
+A pill in the top-right corner of the display (`NowPlayingSurface`), shown only on the phases that
 own music (SETUP's lobby playlist, EATING's eating playlist, MINIGAME_INTRO's team anthem, and the
-leader's anthem on ROUND_RESULTS and FINAL_RESULTS). Mockup:
-`apps/client/public/mockups/now-playing/`.
+leader's anthem on ROUND_RESULTS and FINAL_RESULTS). It was first drawn as a full-bleed row above
+the standings footer; the mockups in `apps/client/public/mockups/now-playing/` still show that row.
 
--   It shares the standings footer's hairline top edge so the two read as one bottom band, but the
-    row itself is warm glass like the setup cards (§2.2B): heat pools at the left behind the
-    equalizer and fades out under the title, so it belongs to the show rather than the chrome.
--   State is carried by a five-bar equalizer in `primary` inside a lit badge, which animates only
-    while the music is actually playing (frozen and dimmed when paused). The bars run on different
+-   Music runs underneath whatever the stage is doing, so it gets the quietest corner rather than a
+    band of its own. The pill balances the brand cluster in the top-left and shares that header's
+    insets, so the two read as one top line. It is warm glass like the setup cards (§2.2B): a
+    `primary` hairline, `hearthGlass` fading to `bg`, a soft `primary` glow. A label ("Now
+    playing", "Paused", "<Team> anthem") sits over the track title in one column.
+-   State is carried by a four-bar equalizer in `primary` inside a round lit badge, which animates
+    only while the music is actually playing. Paused is the same pill gone cold: the glow and warm
+    fill drop out, the bars freeze, the text drops to `mutedWarm`. The bars run on different
     periods rather than shared delays so they never fall into lockstep. It honours
     `prefers-reduced-motion`.
 -   No transport glyphs, ever. The display is a read-only surface (§2.2) — pause and skip live on
     the host tablet, and a pause icon on the TV would imply something the room can press.
 -   Track titles are derived from the filename, never authored: `01-hot-in-herre.mp3` renders as
     "Hot In Herre". Only the first letter of each word is touched, so `TNT` survives as `TNT`.
--   The lobby playlist shows its position ("3 / 12") and keeps its row through a host pause, because
-    a playlist is a standing thing. An anthem is a one-shot: no position, and the row leaves with
-    the music rather than sitting frozen as though paused.
+-   The lobby playlist keeps its pill through a host pause, because a playlist is a standing
+    thing. An anthem is a one-shot: the pill leaves with the music rather than sitting frozen as
+    though paused.
 -   Music never hard-cuts. A track fades in over about a second when it starts and fades out just
     under a second before it stops or is swapped (`musicVolumeRamp`), under the host's master
     volume. A returning track picks up where it faded out (`musicPositionMemory`, kept on the TV),
@@ -590,7 +599,7 @@ leader's anthem on ROUND_RESULTS and FINAL_RESULTS). Mockup:
 
 The strip across the top of every minigame on the TV — the show's name, the team whose turn it
 is, the turn's readout and the room's clock. One component, `<NeonMarquee>` from
-`packages/surface`, worn by all nine display surfaces including RECREATE, which used to hang its
+`packages/surface`, worn by every display surface including RECREATE, which used to hang its
 own masthead. Decided 2026-09-23 on a prototype round of eight directions
 (`apps/client/public/mockups/minigame-marquee/`, direction 07); ADR-0006 records the pick and
 the seven refusals. It replaces the gold-bordered bulb marquee DRAWING built and seven surfaces
@@ -648,7 +657,7 @@ copied, whose container was the one piece the shared text tokens could not stop 
 The card a minigame puts on the TV when something is decided — a shot lands, a
 relay finishes, a run ends, an answer is revealed, a forgery is appraised, a pin
 is measured. One component, `<ResultPlaque>` from `packages/surface`, worn by
-eight of the nine display surfaces since 2026-09-24. It replaced six
+every display surface but TRIVIA's and BORDEN's (since 2026-09-24). It replaced six
 treatments: a gold cabinet plaque JOUST and FAPPY carried byte for byte, a
 drifted copy of it in SCHLONIC (serif italic title, white points), two verdict
 plaques (DRAWING's on tokens, EMOJI's on its own hexes and its own 220ms
@@ -676,13 +685,10 @@ treatment GEO's own reveal had already refused) and GEO's stat tiles.
 -   **One entrance**, `plaque-enter` (a 320ms rise that settles), nothing under
     reduced motion. The per-game `schlonic-callout` / 220ms `reveal` entrances
     on result cards are gone.
--   **TRIVIA's verdict is the spread** — on a multiple-choice question the
-    phones answered, the host's lock projects `reveal` (a `TriviaChoiceReveal`)
-    and the TV puts up the spread over a plaque: tone `hit` when the share
-    scored, the kicker "2 of 3 got it" (or "Nope — 0 of 3 got it"), the answer
-    as the title, the points. A question judged aloud (CORRECT/INCORRECT) still
-    has no TV verdict: that is the same projection change for `recordAttempt`'s
-    ruling, and stays in BACKLOG.md.
+-   **TRIVIA has no TV verdict.** The host judges every answer aloud
+    (CORRECT/INCORRECT) and the display has no field to hang a plaque on;
+    putting one up is a projection change for `recordAttempt`'s ruling, and
+    stays in BACKLOG.md. BORDEN draws no plaque either (§2.16).
 
 The per-game sections below (§2.4–§2.13) describe what each card SAYS; where
 they describe how a result card looks, this section supersedes them.
@@ -745,9 +751,10 @@ spends its motion budget. Built direction: the "Turbulent" hearth
     reserved space (`SetupStageBody` padding matched to the `CastParade` strip), so the birds
     never walk behind the cards.
 -   Round cards are warm glass: a hairline `ember` rule along the top edge, a faint glow pooling
-    under it, a large embossed round number, and three tiers of type — one eyebrow line (the
-    round number as a small `primary` mono tag, then its label), the sauce as the headline, the
-    mini-game as a pill. Open slots keep the same footprint but go dashed and dim: no `primary`
+    under it, the game's symbol embossed in the bottom-right corner (`RoundGlyph`), and three tiers
+    of type — one eyebrow line (the round number as a small `primary` `font-score` tag, then its
+    label), the sauce as the headline, the mini-game as a pill. Open slots keep the same footprint
+    but go dashed and dim: an embossed round number where the symbol would be, no `primary`
     anywhere on them, and the instruction is a sentence-case footnote under the dash.
 -   The room's status ("Waiting for teams") is a pill in the top-left corner, the twin of the
     now-playing pill in the top-right (§2.2A): same insets, same glass, same badge. The two read
@@ -907,17 +914,18 @@ as DRAWING, EMOJI_CHARADES, JOUST, FAPPY and SCHLONIC. Directions:
     furniture this language exists to remove. The tablet draws its own
     control strip instead, and the required OSM attribution is restyled
     rather than hidden.
--   **Reveal stats are stat tiles**, the shape the rest of the show uses
-    for a number worth reading: an `Off by` tile and a `primary` `Points`
-    tile. Not stamps, not seals, not rotated. The number and its unit are
-    sized separately (`client/formatGeoDistance`).
+-   **Reveal stats are stat tiles on the tablet and the house result
+    plaque on the TV** (§2.2E): an `Off by` tile and a `primary` `Points`
+    tile for the host; "Off by", the distance and the points on the
+    plaque. Not stamps, not seals, not rotated. The number and its unit
+    come from `client/formatGeoDistance`.
 -   **Display — "Map Theatre".** Marquee row on top (team + pending
     points, "Geo", then the meta cell: photo counter and the clock —
     GEO is one of the three games with a play timer, and on the TV that
     chip is laid out in the marquee rather than floated over its corner),
     and under it the dark chart as the arena for the *whole* turn, not
     just the reveal. The photo rides in a
-    corner card bottom-left; the live status pill, then the reveal tiles
+    corner card bottom-left; the live status pill, then the reveal plaque
     and pin legend, ride bottom-right. The room watches the pin land
     while the table argues, and the reveal is the answer pin appearing
     and the map closing on the pair.
@@ -998,59 +1006,29 @@ easel silhouette under game-show marquee chrome, in the same materials
 every other surface uses.
 
 -   Materials: `surfaceAlt`/`surface` panels behind `gold` borders for
-    the marquee, the prompt card and both easel frames. The mockups' wood
-    gradient and brown marquee were scoped hex material colors and were
-    dropped for house tokens on 2026-09-21. What carries "easel" is the
+    both easel frames. The mockups' wood gradient and brown marquee were
+    scoped hex material colors and were dropped for house tokens on
+    2026-09-21. What carries "easel" is the
     *silhouette* — the framed board and, on the TV, the splayed legs —
     not the timber.
--   (Superseded 2026-09-23 — the TV marquee is the shared neon sign, §2.2D; what follows describes the bulb marquee it replaced.) **The brown did not stay dropped elsewhere, and DRAWING is now the
-    odd one out.** GEO and EMOJI_CHARADES were restyled onto the marquee
-    hours *before* this surface dropped its brown, and TRIVIA and
-    SONG_GUESS were given one later still, so the marquee container
-    `bg-gradient-to-b from-[#3a1d09] to-[#1a0c04]` is on seven of the
-    eight TV marquees and this one is the exception. Across the minigame
-    `styles.ts` files the gold-bordered card splits eighteen brown to
-    four in house tokens. The reason this section used to give for
-    dropping it — that it "read as a different app beside every other
-    surface" — now describes DRAWING itself.
--   (Superseded 2026-09-23 — the TV marquee is the shared neon sign, §2.2D; what follows describes the bulb marquee it replaced.) **The direction is DRAWING's, and the other seven follow it.** The
-    marquee's team name, its title, its bulb ring and its meta row are
-    already one shared string apiece from `packages/surface`
-    (`marqueeTeamName`, `marqueeTitle`, `marqueeBulbs`, `marqueeMeta`).
-    The container is the one piece still copied per game, and it is
-    exactly where the drift landed. It cannot be hoisted as it stands: a
-    house-component path may carry no raw hex, which is why
-    `RunningTotals` had to be substituted value-for-value when it moved
-    into the package. And
-    §0.1's scoped-material exception is for *scene* content — this
-    surface's inks, JOUST's desert (§2.7), SCHLONIC's bay (§2.11) —
-    where the material is the thing the room is looking at. A marquee is
-    chrome, and the exception was never meant to reach it. The dusk
-    desert belongs to JOUST's arena, not to the frame around every other
-    game's.
-    **This is written, not built:** the eighteen literals are still in
-    the tree and lint does not yet see them, because
-    `no-hardcoded-hex-colors-in-styles` does not gate the minigame client
-    trees. Until they land, expect DRAWING's marquee to look unlike the
-    rest — that is a known debt, not a design decision.
 -   The chalkboard board (`#0E2624` family with a faint 30px grid) is
     the one scoped material that stays: it is the drawing content
     surface, shared pixel-for-pixel by tablet and TV, and chalk needs
     slate to read against.
--   `gold` is the marquee/framing accent (prompt card, the neon sign's
-    halo and pending points per §2.2D, easel edge) — a scoped exception
+-   `gold` is the marquee/framing accent (the neon sign's halo and the
+    pending points per §2.2D, both easel edges) — a scoped exception
     to the §0.1 "winner moments only" rule. Every minigame marquee holds
     the same exception; GEO's §2.4 once held a wider one and no longer
     does.
 -   Verdict controls are `success`/`danger` tinted buttons with
-    check/cross icons (host) and matching opaque reveal plaques
-    (display) — functional success/danger usage per §0.1, at the same
-    weight EMOJI_CHARADES uses in §2.6. The plaques are opaque: the
-    held sketch stays on the board behind them.
+    check/cross icons (host, the shared `verdictButtonSuccess` /
+    `verdictButtonDanger`) and the house result plaque on the TV (§2.2E)
+    — functional success/danger usage per §0.1, at the same weight
+    EMOJI_CHARADES uses in §2.6.
 -   **Host layout is a `<TakeoverStage>` with no deck**
     (`docs/takeover-layout-api.md` §3-§4) — and it is the case that rule
-    was written around. DRAWING has the biggest body of the nine and is
-    still not a `<TakeoverCanvas>`, because chrome that floats over this
+    was written around. DRAWING has the biggest body of any Stage game and
+    is still not a `<TakeoverCanvas>`, because chrome that floats over this
     body does not cost a corner of scenery the way it does on JOUST's
     lane (§2.7) or SCHLONIC's zone (§2.11): **the board is the one body
     on the tablet the host both reads and presses, every pixel of it.**
@@ -1076,8 +1054,9 @@ every other surface uses.
         board taking the rest. The empty-bank note and the transient
         result pill float over the board rather than holding rows.
     -   `actions`, the foot row: undo/clear/skip, then **Correct before
-        Nope** (§4, owner decision P7 — this surface was the only one of
-        the nine with the destructive verdict on the left). A bare row
+        Nope** (`docs/takeover-layout-api.md` §4, owner decision P7 — this
+        surface was the only one with the destructive verdict on the
+        left). A bare row
         at the 44px touch target, not a panelled toolbar.
 -   **The board letterboxes to 16:10 against the *height* the rows leave
     it, so every vertical pixel of chrome is worth 1.6 pixels of board
@@ -1092,18 +1071,13 @@ every other surface uses.
     the board ~40% of the tablet for controls the artist presses a
     handful of times a turn.
 -   The booth's own name sits at the head of the ink palette rather than
-    in the rail row: §4 keeps a game's names out of the row the shell
-    owns, and the palette column is the one place on this surface where
+    in the rail row: `docs/takeover-layout-api.md` §4 keeps a game's
+    names out of the row the shell owns, and the palette column is the one place on this surface where
     a sign costs the board nothing.
 -   Display layout: the shared neon marquee (§2.2D) — the game's name ("Drawing") as the
     kicker, the team under it, the pending points and then the clock on the
-    right, the burning line beneath — (Superseded 2026-09-23 — the TV marquee is the shared neon sign, §2.2D; the rest of this bullet describes the bulb marquee it replaced.) grand bulb marquee — team on the left, the "★ Live
-    Sketch ★" title centre, and the meta cell on the right holding the
-    pending points and then the clock — easel with splayed legs, status
-    line beneath. The clock is *in* that cell, not floated over the
-    corner: this was one of only three TV surfaces whose chip ever drew,
-    and it used to be anchored to the shell rather than to the marquee,
-    landing on the gold border and the bulb ring.
+    right, the burning line beneath — then the easel with splayed legs
+    and a status line beneath it.
 -   Ink palette is drawing content, not UI chrome, and is exempt from
     the 2-accent budget: chalk `#F3EEE2`, plus `#F97316` (primary),
     `#EF4444` (heat), `#FBBF24` (gold), `#06B6D4` (teamB), `#84CC16`
@@ -1124,24 +1098,22 @@ The EMOJI_CHARADES surfaces follow the "Hybrid" host direction
 2026-09-28, the "Stage" display: the last six emoji of the clue, big, standing
 on their own under the shared neon marquee (§2.2D). It replaced the "Clue
 Board" direction (`emoji-charades-display/02-clue-wall.html`), a fixed 6×5 wall
-of all thirty slots that spent most of the TV on dashed empty cells. It used to sit under the bulb marquee
-DRAWING built, with its container the brown gradient §2.5 recorded as debt; the
-sign replaced both on 2026-09-23 and the ★ Emoji Charades ★ title lost its stars
-with the bulbs.
+of all thirty slots that spent most of the TV on dashed empty cells.
 
 -   **Emoji are content, not chrome.** They are full-colour unicode and
     are exempt from the §0.1 two-accent budget, exactly as DRAWING's ink
     palette is (§2.5). The chrome around them stays within budget:
-    `gold` frames (marquee, subject card, the newest emoji's halo) plus
-    `primary` for live data (timer, canvas caret, search focus ring).
-    Got It / Skip are green/red gradient buttons — functional
-    success/danger per §0.1, not decorative accents.
+    `gold` for the neon sign (§2.2D), the pending points, the picker's
+    frame and the newest emoji's halo and ring, plus `primary` for live
+    data and the subject card's border (timer, active tab, search focus).
+    Got It / Skip are the shared `verdictButtonSuccess` /
+    `verdictButtonDanger` (§2.0B) — functional success/danger per §0.1,
+    not decorative accents.
 -   `gold` as a framing accent on these surfaces is a scoped exception to
     the §0.1 "winner moments only" rule, like DRAWING's §2.5 exception.
     Outside these surfaces the §0.1 rule stands.
--   The subject card reuses DRAWING's prompt-card treatment — serif
-    italic on a `surfaceAlt` → `surface` panel inside a gold border — so
-    the two minigames read as the same show.
+-   The subject card is `font-voice` italic on a `surfaceAlt` → `surface`
+    panel inside a `primary/50` border.
 
 There is **no deck picker**. The turn is dealt "People in This Room" (the
 first deck in the file long enough to carry a turn) and opens on its first
@@ -1184,18 +1156,19 @@ Skip → back/clear.
     surface no longer draws, because the shell's own rail arrives in the
     layout's `rail` slot and already says the round, the sauce and whose turn
     it is.
--   **The verdicts stay in the deck**, which §4 allows as readily as the foot
-    row. `actions` runs full width under both columns, so putting them there
+-   **The verdicts stay in the deck**, which `docs/takeover-layout-api.md` §4
+    allows as readily as the foot row. `actions` runs full width under both columns, so putting them there
     would cost the grid ~90px of the one axis it is short in to buy width it
     has no use for.
 -   `counter`, read-only in the rail row: the subjects left — the subject
     card's old third line — then the points banked this turn. `clock` draws
     here and is new on the surface: EMOJI_CHARADES is one of the three games
     with a play-phase timer and one of the two that reserved nothing for it
-    (§6). The corner dock's 4.5rem is the deck's own scroll padding now, and
+    (`docs/takeover-layout-api.md` §6). The corner dock's 4.5rem is the deck's own scroll padding now, and
     the `pr-[4.5rem]` the utility row used to type is gone.
--   **The layout is chosen per `hostView.status`, not per phase** (§10): this
-    is the only surface of the nine whose host view is a union on a status.
+-   **The layout is chosen per `hostView.status`, not per phase**
+    (`docs/takeover-layout-api.md` §10): this is the only surface whose host
+    view is a union on a status.
     When the turn completes the counter and the deck collapse to nothing and
     the closing panel takes the whole 1229x749 canvas — an empty slot costs no
     space, the same mechanism that lets a game with no clock pay nothing for
@@ -1221,11 +1194,7 @@ Skip → back/clear.
 
 **Display layout**: the shared neon marquee (§2.2D: active team + pending
 points, show title as the kicker, the turn timer as pill and burning line), the clue stage, then the
-standings footer per §3.2. That third cell used to be an `aria-hidden`
-`min-h-[1px]` spacer holding a column open for a chip absolutely
-positioned somewhere else — a seventh idiom for the same reserve nine
-surfaces were typing. The chip is laid out in the cell now, which is
-where `02-clue-wall.html` always drew it (`.timer-block`).
+standings footer per §3.2.
 
 -   **At most six emoji are on stage**, centred, with no board, grid or
     slots behind them — only a soft pool of light. The seventh pushes the
@@ -1244,9 +1213,8 @@ where `02-clue-wall.html` always drew it (`.timer-block`).
 -   Lengths are container-query units on the stage, so the TV and the
     sandbox's scaled frame size the row the same way.
 -   Answer-safe per §2.3: the display never receives subject text outside
-    the post-result reveal. The reveal is DRAWING's plaque (§2.5), not a
-    full-bleed wash: a check/cross, the resolved subject in serif italic
-    and a gold award readout, over a stage dimmed to 0.3.
+    the post-result reveal. The reveal is the house result plaque
+    (§2.2E), not a full-bleed wash, over a stage dimmed to 0.3.
 -   **The stage holds the clue through the reveal.** The runtime empties
     the sequence in the same update that raises the verdict, so the TV
     keeps the emoji that were on it the render before, from the very render
@@ -1336,7 +1304,7 @@ are still told apart from the sofa by the hour:
     those — the Shooter's radii and link spacing are the integrator's, so a
     Log is visibly longer and fatter on the band before it has flown, and a
     Pencil is a thin quick line. Colour is second: kind inks are drawing
-    content, exempt from the two-accent budget like the sand and the cacti,
+    content, exempt from the two-accent budget like the sand and the beach furniture,
     and a pack keeps them off the eight team colours because the hens in the
     lane wear those. The sample ships the Standard in `primary` orange (its
     old colour), a bark-brown Log, a violet Pencil and a rubber-red Bouncer.
@@ -1424,20 +1392,16 @@ are still told apart from the sofa by the hour:
     `CHARACTER_STAND_HEIGHT` so the bird and the physics pin are one
     creature, and stands it up from the pin's two body centres — the lean
     is the rotation, so nothing in the scene needs an angle.
--   `gold` is the marquee/framing accent (marquee border, pending points,
-    the impact burst, the result plaque) — a scoped exception to the §0.1
-    "winner moments only" rule, like DRAWING's §2.5.
--   **The beach stops at the arena's edge.** `#3a200d`, `#1a0e05` and
-    `#0a0604` are this lane's own frame and plaque, and they leaked: the
-    result plaque, the hint card and the secondary buttons on this
-    surface — and the running-totals card three other games copied
-    verbatim — are chrome wearing a scene colour. Hoisting that card into
-    `packages/surface` forced a value-for-value substitution to
-    `border-ember/20` and `from-surface to-bg`, because a house-component
-    path may carry no raw hex, and the substitution is the answer to the
-    question it raised: the arcade games were not agreeing on a surface
-    language, they were copying one game's skin. §2.5 carries the
-    direction for the rest of it.
+-   `gold` is the marquee/framing accent (the neon sign and pending
+    points per §2.2D, the impact burst, the result plaque's points per
+    §2.2E) — a scoped exception to the §0.1 "winner moments only" rule,
+    like DRAWING's §2.5.
+-   **The beach stops at the arena's edge.** The lane's old browns
+    (`#3a200d`, `#1a0e05`, `#0a0604`) once dressed the result plaque, the
+    hint card, the secondary buttons and the running-totals card three
+    other games copied verbatim. Chrome is on house tokens now
+    (`border-ember/20`, `from-surface to-bg`; §0.1) and a house-component
+    path may carry no raw hex: scene colours stay in the scene.
 -   **Host layout is a `<TakeoverCanvas>`** (`docs/takeover-layout-api.md` §5):
     the lane is full bleed, filling the takeover's padding box edge to edge —
     1229x749 of the tablet's 1280x800, 89.9% against the 60% the 330px control
@@ -1537,7 +1501,8 @@ full-bleed canvas:
     and asphalt. Drawing content, exempt from the two-accent budget like the
     JOUST arena.
 -   The bird is the leg's player's own cast hen — their costume head, their
-    team's accent and apparel — so who is flying is visible from the sofa.
+    team's accent and their outfit's kit (§2.8) — so who is flying is visible
+    from the sofa.
     A leg nobody is rostered for flies the drawn hen in the team colour.
     **The wing beats.** The hen is drawn without its wing (in the cast's
     `fly` pose, legs tucked; the waiter on the cliff stands in `idle`) and the
@@ -1551,7 +1516,7 @@ full-bleed canvas:
     a transform on its wrapper, so the costume head's halo filter is
     rasterised once and composited, never recomputed per frame — which is
     also why the wing is a separate layer and not a moving part of the hen.
--   The relay clock is the scoreboard: mono, tabular, `text` under par,
+-   The relay clock is the scoreboard: `font-score`, tabular, `text` under par,
     `gold` past it, `heat` in the last fifteen seconds, in the display marquee
     and, on the tablet, as the last chip of the takeover's chrome row. It is
     FAPPY's own clock, not the shell's — this minigame's `timerKey` is null, so
@@ -1565,7 +1530,7 @@ full-bleed canvas:
     side and never one over the other — the plateau is 56 units wide and the
     waiter stands at 78% of it for the same reason), and a callout drops over
     the corridor — on the tablet "Hand it to *Caitlin*", on the TV *Caitlin*
-    in serif italic with "You're up — grab the tablet" — while the status
+    in `font-voice` italic with "You're up — grab the tablet" — while the status
     lines say the same. The tablet ignores taps for the whole beat, so the
     finger that just landed cannot launch the next player's bird. Then the
     corridor wipes: the next leg slides in from the right. *A crash* (0.55 s):
@@ -1619,9 +1584,11 @@ it, and the forger — the image model — paints their version next to it.
     letterboxed. The forgery's frame holds a pulsing "Painting…" while the
     model works and a plain-words reason when it bails; the frame is never
     empty and never spins forever.
--   `primary` is the studio's accent (title, the one button to press, the
-    points seal); `success` is the tick, and functional only. That is the
-    two-accent budget; no gold, heat or team tokens inside these surfaces.
+-   `primary` is the studio's accent (the one button to press, the busy
+    frame, the tablet's points seal); `success` is the tick, and functional
+    only. `gold` arrives only with the shared chrome — the neon sign
+    (§2.2D) and the result plaque's points (§2.2E). No heat or team tokens
+    inside these surfaces.
 -   Secrets stage in, never out: while the team writes, the TV shows only the
     target and "ingredients sealed"; the prompt and one chip per ingredient
     appear the moment it is sent, each named only as the host ticks it (an
@@ -1641,10 +1608,10 @@ it, and the forger — the image model — paints their version next to it.
     `p-5` inside the shell's gutter, and the `w-[calc(100%-4.5rem)]` T1.8
     hand-typed onto "Next target". The body is 1229x622 of the tablet's
     1280x800 — 74.7% against the 33% the old content-height stack painted, the
-    worst share of the nine.
+    worst share of any game then.
     -   `counter`, read-only in the rail row: "Target n of m", the one thing
-        worth keeping off the header strip. It was the only turn counter in the
-        nine sitting top-right by hand; now it is top-right because that is
+        worth keeping off the header strip. It was the only turn counter
+        sitting top-right by hand; now it is top-right because that is
         where the slot is.
     -   The body, on all three beats: pictures left, bench right, 2fr/3fr.
         Writing — the target (and the original, if the pack carries one) |
@@ -1660,20 +1627,13 @@ it, and the forger — the image model — paints their version next to it.
         is the only game with three primaries, and they are three beats of one
         turn rather than three buttons at once. The row's dock gutter is the
         layout's.
--   Display: masthead, two frames (target | original while writing, target |
-    forgery after), the appraisal under a hairline: title, their prompt in
-    italics, sealed `?` chips that turn into named `success` chips as the
-    host ticks, the misses unsealed with the points seal and the real prompt
-    on lock.
--   **RECREATE wears the shared neon marquee since 2026-09-23** (§2.2D), with
-    its name ("Forgery Studio", the game's `displayName`) as the kicker and the appraisal office's subtitle in the
-    readout slot; the masthead below is what it hung before. It was the one
-    display without a bulb marquee, and that was the
-    gallery reading rather than an omission: the other eight wear a game-show
-    frame, and a back room hangs a masthead. The clock slot sits at the end of
-    that masthead and draws nothing — `timerKey: null` — so the rule runs the
-    full width of the wall. It used to stop 18rem short of it, holding space
-    for a chip this game has never had.
+-   Display: the shared neon marquee (§2.2D — "Forgery Studio", the game's
+    `displayName`, as the kicker, the team, "Target 1 / 2" in the readout
+    slot, and no clock: `timerKey: null`), two frames (target | original
+    while writing, target | forgery after), the appraisal under a hairline:
+    title, their prompt in italics, sealed `?` chips that turn into named
+    `success` chips as the host ticks, and on lock the house result plaque
+    (§2.2E) beside the real prompt.
 
 ## 2.11 SCHLONIC Minigame Surface Language ("Dunlop Street Zone")
 
@@ -1685,9 +1645,9 @@ from the sofa before a word is read — and, because everyone on that sofa is
 from Barrie, knows which street it is watching.
 
 -   **The hen is the hero, and the street is Barrie's.** The runner is the
-    player's own bird (§2.8) — team colour, their generated head, their team's
-    apparel, the same character that parades in the lobby and flies FAPPY's
-    corridor. Everything standing in its way is Dunlop Street as it is on a
+    player's own bird (§2.8) — team colour, their generated head, their
+    outfit's kit, the same character that parades in the lobby and flies
+    FAPPY's corridor. Everything standing in its way is Dunlop Street as it is on a
     Saturday: the crowd to be jumped and the furniture to be landed on
     (below). The schlongs were the first furnishing (2026-09-19 to 09-28) and
     were retired on 2026-09-29: the room never learned that "pink with a face"
@@ -1720,8 +1680,8 @@ from Barrie, knows which street it is watching.
     and quiet — the fronts' own brick is mixed toward the sky
     (`streetBrick` `#b88c83`, not the set pieces' `#a8523d`) and Crossover's
     only half as much, because its parody (HENS HENS HENS, FREE WINGS THURS)
-    is the joke and has to read. It is a backdrop, and a pink one with a face
-    still has to win the eye. Each bank is only as wide as the zone's own
+    is the joke and has to read. It is a backdrop: the crowd and the
+    furniture in front of it still have to win the eye. Each bank is only as wide as the zone's own
     length needs (`bandWidth`), so a long zone never outruns its skyline and a
     short one does not pay for scenery it never reaches. The landmarks live
     in `@wingnight/scenery` as bare `<g>` components taking a palette, because
@@ -1749,7 +1709,7 @@ from Barrie, knows which street it is watching.
     It is dressing, not kit: it stands on solid ground either side, never over
     the gap (nothing across a trench may read as a bridge), behind the lip the
     runner rides, and the sawhorse stays away wherever kit stands, so the
-    finale's springboard is never dressed over. Barrel orange (`#e8581c`) is a
+    finale's kicker is never dressed over. Barrel orange (`#e8581c`) is a
     road-works orange, redder and deeper than a wing's sauce, and its white
     bands are what say "barrel" rather than "another wing".
 -   **Failure is a punchline, not a verdict** (principles §8, §9). A run that
@@ -1881,12 +1841,12 @@ from Barrie, knows which street it is watching.
     little clear of the soles at the top. The flip comes off the vertical
     speed, not a clock: a tap leaves the ground at the jump velocity and lands
     at its mirror, so one ollie is exactly one flip and the board is level on
-    every landing; a springboard throws harder, so the board holds level until
+    every landing; a kicker throws harder, so the board holds level until
     the climb slows to a jump's and flips over the top. A side view of a board
     turning over is drawn as the two things a side view can see — its edge,
     squashing as it turns, and its flat face opening up as the edge closes,
-    the team-coloured underside first, then the grip. Anything airborne still
-    pops a badnik it lands on. `resolveRunnerPose` is a pure function of the
+    the team-coloured underside first, then the grip. `resolveRunnerPose` is a
+    pure function of the
     frame (the tuck is the only eased value), so the tablet and the TV flip
     the same board on the same tick with nothing synchronised.
 -   **Rails are grinds.** A rail (`ZoneProps/Rail`) is a long straight
@@ -1895,10 +1855,10 @@ from Barrie, knows which street it is watching.
     rail's top, its ends turned down past the level run the way a real
     handrail's are. The level top is exactly the line the sim catches a
     falling board on, and the tube hangs from it so its top edge is that line.
-    No post stands at the far end: the thorn bed waits under it, and a post
-    in the thorns would read as part of them. It is the only long straight
-    line in the zone and the only grey kit, so it reads as metal to land on,
-    never as one more pink thing to avoid. On it (`frame.grindingRail`) the
+    No post stands at the far end: one of the crowd waits under it, and a
+    post stood in it would read as part of it. It is the only long straight
+    line in the zone, so it reads as metal to land on, never as one more
+    thing to jump. On it (`frame.grindingRail`) the
     rider drops onto its trucks — the hanger rides the bar with the wheels
     either side of it — tilts nose up about the back truck (a 5-0, the grind
     that reads side on), and sparks fly back off the back truck: short
@@ -1925,7 +1885,7 @@ from Barrie, knows which street it is watching.
     sim's own mercy window and bursts a handful of wings out of it, tumbling
     as they go; the burst is decoration, and none of it can be caught back.
 -   The zone is generated once per seed and scrolled with a transform, never
-    rebuilt. Wings and popped badniks are hidden through refs as they are
+    rebuilt. Wings are hidden through refs as they are
     taken — a zone carries a couple of hundred of them and the loop runs at
     60fps — and nothing in the scene is React-driven per frame, which is what
     keeps a costume head's halo filter rasterised once.
@@ -1955,29 +1915,28 @@ from Barrie, knows which street it is watching.
     zone as one line (`ZoneTrack`), in FAPPY's pace-track shape and at its
     size, so the two twitch games read as one picture: the run start to post,
     every hazard marked in the scene's own materials and the shape the zone
-    tells it by (a crimson bar for a thorn bed, a pink dot for a badnik, the
-    pad's red-on-white ring for a springboard), every grind rail a thin steel
+    tells it by (a dark dot for one of the crowd, a plywood wedge for a
+    kicker), every grind rail a thin steel
     bar raised over the line for the rail's whole length (kit to aim for, so it
     stands off the line rather than sitting on it), every trench a gap in the
-    line, the post a gold tick, this turn's finished runs pinned in the team's colour
+    line, every handoff a pale tick, the post a gold tick, this turn's finished runs pinned in the team's colour
     where they ended, and the live runner's own head riding the rail. Wings are
     not on it: it is a map of what can go wrong, not of what there is to
     collect. The static marks are laid out once per zone as custom properties
     written on mount; the live pin is one property the mirror's loop writes
     on the root beside the wing tally (`trackMarks/paintZoneTrack`), so nothing
     on the strip re-renders per frame.
--   **The ghost: the round's best run, raced live.** The cleared run that
-    banked the most wings so far — any team's — crosses from turn to turn as
+-   **The ghost: the turn to beat, raced live.** The best finished turn so
+    far — another team's, leg for leg — crosses from turn to turn as
     the plugin's round memory (`selectRoundMemory` → `initialize({ roundMemory })`,
-    `docs/minigame-authoring-guide.md` §3) and both surfaces replay its input
-    log on the live run's own clock, tick for tick: the best run's own bird
+    `docs/minigame-authoring-guide.md` §3) and both surfaces replay that leg's
+    input log on the live run's own clock, tick for tick: that rider's own bird
     (`SchlonicScene/Ghost`), at half strength, behind the runner, its name over
     its head, wherever its replay has got to — ahead, behind, or off the
     picture; the same figure as a second pin on the strip, under the runner's;
     and its wings in both chromes as the number "to beat", dimmer than the
     team's gold because it is the target and not the score. The ghost is fixed
-    when a run is taken up, so a run that sets the new best does not restart
-    its own replay, and it is hidden on the line, where two hens on one spot
+    for the whole turn, and it is hidden on the line, where two hens on one spot
     are a smudge. This is what turns "how far does it get" into a race the
     room can watch: the round's leader is on the wall, not in a sum.
 -   **Juice (§8 of the principles): the wall sounds, flinches and counts.**
@@ -1986,8 +1945,8 @@ from Barrie, knows which street it is watching.
     handful, the board's own voice — the tail's knock on an ollie, a duller
     clack of four wheels landing, a steel clank onto a rail, a bright scrape
     sounded every few units along it so the ticks run into one grind, and the
-    rail ringing on as the board leaves it — a boing off a springboard, a pop
-    for a badnik, a scatter for a hit, a whistle down a trench, three notes
+    rail ringing on as the board leaves it — a boing off a kicker (the cue is
+    still named `spring`), a scatter for a hit, a whistle down a trench, three notes
     down for a wipeout, the punchlines' own thud, chitter, chomps and burp
     (above), an act-clear fanfare at the post, a tick per wing counted into
     the bank, and the handoff and finish stings the arcade games share. A
@@ -2008,15 +1967,14 @@ from Barrie, knows which street it is watching.
     an exception.
 -   **Greed pays, and the finale is loud.** A wing on the high line — hung
     `highLineAbove` or more over the ground, where only speed, a held jump or a
-    springboard reaches — is worth two (`SchlonicProp.worth`), drawn bigger by
+    kicker reaches — is worth two (`SchlonicProp.worth`), drawn bigger by
     `highLineWingScale` and reached at that size, so what the room sees is what
-    the bird hits. Par is set where the floor alone cannot make it (120 of the
-    default zone's 165; a bot that hops every hazard on the floor and never
-    takes a hit banks about 107, and the springboards hand it most of that),
-    which is what turns the hill lines from decoration into the decision the
-    game is built on. Every zone ends the same way: the chunk before the last is the finale
-    (`world/index.ts`), a springboard, then a hole wider than a tap clears, then
-    the post — with the biggest arc of the zone hung in the spring's flight at
+    the bird hits. Par is set where the floor alone cannot make it (120 a
+    leg, against the 140 to 174 the default street's legs hold),
+    which is what turns the high lines and the rails from decoration into
+    the decision the game is built on. Every zone ends the same way: the chunk before the last is the finale
+    (`world/index.ts`), a kicker, then a hole wider than a tap clears, then
+    the post — with the biggest arc of the zone hung in the kicker's flight at
     double worth and a low line under it for whoever jumps the hole off the
     lip. The wall plays a riser as the runner crosses into the last two chunks
     (`resolveSchlonicFinaleX`), so the last ten seconds are the loudest thing
@@ -2034,7 +1992,7 @@ from Barrie, knows which street it is watching.
     where the ground band scrolls in and anything floating there hides the
     next hazard until it is under the hen:
     -   `counter`, read-only in the chrome row: one chip with the run count and
-        who is running it, and the wing tally — still gold and mono, because it
+        who is running it, and the wing tally — gold and `font-score`, because it
         is the score and the health bar at once.
     -   `actions`, floating bottom-left: the skip and reset escape hatches and
         one hint, on the line only. A running bird's holder is not reading, and
@@ -2047,9 +2005,9 @@ from Barrie, knows which street it is watching.
     -   Who is running stays a chip rather than becoming a plate over the scene
         the way JOUST's lane name does, and for a sharper version of FAPPY's
         reason: the hen is pinned at 46 of the world's 160 units — 28.75%, 353px
-        into a 1229px canvas — and a held jump is worth ~27 of the world's 90
-        units while a springboard is worth ~81, so it crosses the top-left sky on
-        any decent bounce.
+        into a 1229px canvas — and a held jump is worth ~30 of the world's 90
+        units and a kicker throws higher still, so it crosses the top-left sky
+        on any decent bounce.
 -   Display: marquee (team, the game's name, and a meta cell holding the
     run, the wings in hand and the wings banked), the zone with "Dunlop Street Zone" on the
     venue plaque centred over its sky (§2.2D), a status line; one
@@ -2084,26 +2042,17 @@ wears. Its language is what it refuses to draw.
     constraint — the line box is, so the question is width-bound rather than
     height-bound and re-centres into whatever height the marquee leaves instead
     of shrinking or truncating.
--   **It wears the shared neon marquee** (§2.2D; before 2026-09-23 the grand bulb
-    marquee of §2.5, the one DRAWING built, as the rest of this bullet describes): the team
-    on the left, "Trivia" as the show title in the centre, the turn's remaining
-    questions on the right, and the dotted bulb ring inset inside the gold
-    border. **Eight of the nine displays wear a marquee** — RECREATE is the
-    ninth and hangs its own masthead instead (§2.10) — and this was the seventh
-    to get one. It takes its four class strings (`marqueeTeamName`,
-    `marqueeTitle`, `marqueeBulbs`, `marqueeMeta`) from `packages/surface`'s
-    `styleTokens` rather than copying them, which is what stopped three earlier
-    surfaces losing the ring. Only the container is still per-game, and §2.5
-    records where its colour is going.
+-   **It wears the shared neon marquee** (§2.2D): "Trivia" as the kicker, the
+    team under it, and the turn's remaining questions in the readout slot.
 -   **The team is named once.** The surface used to caption the question with
-    "On the clock: MOLTEN METAL" in small grey caps; the marquee's left cell is
-    where the other displays say it, so the caption went with the marquee's
-    arrival rather than living alongside it. A fact the room can read twice on
-    one canvas is the duplication these migrations exist to remove.
+    "On the clock: MOLTEN METAL" in small grey caps; the marquee is where the
+    other displays say it, so the caption went with the marquee's arrival
+    rather than living alongside it. A fact the room can read twice on one
+    canvas is the duplication these migrations exist to remove.
 -   **The budget is the clock.** TRIVIA is host-paced and dropped its unenforced
     timer (2026-09-20), so the TV has no clock to run down: the questions
-    remaining in the marquee's right cell are the room's only sign of how much
-    turn is left. At zero the cell changes words to "Turn complete" *and*
+    remaining in the marquee's readout are the room's only sign of how much
+    turn is left. At zero the readout changes words to "Turn complete" *and*
     changes colour to `primary`, because at TV distance a wording change alone
     is not an event. The last question stays on the wall under it — it is
     nobody's to answer, and clearing it would leave the room staring at nothing.
@@ -2118,11 +2067,11 @@ wears. Its language is what it refuses to draw.
     ("3 questions to go"). SCHLONIC splits the same counter the same way, and
     each surface's `copy.ts` owns its own words.
 -   **Host layout is a `<TakeoverStage>` with no deck, and TRIVIA was the first
-    of the nine to take it** — it is the game the anatomy was proved on, not a
+    game to take it** — it is the game the anatomy was proved on, not a
     late adopter. Far from nothing changing on the tablet, this was the largest
     single gain of the project: the question card used to sit at its own
     content height in a centred column with 355px of dead air, the second-worst
-    canvas share of the nine, and it now fills the body slot (`flex-[3]`
+    canvas share at the time, and it now fills the body slot (`flex-[3]`
     question over `flex-[2]` answer) at roughly four-fifths of the tablet.
     -   `counter`, read-only in the rail row: the questions still to run. It
         disappears once the turn is spent, because the turn-complete panel
@@ -2137,8 +2086,7 @@ wears. Its language is what it refuses to draw.
         dock's circle and the dock took the press. The layout gives this row the
         gutter as right padding, so the geometry cannot come back.
     -   Deleted with the migration: the team chip and the meta block the rail
-        now says, and the `resolveActiveTeamName` copy every one of the nine
-        carried.
+        now says, and the `resolveActiveTeamName` copy every game carried.
 
 ## 2.13 SONG_GUESS Minigame Surface Language ("Lounge Set")
 
@@ -2148,42 +2096,25 @@ reading. Its surface is deliberately near-empty, and its job is to say who is up
 what they are listening to and where in the set they are, without ever drawing
 the eye off the song.
 
--   **It wears the shared neon marquee** (§2.2D; before 2026-09-23 the grand bulb
-    marquee of §2.5, as the rest of this bullet describes): the team on the left, "Who's
-    That Song" as the show title in the centre, "Song 2 of 4" on the right, and
-    the dotted bulb ring inset inside the gold border. Eighth and last of the
-    eight TV surfaces that wear one; RECREATE is the ninth display and hangs a
-    masthead instead (§2.10).
--   **It is the surface that never said whose turn it was.** Until the marquee
-    landed, SONG_GUESS was the only one of the nine displays that never rendered
-    `activeTeamName` — §2.3 asks both surfaces to carry the active team through
-    `MINIGAME_PLAY`, and this one quietly did not. The marquee's left cell is the
-    fix, and it stays up through the reveal and through the screen that closes
-    the set, so the room always knows whose set just ended.
--   **The show's name was written and never shown.** "Who's That Song" existed
-    in `copy.ts` and painted only on the intro screen. It is the marquee title
-    now, and it is one string: the intro heading and the marquee read the same
-    `title`, because it is one name — and since 2026-09-24 that string is the game's shared
-    `displayName`, the one every other surface reads too.
--   **The counter was already the marquee, unframed.** "SONG 1 OF 3" rendered in
-    `text-gold`, extrabold, at `tracking-[0.34em]` — the marquee title's exact
-    tracking, weight and colour, floating above the prompt with no frame around
-    it. It is the marquee's counter cell now rather than a second thing in the
-    marquee's clothes, which also means the reveal and the set's last screen
-    carry it for the first time.
--   **Scores never go on this surface.** The display view carries the turn's
-    pending points and the TV shows none of them: "Scores go up at the end of
-    the round" is the copy, the deck (§2.2C) is where a number belongs, and a
-    `+N` on the wall mid-set would turn a listening game into a scoreboard.
+-   **It wears the shared neon marquee** (§2.2D): "Name That Cheese" (the
+    game's `displayName`, the same string the intro heading reads) as the
+    kicker, the team under it, and "Song 2 of 4" in the readout slot. It stays
+    up through the reveal and through the screen that closes the set, so the
+    room always knows whose set just ended.
+-   **No running score goes on this surface.** The marquee carries no pending
+    points and the closing screen says "Scores go up at the end of the round":
+    the deck (§2.2C) is where a tally belongs, and a running `+N` on the wall
+    mid-set would turn a listening game into a scoreboard. A song's own points
+    arrive only with its answer, on the reveal.
 -   The body under the marquee stays a single centred line — "🎵 Listen
-    closely…", then "Lock in your answers", then the answer — in the serif
-    italic that is this game's own voice, with a five-bar `primary` equalizer
-    that animates only while the clip is actually playing. The equalizer is a
-    motif, not analysis: the TV shows that something is playing, it does not
-    read the waveform.
--   `gold` is the framing accent (marquee border, the counter, the revealed
-    title) — the same scoped exception to §0.1 that DRAWING's §2.5 and JOUST's
-    §2.7 take.
+    closely…", then "Lock in your answers" — in `font-voice` italic, this
+    game's own voice, with a five-bar `primary` equalizer that animates only
+    while the clip is actually playing. The equalizer is a motif, not
+    analysis: the TV shows that something is playing, it does not read the
+    waveform. The reveal is the house result plaque (§2.2E): the answer, a
+    chip per half (title, artist) and the points that song earned.
+-   `gold` is the neon sign's and the plaque's points (§2.2D, §2.2E) — the
+    same scoped exception to §0.1 that DRAWING's §2.5 and JOUST's §2.7 take.
 -   **Host layout is a `<TakeoverStage>` with no deck.** It migrated with the
     arcade games rather than with the panels, and it is the surface that showed
     the two choices are separate axes: it refused the Canvas *and* dropped its
@@ -2209,8 +2140,7 @@ the eye off the song.
         the body is everything the host reads, and this pane is all that
         survives of the deck.
     -   `actions`, the foot row: the transport, the reveal, the two scoring
-        pairs and next. `SongScoringDeck` is `SongScoringPad` now, because it is
-        no longer in a deck.
+        pairs and next (`SongScoringPad`).
     -   **The clip plays from the TV, and that is why the tablet could be
         rebuilt around it.** The single `<audio>` node lives on the display
         surface with its `src` absolute on the server origin; the host's
@@ -2283,7 +2213,7 @@ Spec: `docs/minigames/brawl-crew-spec.md`.
     with "— DOWN" on her name, and a **revive ring** closes round her while a
     teammate stands over her; a hen whose pad went quiet **sits**, dimmed to
     40%, "· zzz". No new cast pose was needed.
--   **The goons are Barrie's own**, unchanged from the relay: the goose, the
+-   **The goons are Barrie's own**: the goose, the
     gull that cruises and dives, the raccoon that charges, the swan (white, a
     head taller, a two-part S of a neck; faced it stalks, and it hisses the
     moment its hen turns away), the helmet goose (its cage down over its bill;
@@ -2627,10 +2557,10 @@ and `mockups/cast/rig.html` is the shipped drawing taken apart: its parts,
 pivots and every pose as a filmstrip.
 
 The package also owns the other recurring character, the schlong that JOUST
-fires, FAPPY stands in a row and SCHLONIC furnishes a hill with:
-`resolveSchlongPaths` draws one along any spine (physics bodies, or a bend a
-surface made) and `resolveSchlongFace` puts the face on it, so the three games
-are one creature and none has a copy that can drift.
+fires and FAPPY stands at its gates: `resolveSchlongPaths` draws one along any
+spine (physics bodies, or a bend a surface made) and `resolveSchlongFace` puts
+the face on it, so the two games are one creature and neither has a copy that
+can drift. SCHLONIC furnished its street with them until 2026-09-29 (§2.11).
 
 The package exports the bird two ways: `<Character>` for a page, which wraps
 it in its own `<svg>`, and `<CharacterFigure>` for a surface that has an SVG
@@ -2746,9 +2676,11 @@ TV disagreed with.
     that axis, not a point on it: "smooth, round, upright" describes the stock
     bird, so pop carries itself in motion instead (`TeamTheme.dance` — pop is
     the team whose birds bounce) and keeps the star shades for a player with
-    no generated head. A team is never both shaped and dressed; the two are
-    the same statement a few units apart and the prop wins an argument nobody
-    wanted. A genre with neither keeps the stock bird, whose body, comb and
+    no generated head. A team is never both shaped and handed a genre prop
+    (the team `apparel` below); the two are the same statement a few units
+    apart and the prop wins an argument nobody wanted. That rule is about the
+    team's carrier, not a player's own outfit (*Outfits*), which any bird
+    wears on any shape. A genre with neither keeps the stock bird, whose body, comb and
     tail come from the player's own name hash.
 
     Shape beats a prop because of arithmetic: one bird is 76px on a 1080p TV,
@@ -2766,7 +2698,25 @@ TV disagreed with.
     place the house line style bends: its outline is mitered, because a 2-unit
     round join blunts a point by a unit and at 76px a unit is the whole point.
 
--   **Team apparel.** What is left of props after the silhouettes: `hat`,
+-   **Outfits.** A bird's clothes are the player's own: picked in the guest
+    portal's wardrobe (§2.2I) or authored as `outfits` on a player in
+    `players.json`, kept per genre and drawn for the team the player is
+    seated on. The vocabulary — seven slots, the catalogue of items, each
+    item's authored styles (`ink`, `white`, `team`, `gold`) — is
+    `packages/shared/src/outfit`; the drawings are
+    `packages/cast/src/Character/Outfit`, and `CharacterFigure` lays them in
+    as `OutfitLayer`s between its own parts, so an item rides the rig through
+    every pose. The **kit** (`top`, `sleeve`, `tail`, `boots`) rides the bird
+    everywhere, minigames included. The **showpieces** (`prop`, `stage`,
+    `move`) are drawn only where the bird is on show (`showpieces` on the
+    figure: the lobby parade, the lineups, the portal, a player's own phone),
+    because a prop in a game reads as a weapon, a game owns its ground and a
+    sim owns the pose. An item's gold style paints `wardrobeGold` (§0.1),
+    never `gold`. An id the catalogue does not know is skipped, not an
+    error. How it was built: `docs/bird-wardrobe-build-plan.md`.
+
+-   **Team apparel.** The team's genre prop, as distinct from a player's
+    outfit — what is left of props after the silhouettes: `hat`,
     `shades` and `medallion`, drawn from the palette the bird already has
     (`text`, `bg`, the team colour) and placed off the head's anchors
     (`Character/geometry`). Only pop's shades are mapped to a genre today; the
@@ -2842,9 +2792,9 @@ TV disagreed with.
 
 ## 3.1 Grid Strategy
 
-Display: - 12-column grid - Generous padding (p-10 typical)
-
-Host: - 4--6 column responsive grid - p-4 (mobile) / p-6 (tablet)
+There is no shared column grid. The host's anatomy is §2.0A (§2.0B during a
+takeover), the TV's is §2.2 and §3.2, and each surface lays itself out inside
+those.
 
 Maintain 8px spacing rhythm.
 
@@ -2873,9 +2823,9 @@ shape that is not a box (an oval glow, a timer tip) is not on the scale.
 
 # 4) Typography
 
-Display: - Round headline: text-5xl to text-7xl - Timer: text-7xl or
-larger - Use tabular numerals for timers - Keep supporting
-copy concise and scan-friendly
+Display: no fixed `text-*` steps. A TV size is a `clamp()` set against §4.1's
+minimums, and every clock and score is `font-score` with `tabular-nums`
+(below). Keep supporting copy concise and scan-friendly.
 
 Faces by role (since 2026-09-24), all bundled under `apps/client/public/fonts`
 and preloaded by the TV, so the Mac and the Android tablet draw the same
@@ -2968,11 +2918,11 @@ grouped
 Cards: - surface or surfaceAlt background - Subtle borders only (no
 heavy outlines)
 
-Standings: - Sorted top-to-bottom - Leader indicated via accent border
-or subtle glow - No excessive decoration
+Standings: the deck (§2.2C).
 
-Timer Component: - Accepts `endsAt` - Renders remaining - Uses large
-typography - Visual escalation only when necessary
+Clocks: the marquee's clock slot on the TV (§2.2D) and the takeover's `clock`
+slot on the tablet (§2.0B). Escalation is §5's last ten seconds and §8's
+`heatpulse`.
 
 ------------------------------------------------------------------------
 

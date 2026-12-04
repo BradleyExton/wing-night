@@ -1,5 +1,7 @@
 # Illustration Spec
 
+**Status (2026-12-03):** the one live consumer is the avatar-head prompt (`packages/avatar-head/src/headPrompt`, run by `pnpm import:avatars`), which still follows §2, §3, §5 and §8; DESIGN.md §2.8 cites §3's 3% floor. §6, §7 and §9 describe a hand-run workflow nothing in the repo executes. Code cites these sections by number, so do not renumber them.
+
 ## 1. Purpose
 
 This file defines the locked illustration system for this project.
@@ -151,15 +153,13 @@ Naming pattern:
 
 Examples:
 
-- `wing-night-hero-round-intro-v01-dark-1920x1080.png`
 - `wing-night-card-team-loop-v02-dark-1200x900.png`
 - `wing-night-icon-heat-v01-transparent-512x512.svg`
 
-Folder mapping:
+Where assets live:
 
-- Hero assets: `/assets/illustrations/hero/`
-- Card assets: `/assets/illustrations/cards/`
-- Icon assets: `/assets/illustrations/icons/`
+- Minigame intro illustrations: `apps/client/public/display/minigames/<slug>-illustration.{svg,png}` (named by slug, not by the pattern above)
+- Generated avatar heads: the night pack, `<pack>/local/assets/avatars/`
 
 Background handling:
 
