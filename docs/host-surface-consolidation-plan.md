@@ -299,8 +299,10 @@ stash stack is shared across worktrees and other sessions may be using it — ne
 - `role="dialog"` on the override panel.
 - The dock is absent at `MINIGAME_INTRO` and present at `MINIGAME_PLAY`.
 - `/dev/minigame/<slug>` previews labelled `"Host Preview"` and `"Display Preview"`.
-- Specs share one in-memory room state and run single-worker in filename order; a spec must call
-  `ensureSetupPhase(hostPage)` on the way out.
+- Room specs share one in-memory room state per server and run on one worker in filename order; a
+  spec must call `ensureSetupPhase(hostPage)` on the way out. The phone specs have a server of
+  their own, and only the `*-sandbox.spec.ts` files run in parallel, because they never reach a
+  server (`playwright.config.ts`).
 
 **Behavioural invariants.** Escape hatches are never removed — the host can always skip, redo and
 override score (`AGENTS.md:205`). New host controls go through the override surface, not inline

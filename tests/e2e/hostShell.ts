@@ -21,11 +21,26 @@ export const openOverridesPanelButton = (hostPage: Page): Locator => {
 // Best effort by design: callers run this mid-transition, so the dock is just
 // as likely to be absent, or to detach between being found and being clicked,
 // as it is to open. Either way the caller carries on and re-checks the phase.
+//
+// It looks once rather than waiting for the dock to turn up: an absent dock is
+// the common case and costs nothing, and the callers that need it to have
+// arrived wait for that themselves. The click then gets a real budget. On a
+// busy machine a dock that is on screen can take longer than a second to hold
+// still, and a click given up on there leaves the room mid-game for every spec
+// that follows.
+const takeoverDockToggle = (hostPage: Page): Locator => {
+  return hostPage.getByRole("button", { name: "Open host controls" });
+};
+
 const openTakeoverDockIfCollapsed = async (hostPage: Page): Promise<void> => {
-  const dockToggle = hostPage.getByRole("button", { name: "Open host controls" });
+  const dockToggle = takeoverDockToggle(hostPage);
+
+  if (!(await dockToggle.isVisible())) {
+    return;
+  }
 
   try {
-    await dockToggle.click({ timeout: 1_000 });
+    await dockToggle.click({ timeout: 5_000 });
   } catch {
     return;
   }
@@ -43,6 +58,13 @@ export const ensureSetupPhase = async (hostPage: Page): Promise<void> => {
   const primaryActionButton = hostPrimaryActionButton(hostPage);
   const overridesButton = openOverridesPanelButton(hostPage);
 
+  // The page has drawn a phase once it shows either of its two host controls: the CTA bar, or
+  // the corner dock that hides it during play. Waiting for whichever comes is what lets a spec
+  // open on a room that an earlier failure left mid-game, where the dock arrives only after the
+  // game's own chunk has loaded.
+  await expect(primaryActionButton.or(takeoverDockToggle(hostPage)).first()).toBeVisible({
+    timeout: 15_000
+  });
   await openTakeoverDockIfCollapsed(hostPage);
   await expect(primaryActionButton).toBeVisible();
 

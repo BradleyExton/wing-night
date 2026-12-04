@@ -159,6 +159,20 @@ const dragTo = async (page: Page, world: { x: number; y: number }): Promise<void
   await page.mouse.move(to.x, to.y, { steps: 12 });
 };
 
+// How far a limb's tip is above the floor, in world units (the floor is y 0 and up is negative).
+const handleHeight = (page: Page, limb: Limb): Promise<number> => {
+  return page.evaluate((name) => {
+    const handle = document.querySelector(`[data-mount-scene="host"] [data-mount-limb="${name}"]`);
+    const translate = /translate\(\s*(-?[\d.]+)[ ,]+(-?[\d.]+)\s*\)/.exec(handle?.getAttribute("transform") ?? "");
+
+    if (translate === null) {
+      throw new Error(`no handle for ${name}`);
+    }
+
+    return -Number(translate[2]);
+  }, limb);
+};
+
 test("mount sandbox draws the climb on both screens: the bare goose holds the line, nobody has climbed, climb 1 of 3 is ready", async ({
   page
 }) => {
@@ -241,8 +255,12 @@ test("a grabbed foot lifted off the floor is held under the finger, then seeks a
   await pressLimb(page, "footLeft");
   await expect(hostFoot).toHaveAttribute("data-mount-limb-state", "held");
 
-  // Up into the air, well clear of the floor and the plinth, and let go.
+  // Up into the air, well clear of the floor and the plinth, and let go. The foot follows the
+  // finger a tick at a time, so the finger waits until the foot is actually in the air: let go
+  // while it is still on the floor (a slow frame is enough) and it grabs again where it stands,
+  // with no time spent seeking at all.
   await dragTo(page, { x: -128, y: -40 });
+  await expect.poll(() => handleHeight(page, "footLeft")).toBeGreaterThan(10);
   await page.mouse.up();
 
   const history = (): Promise<string[]> => readLimbStates(page, "host", "footLeft");

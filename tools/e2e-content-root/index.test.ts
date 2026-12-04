@@ -7,7 +7,9 @@ import { test } from "node:test";
 import {
   buildSilentWav,
   E2E_CONTENT_ROOT_DIR,
+  E2E_STACK_NAMES,
   PLACEHOLDER_ANTHEM_SECONDS,
+  resolveE2eContentRootDir,
   seedE2eContentRoot
 } from "./index.ts";
 
@@ -86,6 +88,26 @@ test("returns the root it seeded", () => {
 test("defaults to a gitignored root that is not the repo's content directory", () => {
   assert.match(E2E_CONTENT_ROOT_DIR, /\.playwright\/content$/);
   assert.equal(E2E_CONTENT_ROOT_DIR.endsWith("/content/sample"), false);
+});
+
+// Two servers on one root would hand the config wizard spec's rewrite to the other stack's
+// room, so every stack resolves to a root nobody else has — all of them under `.playwright/`.
+test("does give every stack a gitignored root of its own", () => {
+  const roots = E2E_STACK_NAMES.map((stackName) => resolveE2eContentRootDir(stackName));
+
+  assert.equal(new Set(roots).size, E2E_STACK_NAMES.length);
+  assert.equal(resolveE2eContentRootDir("room"), E2E_CONTENT_ROOT_DIR);
+
+  for (const root of roots) {
+    assert.match(root, /\.playwright\/content(-[a-z]+)?$/);
+  }
+});
+
+// Seeding wipes whatever directory it resolves, and the seed CLI takes the stack from argv: a
+// typo or a path must stop it, not send the wipe somewhere else.
+test("does refuse a stack it does not know when asked for its root", () => {
+  assert.throws(() => resolveE2eContentRootDir("../../content"), /is not an e2e stack/);
+  assert.throws(() => resolveE2eContentRootDir(""), /is not an e2e stack/);
 });
 
 // The root is derived from the working directory, so being run from the wrong

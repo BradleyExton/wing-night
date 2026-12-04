@@ -226,11 +226,11 @@ test("geo sandbox grows the display clock into big digits for the last ten secon
   // Bare seconds, never "00:09".
   await expect(clock).toHaveText(/^\d{1,2}$/);
 
-  const urgentFontPx = await clock.evaluate(
-    (element) => Number.parseFloat(getComputedStyle(element).fontSize)
-  );
-
-  expect(urgentFontPx).toBeGreaterThanOrEqual(calmFontPx * 2);
+  // Polled, not read once: the pill is redrawn as it turns, and a single read can land on the
+  // node that was just taken out of the page, whose computed font size is empty.
+  await expect
+    .poll(() => clock.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize)))
+    .toBeGreaterThanOrEqual(calmFontPx * 2);
 
   // The end is a landing in the same tube, not a shrink back to the footnote.
   await expect(clock).toHaveAttribute("data-minigame-timer-chip", "time_up", {

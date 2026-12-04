@@ -8,9 +8,9 @@ import { resolve } from "node:path";
 // over sample on every subsequent read, and the write outlives the process. A
 // spec that drives the config wizard against the repo's own `content/` would
 // therefore permanently rewrite the round-1 values `host-display-sync.spec.ts`
-// asserts on — and Playwright runs `workers: 1` / `fullyParallel: false` with
-// specs ordered by filename, so an `admin-*` spec sorts FIRST and leaves the
-// rest of the suite red. Isolating the root removes the shared resource
+// asserts on — and the room specs run on one worker, ordered by filename, so
+// an `admin-*` spec sorts FIRST and leaves the rest of the suite red.
+// Isolating the root removes the shared resource
 // instead of trying to restore it afterwards; a restoring teardown leaks
 // whenever a test fails mid-run, which is precisely when the suite is already
 // hard to read.
@@ -29,6 +29,26 @@ const REPO_ROOT_DIR = process.cwd();
 // Under the already-gitignored `.playwright/`, so a seeded root is never a
 // candidate for accidental commit.
 export const E2E_CONTENT_ROOT_DIR = resolve(REPO_ROOT_DIR, ".playwright/content");
+
+// The suite boots one server per stack (playwright.config.ts) so two sets of room specs can run
+// side by side, and each server gets a root of its own: the config wizard spec rewrites its
+// stack's `local/`, and a server sharing that root would read the rewrite on its next reset.
+// The first stack keeps the plain root; the others sit beside it under the same `.playwright/`.
+//
+// A name, never a path: seeding wipes the directory it is given, and the seed CLI takes its
+// target from the command line, so the only directories it can be pointed at are these.
+export const E2E_STACK_NAMES = ["room", "phones"];
+
+export const resolveE2eContentRootDir = (stackName: string): string => {
+  if (!E2E_STACK_NAMES.includes(stackName)) {
+    throw new Error(
+      `"${stackName}" is not an e2e stack (expected one of: ${E2E_STACK_NAMES.join(", ")}). ` +
+        `Refusing to guess a content root: seeding wipes the directory it resolves to.`
+    );
+  }
+
+  return stackName === "room" ? E2E_CONTENT_ROOT_DIR : resolve(REPO_ROOT_DIR, `.playwright/content-${stackName}`);
+};
 
 const SAMPLE_SOURCE_DIR = resolve(REPO_ROOT_DIR, "content/sample");
 
