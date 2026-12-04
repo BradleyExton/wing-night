@@ -67,18 +67,23 @@ Wing Night uses a pnpm workspace monorepo.
 
 ```text
 apps/
-  client/                         # React app (routes: /host, /display, /play, /quickplay, /admin, /dev/minigame/:minigameId)
-                                  # + teaser/portal entry (wingnight.tv: /, /me, /admin, /signin)
+  client/                         # React app (routes: /, /host, /display, /play, /quickplay, /admin,
+                                  #   /dev, /dev/minigame/:minigameId, /dev/lab/:lab)
+                                  # + teaser/portal entry (wingnight.tv: /, /me, /me/wardrobe, /admin,
+                                  #   /signin, /play, /base-borden, /card and a page per solo game)
   server/                         # Express + Socket.IO server
   teaser-worker/                  # wingnight.tv's Worker: the guest portal API (D1, R2)
 
 packages/
   shared/                         # Shared types, schemas, socket contracts
   avatar-head/                    # The Gemini head pipeline: importer, server and portal share it
-  minigames/core/                 # Generic minigame contract
-  minigames/trivia/               # Trivia runtime + host/display renderer + sandbox scenarios
-  minigames/geo/                  # GEO runtime + host/display renderer + sample content
-  minigames/drawing/              # DRAWING runtime + host/display renderer + sample content
+  cast/                           # The character cast: the bird, its poses and its outfits
+  scenery/                        # Barrie's landmarks, drawn once for every game that stands them
+  surface/                        # The host/display design system: style tokens, takeover layouts
+  audio/                          # The one AudioContext, its buses and the cue-table soundboard
+  minigames/core/                 # Generic minigame contract (the plugin every game implements)
+  minigames/<game>/               # One package per game, twelve today: runtime + host/display
+                                  #   renderers + sandbox scenarios (docs/minigames/README.md)
 
 content/
   sample/                         # Safe, committed sample content
@@ -86,10 +91,12 @@ content/
 ~/wing-night-content/             # The night pack: real party content (outside the repo)
 ```
 
-SPEC.md AGENTS.md TASKS.md README.md pnpm-workspace.yaml
-
 Shared types and validation schemas must live in `packages/shared` and
 be imported by both client and server.
+
+Every mini-game is a `MinigameRuntimePlugin` package registered on the
+server and the client. `docs/minigames/README.md` lists the games and
+`docs/minigame-authoring-guide.md` is how to add one.
 
 For fast minigame iteration, open `/dev` — it lists every minigame
 sandbox and dev lab by name, so you never have to remember a slug. Each
@@ -112,7 +119,8 @@ Socket.IO client
 
 Backend: - Node.js - Express - TypeScript - Socket.IO
 
-Testing: - Vitest (unit + component) - Playwright (E2E)
+Testing: - Node's test runner via `tsx --test` (unit + component) -
+Playwright (E2E)
 
 State: - In-memory authoritative server state - No database in MVP
 
@@ -221,9 +229,10 @@ To bring the guests into the night pack, one way:
     pnpm pack:pull             # write players.json + heads into ~/wing-night-content
 
 It needs `WINGNIGHT_ADMIN_API_TOKEN` (the Worker's `ADMIN_API_TOKEN`) in
-`<pack>/.env`. It copies names, kept heads and picked teams only — never
-emails — adds new guests unseated (a pick seats them, and wins over the
-pack's seating), and never renames or removes a player.
+`<pack>/.env`. It copies names, kept heads, picked teams and outfits —
+never emails — adds new guests unseated (a pick seats them, and wins over
+the pack's seating), and never renames or removes a player. `CLAUDE.md`
+"The night pack" has the full merge rules.
 
 ------------------------------------------------------------------------
 
@@ -261,7 +270,7 @@ The root is `WN_CONTENT_ROOT_DIR` if set, otherwise the **night pack** at
 `content/`. The pack lives outside the repo so every checkout and worktree
 shares one copy of the party's gitignored content, and carries only what a
 party customises — everything else falls through to the committed sample pack.
-See `.env.example` for the layout.
+`CLAUDE.md` "The night pack" has the layout.
 
 This enables private party content and open-source-safe engine
 distribution.
@@ -355,7 +364,7 @@ remixed it, the remix itself, and the visible ingredients that prompt put
 in the picture — the ingredients are the whole scoring rubric.
 
 { "prompts": \[ { "id": "cottage-underwater", "title": "Cottage Weekend",
-"sourceImageSrc": "geo/cottage.jpg", "targetImageSrc":
+"sourceImageSrc": "photos/hot-ones/cottage.jpg", "targetImageSrc":
 "recreate/targets/cottage-underwater.png", "prompt": "Everyone scuba
 diving on the sea floor, a neon sign glowing behind them", "ingredients":
 \["Underwater", "Scuba gear", "Neon sign"\] } \] }
@@ -380,88 +389,31 @@ Up", "sauce": "Frank's", "pointsPerPlayer": 2, "minigame": "TRIVIA" }
 \], "minigameScoring": { "defaultMax": 15, "finalRoundMax": 20 },
 "minigameRules": { "trivia": { "questionsPerTurn": 1 } }, "timers": {
 "eatingSeconds": 120, "geoSeconds": 45,
-"drawingSeconds": 60 } }
+"drawingSeconds": 60, "emojiCharadesSeconds": 90 } }
+
+`timers` needs `eatingSeconds` plus one field for every clock-paced game
+(GEO, DRAWING, EMOJI_CHARADES), scheduled or not; the config is refused
+without them. `content/sample/gameConfig.json` is a complete working file.
 
 ------------------------------------------------------------------------
 
 # 🧪 Testing
 
-Lint checks:
+`CLAUDE.md` "Verify before claiming done" is the one statement of the
+verify gate: lint, typecheck and test for every change, plus the
+Playwright runs (party app and guest portal) and the pinned ports they
+need. `pnpm test` does not run Playwright.
 
-pnpm lint
-
-Unit tests:
-
-pnpm test
-
-E2E tests:
-
-CI=1 WN_E2E_SERVER_PORT=3100 WN_E2E_CLIENT_PORT=5273 pnpm test:e2e
-
-or
-
-pnpm playwright test
-
-Guest portal E2E (its own stack, see Guest Portal above):
-
-pnpm test:e2e:portal
-
-------------------------------------------------------------------------
-
-# 🎨 Component Styling Convention
-
--   Keep component styles in colocated `styles.ts` files.
--   In component entry files (`index.tsx`), import styles as namespace:
-    `import * as styles from "./styles"`.
--   Use semantic style export keys like `container`, `heading`, `card` and
-    reference them as `styles.container`.
--   Do not suffix exported style identifiers with `ClassName`.
-
-------------------------------------------------------------------------
-
-# 🤖 CI (PR Checks)
-
-GitHub Actions runs PR checks on every pull request targeting `main`.
-
-Workflow:
-- `.github/workflows/pr-checks.yml`
-- `.github/workflows/pr-ui-screenshot.yml`
-- `.github/workflows/playwright-smoke.yml` (non-blocking smoke visibility)
-- Node: `25`
-- Package manager: `pnpm@10.0.0`
-- Install command: `pnpm install --frozen-lockfile`
-- Concurrency: cancels in-progress runs for the same PR branch
-
-Commands executed in CI:
-- `pnpm lint`
-- `pnpm test`
-- `pnpm typecheck`
-- `pnpm build`
-
-Required status checks for branch protection:
-- `PR Checks / lint`
-- `PR Checks / test`
-- `PR Checks / typecheck`
-- `PR Checks / build`
-- `PR UI Screenshot / screenshot-required`
-
-UI screenshot policy:
-- If a PR changes UI files in `apps/client`, the PR description must include at least one screenshot image.
-- The check reads markdown image tags (`![...](...)`) and html image tags (`<img ... />`) in the PR body.
-- Suggested Playwright MCP capture flow:
-
-```bash
-export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-export PWCLI="$CODEX_HOME/skills/playwright/scripts/playwright_cli.sh"
-"$PWCLI" open http://127.0.0.1:5173/host --headed
-"$PWCLI" screenshot --filename output/playwright/pr-host.png
-```
+There is no CI gate. The project ships straight to `main`, and the
+workflows in `.github/workflows/` never run on a push (they trigger on
+pull requests), so the local gate is the only one.
 
 ------------------------------------------------------------------------
 
 # 🧠 Development Rules
 
-See AGENTS.md for engineering guardrails.
+See AGENTS.md for engineering guardrails, including the component and
+styling conventions.
 
 ------------------------------------------------------------------------
 

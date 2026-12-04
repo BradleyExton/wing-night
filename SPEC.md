@@ -61,14 +61,17 @@ Player phones:
   it. Reset Game frees every face and rotates the code, so every phone scans the TV again.
 - Claims and releases are rate-limited per phone, and the TV hears claim changes at most ten
   times a second.
-- Phones are for the arcade relays only (FAPPY, SCHLONIC, BRAWL, JOUST): each contestant plays
-  their own leg on their own phone (AGENTS.md §3.5). A relay round plays on the phones unless
-  the host flips it to the tablet on the deck, and a leg whose contestant has no phone holding
-  their face falls to the tablet, so a team with no phones plays as it always did. Every other
+- Phones are for the arcade games only, in two shapes (AGENTS.md §3.5). In the relays (FAPPY,
+  SCHLONIC, JOUST) each contestant plays their own leg on their own phone. A relay round plays
+  on the phones unless the host flips it to the tablet on the deck, and a leg whose contestant
+  has no phone holding their face falls to the tablet, so a team with no phones plays as it
+  always did. In the crew games (BRAWL, and BORDEN, which is registered but in no lineup) the
+  active team plays together, each phone a gamepad and the TV the one picture. Every other
   game — GEO, TRIVIA, DRAWING and the rest — is played on the tablet alone.
 - A phone never advances a phase or moves a turn, and beyond the face it holds it changes one
-  thing: a contestant's own arcade leg. Only the contestant's phone ever shows a game surface;
-  every other phone shows a card (you're next, watch the TV, grab the tablet) or its idle bird.
+  thing: a contestant's own arcade leg, or its own pad in a crew game. Only a relay contestant's
+  phone ever shows a game surface; a crew phone shows a gamepad, and every other phone shows a
+  card (you're next, watch the TV, grab the tablet) or its idle bird.
 
 Host seat:
 - The host seat is locked. A socket asking for HOST gets it only from the laptop itself (a
@@ -89,7 +92,7 @@ a separate deployable on wingnight.tv, and where it has one of these the line sa
   pre-party portal) is deployed
 - Image uploads in the party app. Only the pre-party portal's avatar studio takes a guest's photo;
   the night reads heads `pnpm pack:pull` copied into the pack
-- AI features in the party app, with one standing exception: RECREATE's live forgery (§3.3, "Local
+- AI features in the party app, with one standing exception: RECREATE's live forgery (§3.4, "Local
   static assets"), which never decides a score and fails readable with no signal. Heads are painted
   before the night — by `pnpm import:avatars` or the portal's avatar studio — never at the party
 - Multiple config selection
@@ -148,9 +151,11 @@ separate deployable from the party app and shares nothing with it at runtime.
   picked team and outfits from the portal into `~/wing-night-content` (`local/players.json`,
   `local/assets/avatars/`), adding new guests unseated and never renaming or removing a player.
   A pick lands on the player's `team` and wins over whatever `players.json` had; a guest with no
-  pick leaves their player's seat alone. A guest who has dressed (or stripped) their bird
-  replaces the player's whole `outfits`, every genre; one who never opened the wardrobe leaves
-  them alone. Email addresses never leave the portal.
+  pick leaves their player's seat alone. A guest's `outfits` merge into the player's genre by
+  genre: each genre the guest dressed (or stripped bare) replaces the player's, and a genre the
+  guest never touched is kept; one who never opened the wardrobe leaves them alone. Email
+  addresses never leave the portal. `CLAUDE.md` "The night pack" is the one full statement of
+  these rules.
 
 The party itself stays local and offline: nothing on the night depends on the internet or on the
 portal. GEO's map tiles degrade to a visible graticule with a note, and RECREATE's live forgery
@@ -166,6 +171,9 @@ Wing Night separates engine from custom content.
 
 1. `<content root>/local/` (the night pack, or the repo's gitignored `content/local/`)
 2. Fallback to `content/sample/` (committed)
+
+The fallback is per file: a file the local layer carries replaces the sample's whole. The night
+pack's layout is in `CLAUDE.md` ("The night pack").
 
 If local content is missing, sample content must allow the game to run.
 
@@ -271,14 +279,15 @@ Rules:
 - Config locks once game starts
 - Invalid config blocks start
 - `setupPreviewRoundSlots` is optional and controls setup-screen lineup preview slots (filler cards render when slots exceed configured rounds)
-- `timers` must carry `eatingSeconds` plus one field per clock-paced minigame; host-paced
-  games (`TRIVIA`, `SONG_GUESS`, `JOUST`) declare `timerKey: null` and contribute none
+- `timers` must carry `eatingSeconds` plus one field per clock-paced minigame (`GEO`, `DRAWING`,
+  `EMOJI_CHARADES`), scheduled or not; every other game is host-paced, declares
+  `timerKey: null` and contributes none
 - `minigameRules` is optional, keyed by each game's `rulesKey`; an omitted game falls back to
   its runtime plugin's defaults
 
 ---
 
-### 3.3 Mini-Game Content
+### 3.4 Mini-Game Content
 
 Minigame content files are plugin-declared and loaded from:
 - `<content root>/local/<plugin-file>.json`
@@ -287,9 +296,14 @@ Minigame content files are plugin-declared and loaded from:
 Current built-in content-backed minigames include:
 - `TRIVIA` → `minigames/trivia.json` — `{ id, question, answer, choices? }`. `choices` is optional:
   2–6 distinct non-empty strings, one of which is exactly `answer` (the loader refuses a pack
-  that breaks any of that). A question with choices is answered on the playing team's phones; one
-  without is judged aloud by the host. A pack may mix both.
+  that breaks any of that). A question with choices shows them on the TV as lettered tiles and the
+  team calls one out; either way the host judges the answer aloud. A pack may mix both.
 - `GEO` → `minigames/geo.json` — photos and their answer coordinates
+- `DRAWING` → `minigames/drawing.json` — the prompts to draw
+- `EMOJI_CHARADES` → `minigames/emoji-charades.json` — decks of subjects
+- `SONG_GUESS` → `minigames/song-guess.json` — clips (file, clip and reveal times, title, artist);
+  the audio sits beside it in `minigames/song-guess/audio/`
+- `JOUST` → `minigames/joust.json` — the lanes (perches, obstacles) and the shooters
 - `RECREATE` → `minigames/recreate.json` — targets authored ahead of the night: a party photo
   (`sourceImageSrc`), the prompt that remixed it, the remix (`targetImageSrc`, painted by
   `pnpm import:recreate`) and the two-to-six visible `ingredients` that prompt put in it. The
@@ -299,12 +313,11 @@ Current built-in content-backed minigames include:
   missed ingredient on the TV would be an answer); the authored prompt only once the score is
   locked.
 
-Current built-in unsupported runtime placeholders:
-- `DRAWING` (no content file required yet)
+The other games (FAPPY, SCHLONIC, BRAWL, BORDEN, MOUNT) need no content file.
 
 Local static assets:
 - `<content root>/local/assets/` — images, served by the server at `/content-assets/<path>` and
-  named pack-relative in content (`avatars/brad.png`, `geo/cottage.jpg`)
+  named pack-relative in content (`avatars/brad.png`, `photos/hot-ones/cottage.jpg`)
 - `<content root>/local/assets/recreate/attempts/` — written by the SERVER during play: the one
   place the app generates content at party time. RECREATE sends each team's prompt (with the
   target's source photo attached) to the Gemini image API once per attempt; the reply is saved
@@ -316,7 +329,7 @@ Images may reference:
 - Local static paths (preferred)
 - External URLs (allowed)
 
-### 3.4 Mini-Game Module Boundary
+### 3.5 Mini-Game Module Boundary
 
 - Mini-game rules run behind a module boundary under `packages/minigames/*`.
 - The room engine drives phase lifecycle, timers, and score application.
@@ -407,7 +420,8 @@ Display:
 - Route switches to a full-screen mini-game takeover shell (`100dvh`, no vertical overflow).
 - Display plugin intro renders from `minigameDisplayView` only.
 - Active team context comes from snapshot active-team fields (`activeRoundTeamId`, `activeTurnTeamId`).
-- Unsupported mini-games render an explicit unsupported fallback surface.
+- A mini-game whose renderer cannot be loaded renders an explicit fallback line, never a silent
+  empty stage.
 
 ---
 
@@ -416,8 +430,8 @@ Display:
 - One active team turn at a time
 - Round N (1-based) opens with the team at index `(N-1) mod teams.length` of the host-edited base order, and the rest follow in that order, wrapping, so no team is always first to play a fresh mini-game. `turnOrderTeamIds` on the snapshot stays the base order; surfaces resolve the round's order from it (`resolveRoomTurnOrderTeamIds`), and a reorder at `ROUND_RESULTS` is taken as the upcoming round's order and stored as the base that produces it.
 - Mini-game scoring mutations are accepted for the active team only
-- PASS_AND_PLAY hides host controls
-- Host unlock via press-and-hold
+- PASS_AND_PLAY (host controls hidden while the playing team holds the tablet, host unlock via
+  press-and-hold) is not built: the tablet's controls stay reachable through the turn
 - Host route stays in full-screen takeover shell and renders plugin gameplay from `minigameHostView`.
 - Display route stays in full-screen takeover shell and renders plugin gameplay from `minigameDisplayView`.
 - Server snapshot carries `minigameHostView` and `minigameDisplayView` for this phase.
@@ -452,7 +466,9 @@ Display:
 - Winner highlight
 - Final standings
 
-Tie → Sudden death trivia.
+Tie → undecided, and not built. The TV crowns no one and shows a "sudden death decides the
+champion" hint, but no sudden-death round exists; the host settles a tie by hand. Choosing the
+tie-break rule is an open item in `BACKLOG.md`.
 
 ---
 
@@ -528,11 +544,11 @@ Interaction and Accessibility:
 Architecture/Safety:
 - Override actions continue to use server-authoritative mutations and shared contracts.
 - Display remains read-only and never receives host-only override control state.
-- PASS_AND_PLAY control-lock behavior remains intact; override controls must not bypass host unlock constraints.
+- There is no PASS_AND_PLAY control lock today (see MINIGAME_PLAY); if one is built, override controls must not bypass it.
 
 Testing Expectations:
 - Component tests cover trigger visibility/state indicator and panel open/close behavior.
-- Component/integration tests cover phase availability and PASS_AND_PLAY lock behavior.
+- Component/integration tests cover phase availability.
 - Playwright coverage includes at least one end-to-end path proving override actions remain reachable and host/display sync stays correct.
 
 ---
@@ -573,6 +589,7 @@ Testing Expectations:
   - `turnOrderTeamIds`
   - `roundTurnCursor`
   - `activeRoundTeamId`
+  - `activeTurnTeamId`
   - `completedRoundTurnTeamIds`
 - RoomState includes projected mini-game host/display view models.
 - WebSockets (Socket.IO) for realtime sync
@@ -585,7 +602,7 @@ Testing Expectations:
   - Host sends `minigame:action` payloads with `hostSecret`, `minigameId`, `minigameApiVersion`, `actionType`, and `actionPayload`.
   - Server validates host authorization, active mini-game match, and contract compatibility before dispatch.
   - A phone sends `player:minigameAction`: the same envelope without the secret, authorized by the
-    face its socket holds (a contestant's own arcade leg — AGENTS.md §3.5).
+    face its socket holds (a contestant's own arcade leg, or a crew game's pad — AGENTS.md §3.5).
 - In-memory state only
 - LAN-first operation (no internet required on the night; the guest portal is pre-party only)
 
@@ -593,7 +610,7 @@ Testing Expectations:
 
 ## 8) Testing Requirements
 
-Unit Tests (Vitest):
+Unit Tests (Node's test runner, `tsx --test`):
 - Scoring logic
 - State transitions
 - Content validation

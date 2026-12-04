@@ -2,37 +2,27 @@
 
 This document defines engineering standards and guardrails for Wing Night.
 
-Codex and contributors must follow these rules when generating or modifying code.
+Every contributor, human or agent, follows these rules when generating or modifying code.
 
-If a change violates these constraints, it should be refactored before merging.
+If a change violates these constraints, it should be refactored before it lands on `main`.
 
 ---
 
-# 1) Codex-First Workflow (Required)
+# 1) Workflow (Required)
 
-Codex should optimize for small, verifiable changes.
+Optimize for small, verifiable changes.
 
-## 1.1 Task Execution Loop
 For each task:
 1. Read the relevant sections of `SPEC.md`.
 2. Make the smallest change that satisfies the task.
 3. Add/update tests as required.
-4. Run the appropriate verification commands.
+4. Run the verify gate. `CLAUDE.md` "Verify before claiming done" is the one statement of it:
+   lint, typecheck and test for every change, plus the Playwright runs it names for client,
+   minigame-surface and guest-portal changes. It is not restated here.
 5. Ensure the change is modular and follows repo conventions.
 
-## 1.2 Checkpoints
-Before starting a task, create a clean checkpoint (git commit or stash).  
-After completing a task, ensure the repo is in a working state and tests pass.
-
-## 1.3 Verification Commands (Default)
-- Unit/component tests: `pnpm test`
-- E2E tests: `pnpm playwright test`
-- Typecheck (if present): `pnpm typecheck`
-- Lint (if present): `pnpm lint`
-
-Run:
-- `pnpm test` for any shared/game-logic changes.
-- `pnpm playwright test` only for milestone tasks affecting host/display sync, routing, or reconnect behavior.
+Work ships straight to `main`; there is no pull-request step, and the GitHub workflows do not run on
+a push, so the local gate is the only gate.
 
 ---
 
@@ -66,7 +56,7 @@ Run:
 - Minigame engine contracts live in `packages/minigames/core`.
 - Concrete minigames live in subdirectories of `packages/minigames` other than `core` (for example `packages/minigames/<minigameId>`). For the current iteration, minigame renderer modules are React-first.
 - Server adapters/projections for minigames live under `apps/server/src/minigames/**`.
-- Presentation both the app and minigame packages draw lives in a package, never in `apps/client`: the character cast and the team look in `packages/cast` (`@wingnight/cast`), the host/display design system — style tokens, `<TakeoverStage>`, `<TakeoverCanvas>`, `RunningTotals` — in `packages/surface` (`@wingnight/surface`), and the sound — the one AudioContext, the `sfx`/`voice` buses, the tone and noise voices, the cue-table board and the house cues — in `packages/audio` (`@wingnight/audio`). A game with sounds of its own is a cue table on that board (FAPPY's `audio/`), never a second AudioContext. Minigame packages never import from `apps/client`; if a minigame needs something the app draws, it moves into one of those first. Three mechanisms enforce the ban and none of them is a convention: `apps/client/package.json` declares no `main`/`types`/`exports`, `tsconfig.base.json` declares no `paths`, and no minigame package declares the dependency.
+- Presentation both the app and minigame packages draw lives in a package, never in `apps/client`: the character cast, with the cast's own share of the team look (`resolveTeamApparel`, `resolveTeamSilhouette`, the team colour variants), in `packages/cast` (`@wingnight/cast`), the host/display design system — style tokens, `<TakeoverStage>`, `<TakeoverCanvas>`, `RunningTotals` — in `packages/surface` (`@wingnight/surface`), and the sound — the one AudioContext, the `sfx`/`voice` buses, the tone and noise voices, the cue-table board and the house cues — in `packages/audio` (`@wingnight/audio`). A game with sounds of its own is a cue table on that board (FAPPY's `audio/`), never a second AudioContext. Minigame packages never import from `apps/client`; if a minigame needs something the app draws, it moves into one of those first. The team identity kit (`TeamWordmark`, `TeamEmblem`, `TeamAmbient`, `TeamLineup`, `resolveTeamTheme`) is the known case still in `apps/client`: no minigame draws one yet, and it moves the day one does. Three mechanisms enforce the ban and none of them is a convention: `apps/client/package.json` declares no `main`/`types`/`exports`, `tsconfig.base.json` declares no `paths`, and no minigame package declares the dependency.
 - Display-facing minigame view contracts (for example `selectDisplayView`) must never include answer/secret fields; only host views may include privileged fields. Do not add answer fields to shared snapshot display-view contracts until host-only filtering or secret channels are implemented.
 
 ## 3.2 Minigame Projection Guardrails
@@ -167,7 +157,7 @@ leg by leg on each contestant's own phone. It is the one place a PLAYER socket c
 state, and these rules keep it from becoming a second host:
 
 - **The host decides, per round, and the turn locks it.** `game:setRoundDeviceMode` (host secret,
-  any phase, arcade rounds only) sets `roundDeviceModes[round]` to `phones` (the default) or
+  any phase, phone rounds only — relay or crew, `isPhoneMinigameType`) sets `roundDeviceModes[round]` to `phones` (the default) or
   `tablet`. A leg whose contestant has no phone holding their face is the tablet's either way. A turn's briefing (entering MINIGAME_INTRO) locks the round's mode into
   `RoomState.contestantTurn.deviceMode`; a change lands from the next team's turn, never mid-turn.
 - **The game says whose leg it is.** A runtime opts in with `selectContestant` (the leg in hand and
@@ -203,10 +193,10 @@ state, and these rules keep it from becoming a second host:
   round in hand during a turn, the rounds to come between rounds.
 
 **Crew turns** (docs/minigames/brawl-crew-spec.md). A second kind of phone turn, for a game the
-whole active team plays at once with the TV as the one picture: Streets of Barrie
-(`CREW_MINIGAME_TYPES`: BRAWL). Its reducer keeps the fight's clock from each action's
-`receivedAtMs`, and its `selectDeadlineAction` asks the server for a `pulse` while no thumb
-moves.
+whole active team plays at once with the TV as the one picture: Streets of Barrie and Base Borden
+(`CREW_MINIGAME_TYPES`: BRAWL, BORDEN). A crew game's reducer keeps the fight's clock from each
+action's `receivedAtMs`, and its `selectDeadlineAction` asks the server for a `pulse` while no
+thumb moves.
 
 - **A crew is not a contestant.** A relay has one leg in hand, one player whose leg it is and one
   device writing its log; a crew has none of the three. A crew game implements `selectCrew` in
@@ -241,7 +231,9 @@ moves.
 - Each component/util lives in its own descriptive folder.
 - Use `index.tsx` for components.
 - Use `index.ts` for utilities.
-- Tests live alongside implementation as `index.test.ts` or `index.test.tsx`.
+- Tests live alongside implementation as `index.test.ts` or `index.test.tsx`. The exception is a
+  flow test that crosses sibling modules: `apps/server/src/roomState/` keeps those as folder-level
+  specs (`phaseTurnFlow.test.ts`, `scoringRecovery.test.ts`, …).
 - Styles must be in `styles.ts` and imported into components.
 - Component entry files must import styles via namespace: `import * as styles from "./styles"`.
 - Export semantic style keys from `styles.ts` (for example `container`, `heading`, `card`), not `*ClassName`-suffixed names.
@@ -252,14 +244,15 @@ Everything must remain modular and composable.
 
 ## 4.1 UI Decomposition Guardrails (Required)
 
-- `index.tsx` files under `apps/client/src/components/**` should stay under ~220 lines; hard cap is 260 lines unless explicitly allowlisted in lint config.
-- `styles.ts` files under `apps/client/src/components/**` should stay under 140 lines.
+- Component `index.tsx` files should stay under ~220 lines; hard cap is 260 lines unless explicitly allowlisted in lint config.
+- `styles.ts` files should stay under 140 lines.
+- Both caps are lint rules on every house component tree, not only the app's: `apps/client/src/components/**`, `packages/cast`, `packages/scenery`, `packages/surface` and `packages/minigames/*/src/client/**` (`eslint.config.mjs`).
 - If a component renders phase-specific surfaces (for example setup/eating/results), each phase surface should be extracted to a subcomponent once the parent file approaches the cap.
 - New UI tasks must not add another major section into an already over-cap component without an accompanying extraction.
 - When touching a large component, leave it more modular than you found it (extract at least one coherent subcomponent when practical).
 
-PR expectation for UI changes:
-- Include a short "Component map" in the PR description listing parent component + extracted subcomponents.
+Expectation for UI changes:
+- Name the parent component and the subcomponents extracted from it in the commit message.
 - Add/adjust tests at the extracted component boundary (not only at the monolithic parent).
 
 ---
@@ -314,9 +307,10 @@ Prefer `type` over `interface` unless declaration merging is required.
   never by interpolating the route. Real assets do not live in the client's `public/` directory —
   the client and server are separate origins, so a root-relative asset URL 404s on the TV.
 - `pnpm pack:pull` (`tools/pull-guests`) is the only path from the guest portal into the pack,
-  and it is one way: it writes guests' names and picked teams into `players.json` and their kept
-  heads into `assets/avatars/`, atomically and backed up, and never renames or removes a player.
-  Nothing on the night reads the portal.
+  and it is one way: it writes guests' names, picked teams and outfits into `players.json` and
+  their kept heads into `assets/avatars/`, atomically and backed up, and never renames or removes
+  a player. CLAUDE.md "The night pack" states the merge rules (a pick wins, outfits merge genre by
+  genre). Nothing on the night reads the portal.
 - All content must be validated before game start.
 - Invalid content blocks start with clear error.
 - Never scatter direct JSON loads across components.
@@ -325,7 +319,7 @@ Prefer `type` over `interface` unless declaration merging is required.
 
 # 9) Testing Standards
 
-Unit Tests (Vitest):
+Unit Tests (Node's test runner — `tsx --test` in the packages, `node --test` for the tools):
 - Scoring logic
 - Game state transitions
 - Content validation
@@ -374,7 +368,7 @@ Never remove escape hatches.
 
 - No new dependency without justification.
 - Prefer standard library and small utilities.
-- If adding dependency, document reason in PR.
+- If adding a dependency, state the reason in the commit message.
 
 ---
 

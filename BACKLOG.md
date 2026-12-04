@@ -4,16 +4,40 @@ Open work, distilled from the `.work/` ticket log before that system was removed
 Ordering within each section is rough priority. `SPEC.md` is scope, `DESIGN.md` is the visual
 system, `AGENTS.md` is the engineering standards — this file is only "what's left to build".
 
-Verification for anything here: `pnpm lint` → `pnpm typecheck` → `pnpm test`. Playwright is
-**excluded** from `pnpm test`; run it explicitly for any change under `apps/client/src/**`,
-`packages/minigames/**/*.tsx`, or `tests/e2e/**`:
+Verification for anything here is the gate in `CLAUDE.md` ("Verify before claiming done"): lint,
+typecheck and test, plus the Playwright runs it names for client, minigame-surface and
+guest-portal changes.
 
-```bash
-CI=1 WN_E2E_SERVER_PORT=3100 WN_E2E_CLIENT_PORT=5273 pnpm test:e2e
-```
+---
 
-`CI=1` and the pinned ports matter: 3000/5173 are routinely held on this machine, and reusing a
-foreign dev server verifies someone else's code and reports it green.
+## Waiting on Brad
+
+Decisions and to-dos that lived only in chat handoffs (2026-10-14, 2026-10-22), moved here when
+those notes were retired.
+
+- **The tie-break rule.** `SPEC.md` used to promise sudden-death trivia; nothing is built. A tied
+  finish shows a "sudden death decides the champion" hint on the TV and crowns no one
+  (`FinalResultsStageBody/copy.ts`), and the host settles it by hand. Options raised: sudden-death
+  trivia, most mini-game points, a shared win, or a host-run face-off with one button per tied team
+  (the recommendation at the time). Pick one, then build it and make the hint tell the truth.
+- **The pack's point retune was proposed and never applied.** From the 2026-10-03 point-system
+  audit: per-round `minigameMax` of 8 / 10 / 12 / 12 / 15 / 15 / 25 / 35, `joust.pointsPerTopple`
+  2, `emojiCharades.pointsPerCorrect` 2, `songGuess.pointsPerMark` 2, `drawing.pointsPerCorrect` 3
+  and `recreate.pointsPerIngredient` 5. The pack still runs `defaultMax` 15 / `finalRoundMax` 20
+  with no per-round caps. The numbers were worked out against the round order of the day, so
+  re-check them against the pack's current order. Brad applies it by hand in
+  `~/wing-night-content/local/gameConfig.json`: back the file up first, restart the server after.
+- **Does closing team picks also freeze the wardrobe?** Today it stays open and only what the
+  last `pack:pull` copied reaches the TV (`docs/bird-wardrobe-build-plan.md`, open question 7).
+- **PASS_AND_PLAY.** `SPEC.md` described host controls hiding while the playing team holds the
+  tablet, with a press-and-hold unlock. It was never built, and SPEC now says so. Build it or
+  strike it.
+- **Content the night pack still owes.** No EATING playlist (`local/audio/eating/` does not
+  exist, so eating is silent), no recorded sound takes for Streets of Barrie
+  (`local/assets/sfx/` has FAPPY, JOUST and Dunlop Dash only), no `trivia.json` of its own, and
+  the Name That Cheese clip times had not been listened through as of October.
+- **Never played at a real table:** Mount Your Hens, Streets of Barrie (the swan, the helmet
+  goose's honk window, the heart price), Base Borden.
 
 ---
 
@@ -26,7 +50,7 @@ character (Price-is-Right framing, host plus helper), so the app is the ANNOUNCE
 
 **Decided with the user (2026-09-16):**
 - **Pre-rendered MP3s, not live TTS.** Lines are written, rendered to audio ahead of time, and
-  enumerated from `content/local/audio/announcer/` at boot — the lobby-playlist convention, and the
+  enumerated from `<pack>/local/audio/announcer/` at boot — the lobby-playlist convention, and the
   same local-file pipeline as the anthems. No cloud call and no TTS engine in the party's critical
   path, and every line is auditionable before guests arrive.
 - **Cue coverage:** how-to-play per minigame (MINIGAME_INTRO), round + sauce intro (MINIGAME_INTRO),
@@ -86,6 +110,9 @@ expensive to change later.
 **Out of scope:** live TTS, any spoken number, announcer volume UI, and a host "replay that line"
 control until someone actually wants one.
 
+A separate `docs/ai-announcer-spec.md` sits on an unmerged branch (see "Parked on unmerged
+branches" below). It was never reconciled with the decisions above, which stand.
+
 ---
 
 ## Team-targeted prompts
@@ -137,10 +164,14 @@ every `Record<MinigameType, …>` in the repo until fully wired, so there's no t
 ### Streets of Barrie — the whole team at once
 
 Drafted 2026-11-16, part built: [docs/minigames/brawl-crew-spec.md](docs/minigames/brawl-crew-spec.md).
-The relay becomes every player on the active team on the street together, each on their own phone
+The relay became every player on the active team on the street together, each on their own phone
 as a gamepad, with up and down movement, teammate revives, and the server sequencing everyone's
-inputs. Steps 1–3 and the phones' half of step 5 are built (its §0.10): it plays end to end on
-interim art. Its §0.8 is the order of work and its §4 lists what Brad still has to confirm.
+inputs. Steps 1–5 of its §0.8 are built (§0.10, 2026-11-17): a team plays it from its own phones
+on the real street, with the wall's crew strip, wave meter, endings, sound and results. Left, in
+order: step 6 (tablet mode and solo, one hen on the tablet and the teaser), step 7 (e2e and
+keyboard-driven pads in the sandbox), step 8 (docs and clean-up: fold the crew spec into
+`brawl-spec.md`) and step 9 (a table: five real phones on the party Wi-Fi and the real TV). Its
+§4 lists what Brad still has to confirm.
 
 **The finale slot, and the back room at Crossover's** (its §5). Brad played and passed the
 prototype; the room is built through its scene (steps F1 to F3, 2026-11-20): the sim, the
@@ -155,66 +186,19 @@ bins), the bouncer and the floor staff are dressed, and there are two awards and
 Left: Brad playing it and hearing it, then naming a sleeper in the pack; the rest of the wave's
 costumes and the bouncer going for the carrier. F5 was built the same day (§5.10): the e2e suite
 plays one whole extraction from the keyboard on a clock the test owns, and the room is in
-`DESIGN.md` §2.14A. All five steps of the back room are built.
+`DESIGN.md` §2.14A. All five steps of the back room are built, and it merged to main on
+2026-12-03 (`878def17`).
 
-### Streets of Barrie — depth pass
+### Streets of Barrie — carried over from the depth pass
 
-Shipped 2026-10-02 as a two-verb relay that is fun for about a block. The research behind what to
-add is [docs/research/brawl-depth-and-strategy.md](docs/research/brawl-depth-and-strategy.md); its
-"Recommended package" is the plan, in three tiers, each ending with the gate green and the masher
-bot still clearing block 0 about two in three (`packages/shared/src/brawl/simulate/index.test.ts`).
+The October depth pass (three tiers, all shipped 2026-10-02 on the relay the crew game has since
+replaced; research in
+[docs/research/brawl-depth-and-strategy.md](docs/research/brawl-depth-and-strategy.md)) left two
+things that still apply:
 
-- ~~**Tier 1, rules only:**~~ Done 2026-10-02: perfect-wave bonus (a star on the wave meter that
-  dies on a hit), knockback chaining (a shoved goon stuns the one it lands in), hearts left at a
-  handoff carried as worth, and the TV's waiting pips showing each goon's side. No new input, no
-  new drawing (spec §0.11, "Depth pass, tier 1").
-- ~~**Tier 2, the roster:**~~ Done 2026-10-02: a swan that stalks when faced and lunges only at
-  her back (the SoR2 "Signal" role), a helmet goose a peck clanks off unless it is honking,
-  lunging or spent (the "Donovan" role, the counter into the honk — still to be table-tested, no
-  shipped precedent found), a hazard per block (railing, bay, plinth: a peck's shove into it is a
-  dunk), and a wing drop that restores a heart, eaten standing still (spec §0.11, "Depth pass,
-  tier 2").
-- ~~**Tier 3, the handoff pick:**~~ Done 2026-10-02: on every block after the first, the teammate on
-  the line may spend `heartPrice` (3) of the team's banked worth on a fourth heart before their
-  first touch, or keep the three by just starting to walk. A bought heart is never banked back
-  (carried hearts count up to three), so it is insurance, never profit, and the course total does
-  not move (spec §0.11, "Depth pass, tier 3"). The "+1 worth a goon" card was not built: one
-  spend-or-save choice, Double Dragon Gaiden's.
-- **Tier 3, still an idea:** phone-held spectator reinforcements (a new surface).
+- **Still an idea:** phone-held spectator reinforcements (a new surface).
 - **Do not:** add a third verb, make mashing fatal, ship an unanswerable goon, randomise the course
   per team, or hide a modifier.
-
-### SCHLONIC — the rest of the wow pass
-
-All seven landed 2026-09-28. The first two on `claude/scholnic-game-improvements-27a62e`: the
-TV's own camera (the zone fills the wall and runs ahead of the tablet, `SchlonicScene/camera`)
-and the zone strip (`ZoneTrack`, FAPPY's pace-track shape). The rest, in the order they were
-argued for:
-
-- ~~**Best-run ghost on the strip and in the zone.**~~ Done 2026-09-28: the round's best run
-  crosses turns as plugin round memory (a new optional `selectRoundMemory` / `roundMemory` on the
-  plugin contract) and replays as a ghost in the zone, a second pin on the strip and a "to beat"
-  figure in both chromes.
-- ~~**Juice on the TV.**~~ Done 2026-09-28: soundboard on the shared synth engine
-  (`@wingnight/audio` `createSoundboard`), hit pause + shake in both loops, the post count-up
-  with a tick per wing, and a dozen wings flying into the bank. Two sessions built the engine
-  the same day — one in `packages/surface`, one in `packages/audio` — and the merge kept
-  `packages/audio`, which also carries the buses, the house cues and every other game's table.
-- ~~**Make greed pay, make the finale loud.**~~ Done 2026-09-28: high-line wings worth two and
-  drawn bigger, par 120 in the defaults, the sample and the pack, every zone ending on a finale
-  springboard over a wide hole with the biggest arc in the flight, and a riser on the wall as the
-  runner enters the last two chunks.
-- ~~**Failure as punchline.**~~ Done 2026-09-28: a pit drop is a fall into the roadworks
-  trench — the hen thuds in and peeks out, and a raccoon in a hard hat snatches the handful off
-  the lip, chittering (it was the bay and a gull until the downtown skate pass the same day); a wipeout knocks it flat and the dropped wings roll into
-  the nearest badnik (or a stand-in that hops on), one chomp each. The TV's card waits for the
-  joke (`PUNCHLINE_MS`). Follow-up: a wipeout almost never happens — the floor wing lines keep
-  a runner's hands full — so the zone generator may want a stretch with no floor line before
-  a hazard if the room is ever to see it.
-- ~~**Art pass, last.**~~ Done 2026-09-28: Green Hill's checkered band in the clay under the
-  sand, the sky's top stop saturated (`#1f7fc4` → `#0b6fd4`), and the outlines on wings and the
-  schlong kit up about a third. The hazed backdrop banks were left alone (the haze is what keeps
-  the schlongs legible), and the hen was not resized: the TV camera already made it larger.
 
 ### SCHLONIC skate/downtown — follow-ups
 
@@ -230,7 +214,8 @@ trench and a raccoon. What it could not check from a desk:
   see whether players find the landing or keep hopping the thorns.
 - **The wipeout's runaway board has never been seen on screen.** A real wipeout is near
   unreachable (the floor lines keep hands full), so the board shooting off in the bail during a
-  wipeout was built blind.
+  wipeout was built blind. If the room is ever to see one, the zone generator wants a stretch
+  with no floor line before a hazard.
 - **FAPPY's frame rate over the composited skyline** (two parallax bands of `@wingnight/scenery`
   landmarks) has not been checked on the Android host tablet.
 
@@ -323,12 +308,12 @@ drops and the player taps STOP at the target from memory. Scored by absolute err
 
 - **Fully planned.** `docs/minigames/sear-spec.md` §0 is the ordered build plan with every open
   question closed; the Research section is the reasoning. Build from §0, in order, one change.
-- One engine change rides along: an optional `receivedAtMs` stamped onto the minigame action
-  envelope by `dispatchMinigameAction`, so a timing-aware reducer stays pure and testable with
-  literal timestamps. Additive; existing plugins ignore it.
+- No engine change rides along any more: the `receivedAtMs` stamp it needs is already on the
+  minigame action envelope (`packages/minigames/core`), so a timing-aware reducer stays pure and
+  testable with literal timestamps.
 - No content file, no audio, no `/dev/lab/` — the standard `/dev/minigame/sear` sandbox is the
   feel lab. Band widths and target lengths are rules config to tune at a table.
-- Not scheduled in the sample config (song-guess precedent); `timers.searSeconds` is still added.
+- Not scheduled in the sample config; `timers.searSeconds` is still added.
 
 ### ANAMORPH — rotate a 3D point cloud until it snaps into a silhouette
 TV renders a seeded point cloud that resolves into a recognizable shape from exactly one viewing
@@ -415,16 +400,53 @@ the re-cut geometry.
   to fit new geometry.
 - Rewrite the per-set `hint` copy to ask the re-framed question honestly.
 
+A branch that builds CONTRAPTION as a real minigame package exists and was never merged (see
+"Parked on unmerged branches" below); it predates most of the above and conflicts are likely.
+
 Both labs and their `eslint.config.mjs` `ignores` entries are throwaway — delete them when the real
 minigame packages ship. Neither lab may create a package under `packages/minigames/`, add a
 `MINIGAME_DEFINITIONS` entry, or touch either registry.
+
+### Reported bugs, not yet fixed
+
+From the 2026-10-01 bug sweep, carried through the October handoffs. None has been re-checked
+since, so reproduce one before fixing it.
+
+- Taps still count after the clock ends (Emoji Charades, GEO).
+- A late tap shows as a phantom crash on the TV (Fappy Bird, Dunlop Dash).
+- Forgery Studio shows the previous forgery after a reset.
+- GEO's pin hides behind the photo on the TV.
+- Mount Your Hens jams when "Climb the goose" is tapped right after a skip (seen in the sandbox).
+- Tailwind warns about `[--tint:theme(colors.${token})]`
+  (`packages/cast/src/resolveTeamColorVariant/index.ts`): an interpolated class it cannot see.
+
+Fixed since and not on the list: Slingshlong's unreachable Centennial Beach birds (`ef1fdff6`) and
+the tower one pull could clear (`0a8a6935`).
+
+### Parked on unmerged branches
+
+Work that exists only as a branch on GitHub. Read a file with
+`git show origin/<branch>:<path>`. None is merged, and the two game branches are far behind main.
+
+- `claude/ai-announcer-integration-f2127c` — `docs/ai-announcer-spec.md`.
+- `claude/browser-game-tools-research-237cf2` — `docs/browser-graphics-tooling.md`.
+- `claude/wing-night-sensor-feasibility-bc8323` — `docs/minigames/ideas/stunt.md`, a
+  tablet-motion game.
+- `claude/games-built-remaining-5bb9e4` — CONTRAPTION as a real package
+  (`packages/minigames/contraption`).
+- `claude/wing-night-blind-tablet-87f5a7` — SPOTTER, a blind-tablet game
+  (`packages/minigames/spotter`).
+
+The book-club night's games are not branches: they are the tags `archive/1984-games`,
+`archive/blood-meridian-games` and `archive/downtown-rundown`.
 
 ---
 
 ## GEO and TRIVIA on the tablet — follow-ups
 
 Phone answers (GEO pins, TRIVIA choices from the playing team's phones) and the watchers' side bets
-were removed 2026-11-16: on the night, phones play the arcade relays and nothing else. What the
+were removed 2026-11-16: on the night, phones play the arcade games (the relays and the crew
+games) and nothing else. What the
 answers work left behind that still matters on the tablet:
 
 - **More choice questions in the night pack.** The sample pack carries choices on eight of its
@@ -440,7 +462,7 @@ answers work left behind that still matters on the tablet:
 Shipped: the pre-party guest portal on wingnight.tv (sign-in links, avatar studio, team pick,
 `/admin`), `pnpm pack:pull` into the night pack, the locked host seat, and the party phones —
 PLAYER seats by the TV's QR and arcade legs on the contestant's phone, on by default for every
-relay round (SPEC.md "Before the party" and "Player phones", DESIGN.md §2.2H–2.2I).
+phone round (SPEC.md "Before the party" and "Player phones", DESIGN.md §2.2H–2.2I).
 
 - **Real-device checks.** Only Chromium has run any of it. Still to try: an iPhone's Safari
   through the avatar studio's photo path (HEIC and EXIF rotation are fixed by the browser's
@@ -478,27 +500,36 @@ relay round (SPEC.md "Before the party" and "Player phones", DESIGN.md §2.2H–
 
 ## Team identity (genre theming)
 
-Spec: `docs/team-identity.md`. Teams are told apart by a hashed colour and a name; the genre only
-reaches the cast's apparel and the intro eyebrow. The kit turns `genre` into typeface, wordmark,
-emblem, ambient texture and entrance beat, resolved once per room state and drawn by four shared
-components. Each phase is one session and ends on the full gate plus the Playwright run.
+Spec: `docs/team-identity.md`. The kit turns `genre` into typeface, wordmark, emblem, ambient
+texture and entrance beat, resolved once per room state and drawn by four shared components. It
+is on the TV and most of the host tablet. Each remaining phase is one session and ends on the
+full gate plus the Playwright run.
 
-- ~~**Phase 1 — mockup.**~~ Done 2026-09-18; picks recorded in the spec's typography table. `apps/client/public/mockups/team-identity/`: kit board with font candidates
-  per genre for the four pack teams, plus a standings footer and intro spotlight from the leading
-  picks. Ends on a font decision written into the spec.
-- **Phase 2 — foundation.** Bundled woff2 faces + `@font-face` + Tailwind `font-genre-*` tokens;
-  `resolveTeamTheme` (absorbs `resolveTeamApparel`, colour precedence authored → genre → hash with
-  a collision pass); optional `color` on the teams content entry; `TeamWordmark`, `TeamEmblem`,
-  `TeamLineup`, `TeamAmbient`; `teamThemeById` beside `selectHostTeamMaps` and in
-  `resolveStageViewModel`.
-- **Phase 3 — TV headline moments.** `StandingsSurface`, `MinigameIntroStageBody` (lineup replaces
-  the text roster), `TurnResultsStageBody`, `FinalResultsStageBody`.
-- **Phase 4 — host surfaces.** `HostMiniRail` pill, `TeamSetupSurface`, `SetupPlayersSurface`
-  chips, `TurnOrderSurface`, `ScoreOverrideSurface`: glyph plus colour, no genre face below 20px.
+- **Phases 1–3 are done** (2026-09-18): the mockup and font picks, the foundation
+  (`resolveTeamTheme`, `TeamWordmark`, `TeamEmblem`, `TeamLineup`, `TeamAmbient`, `teamThemeById`)
+  and the TV's headline moments.
+- **Phase 4 — host surfaces.** Done 2026-09-21 (`fadf392a`) for the `HostMiniRail` pill,
+  `TeamSetupSurface` and the player chips. `TurnOrderSurface` and `ScoreOverrideSurface` still do
+  not read the theme: glyph plus colour, no genre face below 20px.
 - **Phase 5 — minigames.** `activeTeamTheme` / `teamThemeByTeamId` on the core contract and
-  sandbox fixture; marquees in drawing and joust, labels in trivia.
-- **Phase 6 — authoring and docs.** Wizard genre field with live preview (genre half of the item
-  below), `DESIGN.md` §0.1 exemption and §2.8 pointer, standings/intro sections updated.
+  sandbox fixture; marquees in drawing and joust, labels in trivia. The kit's components live in
+  `apps/client`, where no minigame package can import them (`AGENTS.md` §3.1), so they move into
+  a package first. `TeamWordmark` is inline by design and dies silently without a
+  `block`/`inline-block` in its `sizeClassName`.
+- **Phase 6 — authoring and docs.** Wizard genre field with live preview (the genre half of
+  "Team genre and anthems are unreachable from the wizard" below), `DESIGN.md` §0.1 exemption and
+  §2.8 pointer, standings/intro sections updated.
+
+## SETUP lineup board
+
+A full-canvas team board with real avatar heads, to replace SETUP's form. Mockup:
+`apps/client/public/mockups/host/04-lineup.html`; `DESIGN.md` §2.1A describes it and is marked
+"proposed — mockup only". Not built in React.
+
+- The case for it: SETUP is a form for a job that is already done. A roster that arrives fully
+  seated from the pack still shows about 80 chip controls.
+- Open before building: tap-then-tap or drag to move a player, and what the board does past six
+  teams.
 
 ---
 
@@ -507,7 +538,7 @@ components. Each phase is one session and ends on the full gate plus the Playwri
 Kept deliberately unscoped — direction-setting work that wants a supervised session, not a
 pick-it-up-and-go ticket.
 
-> **A v2 platform grill exists and supersedes much of this.** It's a local, uncommitted note at
+> **A v2 platform grill exists and supersedes much of this.** It's a committed note at
 > `docs/grills/wing-night-v2-platform.md` (2026-09-07, paused mid-session) working out what a hosted,
 > paid, multi-title Wing Night would take — including which parts of today's code survive the move
 > (server-authoritative room state, the plugin contract, engine/content separation) and which don't
@@ -521,7 +552,8 @@ Today the reusable engine still lives inside the app: contracts in `packages/min
 registration via `MINIGAME_DEFINITIONS`, orchestration in `apps/server/src/minigames/runtime` +
 `apps/server/src/roomState`.
 
-Real cross-title consumers already exist as unmerged branches — the book-club game variants built
+Real cross-title consumers already exist, as tags rather than branches (`archive/1984-games`,
+`archive/blood-meridian-games`, `archive/downtown-rundown`) — the book-club game variants built
 for the July 2026 book-club night. Ground the ADR in what actually varies across those rather than
 in hypotheticals. Questions to answer: what varies per title (phases? scoring? copy/theming?
 minigame roster?); package targets and dependency direction (does the phase machine move to
@@ -539,22 +571,6 @@ unchanged.
 ---
 
 ## Smaller / housekeeping
-
-### Reset Game drops preset seating
-`players.json` can now seat players on teams at boot, but `Reset Game` still returns to empty
-rosters: `normalizeBaselineTeams` (`apps/server/src/roomState/baseMutations/index.ts`) clears
-`playerIds` on the way into the setup baseline, so a reset restores the players and teams but not
-who was on which team — the host re-taps Auto-assign.
-
-- Defensible as-is (rosters were always "formed live"), and deliberately left alone when preset
-  seating landed: changing it rewrites what `Reset Game` means and re-specifies the existing
-  baseline tests, which is a product call rather than a loose end.
-- The narrow version: have the CONTENT path (`setRoomStateTeams`) carry its seating into the
-  baseline while live setup mutations keep clearing it. Note the interaction that makes this only
-  half a fix — `createTeam`/`addPlayer` call `syncSetupBaselineTeamsFromState`, which re-normalizes
-  every team, so adding one team at the party would wipe the preset seating out of the baseline
-  again.
-- Decide what a reset means before coding either: back to the authored pack, or back to empty.
 
 ### Team genre and anthems are unreachable from the wizard
 `TeamsContentEntry` has `genre` and `anthems`, and the anthem cue reads them, but the `/admin`
@@ -607,120 +623,40 @@ Likely shape: don't enable `connectionStateRecovery`; document "full role-scoped
 fresh connection receives a role-scoped snapshot without a `REQUEST_STATE` round-trip.
 
 ### Docs alignment
-Docs-only, no code.
+Docs-only, no code. `AGENTS.md` carries the snapshot-privacy guardrails and the phone rules, but
+has no rule for the generic minigame **action envelope** (`minigameId`/`actionType`/
+`actionPayload` validation, described only in `SPEC.md` §7) or for the **full-screen takeover
+shell** (the shell-level override overlay). Both are shipped and ungoverned.
 
-- `README.md` has zero mentions of the authoring guide, plugins, or the registry, yet the plugin
-  architecture is fully shipped with three real implementations (TRIVIA, GEO, DRAWING). Describe the
-  registry/runtime in the architecture section and link `docs/minigame-authoring-guide.md` and
-  `docs/minigames/README.md`.
-- `AGENTS.md` carries the snapshot-privacy guardrails but not the generic minigame **action
-  envelope** (`minigameId`/`actionType`/`actionPayload` validation) or the **full-screen takeover
-  shell** rules (shell-level override overlay, PASS_AND_PLAY lock preservation). Both are shipped
-  and ungoverned.
+### `pnpm import:geo` is out of step with the shared photo tree
+The night's photos live in `<pack>/local/assets/photos/` and content names them
+`photos/hot-ones/<slug>.jpg`. `tools/import-geo-photos` still writes into
+`<pack>/local/assets/geo/`, a folder the pack no longer has. Point it at the photo tree or retire
+it; either way it should not recreate `assets/geo/`. (Google Photos strips EXIF GPS, so it skips
+most photos anyway — place names come from Brad.)
+
+### The GitHub workflows never run
+`pr-checks.yml`, `playwright-smoke.yml` and `pr-ui-screenshot.yml` trigger on `pull_request`
+(the smoke run can also be started by hand), and the project ships straight to `main` with no
+pull requests, so no check runs on anything that lands. Either trigger the checks on a push to `main` or
+delete the three files; the screenshot check has no meaning without a PR body.
+
+### Perf pass leftovers
+From the 2026-10-15 performance pass, not re-checked since: the teaser's games still share one
+chunk, `pnpm pack:pull` does not downsize the heads it copies, and the missing-chunk crash
+auto-reload fires only once per tab.
 
 ---
 
 ## Code-health cleanup
 
-From a whole-repo audit on 2026-09-21. The mechanical half of that audit has already landed —
-`resolveSeededPromptCursor` deduplicated into `packages/minigames/core`, the four PRNG copies
-collapsed into `packages/shared/src/seededRandom`, two orphaned `index.css` keyframes deleted, and
-the committed PR screenshots untracked. What follows is the half that wants a decision or a
-supervised pass, roughly in payoff order.
-
-### ~~Four copies of the same rAF beat loop~~ — done 2026-10-19
-`createBeatLoop` in `packages/minigames/core/src/beatLoop` owns the beat: it takes the
-`BEAT_DURATION_MS` map, and `start(kind, paintBeat)` plays one beat (stopping any other) and hands
-back the beat so the caller can set its `then`. `useFappyRunner`, `useFappyMirror`,
-`useSchlonicRunner` and `useSchlonicMirror` each hold one for their lifetime and keep their scene
-refs and painters; the loop is stopped only on purpose, never by an effect's cleanup. `paintBeat`
-is passed per `start` rather than once at creation, because every painter closes over its own
-beat's frame, ghost, punchline cues and bank count. The frame clock is injectable, so the loop has
-its own unit test; both sandbox specs pass under Playwright. BRAWL's and MOUNT's runners and
-mirrors, which shipped after the audit with their own copies, moved onto it the same day.
-
-### The house component rules stop at the minigame packages
-`eslint.config.mjs` applies `max-lines`, `no-inline-style-prop`, `no-hardcoded-component-jsx-text`,
-`require-styles-import-in-component-entry` and the `styles.ts` colour rules to
-`apps/client/src/components/**` and `packages/cast/src/**` only. The 47 components under
-`packages/minigames/*/src/client/**` — most of the game UI — are ungoverned, and lint is the only
-thing enforcing the house idiom at all.
-
-Measured by temporarily extending the config: **28 violations**, none of them in `styles.ts`
-colour rules.
-
-| Rule | Count | Notes |
-| --- | --- | --- |
-| `require-styles-import-in-component-entry` | 13 | All pure SVG scene primitives (Backdrop, Cactus, Ground, Shooter, ShotGhost, …) |
-| `no-hardcoded-component-jsx-text` | 9 | drawing x5, emoji-charades x3, +1 |
-| `max-lines` (>260) | 5 | HostFappySurface 334, DrawingCanvas 337, ZoneProps 272, HostSchlonicSurface 290, Perch 264 |
-| `no-inline-style-prop` | 1 | `HostDrawingSurface/index.tsx:265` |
-
-The 13 SVG primitives are a real exception — a `<g>` of shapes has no `styles.ts` to import — so
-carve them out by path rather than bending the rule. The other 15 are ordinary fixes. Land the
-carve-out and the fixes together with the config change, or the gate goes red.
-
-### ~~118 dead exports~~ — done 2026-10-19
-Each re-checked with a whole-workspace grep before it went.
-
-- **24 `*Props` types** (the 18 the audit counted, plus the ContraptionUiLab scene and a few newer
-  scenes) are un-exported; each is still its own component's props.
-- **11 `<game>MinigameId` constants** are deleted. The tests that asserted one now assert the
-  plugin's `id`.
-- **Orphans** still unused outside their file are un-exported: `cloneEmojiCharadesDeck`,
-  `isJoustAim`, `createTriviaStateWithPendingPoints`, `BARRIE_CENTER`, `BARRIE_ZOOM`,
-  `JOUST_PERCH_MARGIN`, `useRoomStateEnvelope`, `withHostProviders`, `withDisplayProviders`. Three
-  the audit listed have real consumers now and stay exported: `buildGeminiImageUrl` (moved to
-  `packages/avatar-head`, used by the server, the Worker and `import:avatars`),
-  `cloneEmojiCharadesSubject` (the runtime's views) and `isEmojiToken` (the client's emoji search).
-
-Skipped on purpose: the test-only exports `resolveLegHold`, `resolveRunHold` and
-`toVolumePercent`/`fromVolumePercent`. The two holds are decided inside `useHeldLeg`/`useHeldRun`
-effects and cleared by a timer, and `fromVolumePercent` runs in the slider's `onChange`; the repo's
-hook tests render static markup, which runs no effects and fires no events. Testing at the hook
-boundary needs an effect-running renderer the repo does not have, so the pure resolvers keep their
-export and their tests.
-
-### ~~`packages/shared/src/index.ts` hand-relists its own sub-barrels~~ — done 2026-10-19
-The relisted blocks for `contraption/`, `joust/`, `fappy/` and `schlonic/` — and `brawl/` and
-`mount/`, which landed since with the same duplication — are each one `export * from` the
-sub-barrel. Nothing is buying tree-shaking (every consumer bundles from source), and the public
-surface is unchanged: the module's export list, read through the TypeScript checker before and
-after, is the same 663 symbols with the same value/type kinds and declaring files. 789 lines down
-to 557. The other sub-modules (`roomState`, `guestPortal`, …) are still listed by hand; whether
-those want the same treatment was not looked at.
-
-### ~~`useIsRevealVisible` is still two copies in two packages~~ — done 2026-10-19
-One generic `useIsRevealVisible(reveal, resolveRevealKey)` in `packages/surface`, beside the
-`useRevealWindow` it wraps; DRAWING (both surfaces) and EMOJI CHARADES pass their own
-`resolveRevealKey`. It went to surface rather than to `packages/minigames/core` beside
-`resolveRevealDurationMs`, because core is a single barrel the server imports: a hook there would
-have to import `useRevealWindow` and pull the UI kit into the server's graph. Surface depends on
-core instead — every package that uses surface already did.
-
-### Two documented conventions the code no longer follows
-Docs-only unless the first one gets acted on.
-
-- `AGENTS.md` §3.1 says the team look lives in `packages/cast`. It does not — `TeamWordmark`,
-  `TeamEmblem`, `TeamAmbient`, `TeamLineup` and `resolveTeamTheme` are all in `apps/client`, where
-  no minigame package can reach them. Latent rather than broken: no minigame wants one yet. Move
-  them when the first one does, and note that `TeamWordmark` is inline by design and dies silently
-  without a `block`/`inline-block` in its `sizeClassName`.
-- `CLAUDE.md` and `AGENTS.md` §4 say tests are `index.test.ts` beside `index.ts`.
-  `apps/server/src/roomState/` instead has seven folder-level specs (`phaseTurnFlow.test.ts`,
-  `scoringRecovery.test.ts`, `minigamePlayMutations.test.ts`, …) testing sibling folders. That is
-  the right shape for cross-module flow tests; the docs should say so rather than the code
-  quietly disagreeing.
-
-### Stale core-flow screenshots
-`docs/screenshots/core-flows/` is 2.6 MB across 48 PNGs, and `docs/core-game-flow-ui.md:51` already
-labels the set stale — it predates the removal of `ROUND_INTRO`, and two of the pairs are of that
-deleted phase. Either recapture the walkthrough or delete the captures and keep the prose. Left
-alone in the 2026-09-21 pass because which one it should be is a call about whether that document
-is a living guide or a historical record.
+From a whole-repo audit on 2026-09-21. Most of it has landed: the shared beat loop, the dead
+exports, the house lint rules on the minigame client trees and those trees' move onto house
+tokens. What is left wants a decision or a supervised pass.
 
 ### The minigame client trees are outside `react-hooks/exhaustive-deps`
-Extending the house rules to `packages/minigames/*/src/client/**` (T1.4) left one block behind.
+Extending the house rules to `packages/minigames/*/src/client/**` (task T1.4 of
+`docs/host-surface-consolidation-plan.md`) left one block behind.
 The browser-globals block in `eslint.config.mjs` also carries `react-hooks/rules-of-hooks` and
 `react-hooks/exhaustive-deps`, and turning those on for the minigame trees reports ten findings,
 every one of them a hand-narrowed dependency array on a loop or a hold rather than an oversight:
@@ -736,26 +672,6 @@ Widening any of them re-runs an effect that starts a `requestAnimationFrame` loo
 fix is a ref/`useCallback` restructure per site, verified under Playwright because a hidden browser
 pane throttles rAF to 1 fps and hides exactly this class of regression. That is a behaviour change
 to two shipped minigames, not a lint fix, and it wants its own ticket and its own table time.
-
-### ~~Minigame `styles.ts` files are still on raw hex~~ — done 2026-09-24
-The minigame client trees are on the house path list, the colour rule catches `rgb()`/`rgba()`/
-`hsl()` as well as hex, and `packages/surface/src/styleTokens/index.ts` is gated too. Chrome is on
-tokens (`theme(colors.gold/35%)` inside arbitrary values); licensed scene art sits in `scene*`
-exports the rule exempts by name (DESIGN.md §0.1, "Scene art").
-
-### Do the arcade games share a surface language, or have they been copying JOUST?
-Surfaced by T3.1. Three `RunningTotals` copies (JOUST, FAPPY, SONG_GUESS) were byte-identical — and
-written in `#3a200d` / `#1a0e05` / `#0a0604`, which are JOUST's own arena-frame border and result
-plaque from DESIGN.md §2.7. That is not a house card three games agreed on; it is one game's skin that
-two games copied. Hoisting it into `packages/surface` forced a value-for-value substitution to
-`border-ember/20` / `from-surface to-bg`, because a house-component path may carry no raw hex.
-
-SCHLONIC's variant was the only one of the four already written in house tokens.
-
-The open question, deferred from the T3.1 checkpoint to phase 6: either the arcade games share a
-surface language that DESIGN.md should name with real tokens, or the dusk-desert palette belongs to
-JOUST's arena alone and the others should stop borrowing it. Until then each migration substitutes
-tokens as it goes. **Answered at T6.2**: they were copying JOUST's skin. `DESIGN.md` §2.5 now states the direction — the brown goes and the other seven marquees follow DRAWING onto house tokens. Built 2026-09-24: the brown is gone from every chrome string and lint gates the minigame trees.
 
 ### TRIVIA has no verdict on the TV
 Surfaced by the 2026-09-24 visual cohesion pass. Every other game shows the room a `<ResultPlaque>`

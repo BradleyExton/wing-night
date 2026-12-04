@@ -2,8 +2,9 @@
 
 LAN-first party game: an authoritative Node server, a host tablet surface and a TV display, synced
 over Socket.IO. `SPEC.md` is the product scope, `DESIGN.md` the visual system, `AGENTS.md` the
-engineering standards, `BACKLOG.md` what's left to build, and
-`docs/minigame-design-principles.md` what makes a minigame worth building.
+engineering standards, `BACKLOG.md` what's left to build,
+`docs/minigame-design-principles.md` what makes a minigame worth building, and `README.md` how to
+run a night.
 
 ## Verify before claiming done
 
@@ -36,7 +37,7 @@ If a check fails, say so with the output. If a step was skipped, say that.
 
 ## The night pack
 
-The real content for a party — roster, teams, party music, generated heads, GEO photos, and the
+The real content for a party — roster, teams, party music, generated heads, party photos, and the
 `GEMINI_API_KEY` the avatar importer needs — lives in ONE directory outside the repo:
 
 ```text
@@ -50,7 +51,12 @@ The real content for a party — roster, teams, party music, generated heads, GE
   local/audio/eating/*.mp3   EATING playlist, the bed under the wings
   local/teams/audio/*.mp3    team anthems
   local/assets/avatars/*     generated heads, served at /content-assets/avatars/…
-  local/assets/geo/*         GEO photos, served at /content-assets/geo/…
+  local/assets/photos/*      party photos (GEO, RECREATE sources), served at
+                             /content-assets/photos/…
+  local/assets/sfx/<game>/<cue>-N.mp3  recorded sound-effect takes; a cue with none is synth
+  local/minigames/geo.json   GEO prompts: photo, answer coordinates
+  local/minigames/song-guess.json      Name That Cheese prompts
+  local/minigames/song-guess/audio/*.mp3  their clips, served at /song-audio/…
   local/minigames/recreate.json  RECREATE targets: source photo, authored prompt, ingredients
   local/assets/recreate/targets/*   the targets import:recreate painted from that file
   local/assets/recreate/attempts/*  the forgeries the server painted on the night (keepsakes)
@@ -59,8 +65,9 @@ The real content for a party — roster, teams, party music, generated heads, GE
 
 It is outside the repo because every session runs in its own worktree and all of this is
 gitignored — inside, each worktree starts empty and the copies drift. `pnpm dev`, every
-`.claude/launch.json` stack and both import tools resolve it with no setup: `resolveContentRootDir`
-uses the pack when `~/wing-night-content` exists and the repo's `content/` when it does not.
+`.claude/launch.json` stack and the three import tools resolve it with no setup:
+`resolveContentRootDir` uses the pack when `~/wing-night-content` exists and the repo's `content/`
+when it does not.
 `WN_CONTENT_ROOT_DIR` overrides both (see `.env.example`), which is how the e2e stack stays on its
 own seeded root. The server logs the root it resolved at boot as `server:contentRoot`.
 
@@ -77,14 +84,18 @@ player's current team: `"outfits": { "metal": { "top": { "item": "battle-vest-a"
 { "item": "flame-sleeve-b", "style": "ink" } } }`. Item ids are the catalogue's
 (`packages/shared/src/outfit`); an id it does not know is skipped with a boot warning, not an error.
 
-Anything the pack does not carry — `gameConfig.json`, the minigame prompt banks — falls back to the
-repo's committed `content/sample/`, so the pack only holds what a party actually customises.
+Any file the pack does not carry — a minigame prompt bank it has no version of, say — falls back
+to the repo's committed `content/sample/`, so the pack only holds what a party actually customises. A
+file the pack does carry replaces the sample's whole: the pack has its own `gameConfig.json`, so
+the night's rounds, rules and timers are the pack's and a sample edit never reaches the party.
 
 Asset paths in content are **pack-relative with no leading slash** (`avatars/rob.png`,
-`geo/cottage.jpg`). `resolveContentAssetSrc` addresses those against the server origin, because the
-client and server are always separate origins. A leading slash (`/sample-assets/geo/eiffel.svg`)
-means "Vite serves this" and is left alone — that is the sample pack's committed placeholder art,
-the only images still under `apps/client/public/`.
+`photos/hot-ones/cottage.jpg`). `resolveContentAssetSrc` addresses those against the server origin,
+because the client and server are always separate origins. A leading slash
+(`/sample-assets/geo/eiffel-tower.svg`) means "Vite serves this" and is left alone — that is the sample
+pack's committed placeholder art in `apps/client/public/sample-assets/`. No party content lives
+under `apps/client/public/`; its other images are the app's own (the TV's illustrations in
+`display/`, the mockups).
 
 ## Conventions
 
