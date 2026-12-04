@@ -404,6 +404,10 @@ verify gate: lint, typecheck and test for every change, plus the
 Playwright runs (party app and guest portal) and the pinned ports they
 need. `pnpm test` does not run Playwright.
 
+`pnpm verify` runs that whole gate in one command: lint, typecheck and
+unit tests together, then the Playwright suites the diff against `main`
+calls for (`pnpm verify --all` for both whatever changed).
+
 There is no CI gate. The project ships straight to `main`, and the
 workflows in `.github/workflows/` never run on a push (they trigger on
 pull requests), so the local gate is the only one.

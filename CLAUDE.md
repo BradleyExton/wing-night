@@ -9,7 +9,18 @@ run a night.
 ## Verify before claiming done
 
 Every change ends in a runnable check, and the output is the evidence — "tests pass" is a claim, a
-green run is proof. The full gate, in order:
+green run is proof. The whole gate is one command:
+
+```bash
+pnpm verify
+```
+
+It runs lint, typecheck and the unit tests side by side, then the Playwright suites the diff
+against main calls for, on the pinned ports below. Its last line names every step it ran and
+every one it skipped, with the reason: quote that line. `pnpm verify --all` runs both suites
+whatever changed; use it when a change outside the paths below still reaches a screen. The rules
+it applies are in `tools/verify/index.mjs`, and the rest of this section is what it runs, for
+when one step needs running alone.
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm test
@@ -25,6 +36,12 @@ CI=1 WN_E2E_SERVER_PORT=3100 WN_E2E_CLIENT_PORT=5273 pnpm test:e2e
 `CI=1` disables `reuseExistingServer` and the pinned ports keep the suite off 3000/5173, which are
 routinely held on this machine. Without them a run can silently verify a foreign dev server's code
 and report it green.
+
+The suite boots two stacks, the pinned pair and one port above each (3101/5274), so both pairs
+must be free. Room specs run one at a time on the first, the phone specs on the second, and the
+`*-sandbox.spec.ts` files in parallel beside them; `playwright.config.ts` says which spec goes
+where. A new spec that plays a room needs no placing. A new sandbox spec gets its parallelism
+from its name, and must stay on `devSandboxPath` and off the server.
 
 Any guest-portal change (`apps/teaser-worker/**`, `packages/shared/src/guestPortal/**`,
 `packages/avatar-head/**`, the teaser's `Portal*` pages, `tests/e2e-portal/**`) also needs:

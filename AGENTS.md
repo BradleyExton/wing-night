@@ -22,7 +22,8 @@ For each task:
 5. Ensure the change is modular and follows repo conventions.
 
 Work ships straight to `main`; there is no pull-request step, and the GitHub workflows do not run on
-a push, so the local gate is the only gate.
+a push, so the local gate is the only gate. `pnpm verify` runs all of it:
+lint, typecheck and unit tests together, then the Playwright suites the diff calls for.
 
 ---
 
