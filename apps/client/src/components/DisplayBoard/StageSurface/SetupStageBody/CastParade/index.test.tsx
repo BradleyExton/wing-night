@@ -180,7 +180,7 @@ test("does wrap every bird in a bounce layer inside its mirror, so it keeps faci
 });
 
 // The pool of shade is what puts a bird ON the deck rather than in front of it
-// (DESIGN.md §2.2C). It has to hang OUTSIDE the bounce layer: inside it, the
+// (DESIGN.md §2.2.2). It has to hang OUTSIDE the bounce layer: inside it, the
 // shadow would hop with the bird and ground nothing.
 test("does give every bird a pool of shade that sits outside its bounce layer", () => {
   const html = renderParade(players);

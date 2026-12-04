@@ -4,7 +4,7 @@
 // The rules themselves live in the client's `index.css` rather than in Tailwind
 // arbitrary values — a five-function filter inlined into a class string is
 // unreadable and, more to the point, uncommentable, and the reason for the
-// inversion is the whole point (DESIGN.md §2.4).
+// inversion is the whole point (DESIGN.md §10.2).
 export const darkMapClassName = "geo-map-dark";
 
 // Carried by the TV's map while the guess is still open, so the one pin on it

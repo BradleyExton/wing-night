@@ -1,11 +1,11 @@
 // The digits of the TV's turn clock: a neon pill at the end of the marquee's
-// meta row (DESIGN.md §2.2D). White light in a tube of `primary` for most of
+// meta row (DESIGN.md §2.2.4). White light in a tube of `primary` for most of
 // the turn — the footnote to the burning line — and then, for the last ten
 // seconds, the biggest thing on the sign: the tube turns to `heat`, the
 // leading "00:" goes, and the one or two digits left grow past the team's name
 // and beat once on every tick. At zero it reads TIME! in the same tube, still
 // big, so the end is a landing and not a shrink back to a footnote
-// (DESIGN.md §5 MINIGAME_PLAY; mockup minigame-marquee/09-last-ten-seconds).
+// (DESIGN.md §5.3; mockup minigame-marquee/09-last-ten-seconds).
 //
 // It positions itself nowhere. It used to pin itself to the stage's top-right
 // corner with `absolute right-… top-… z-10`, which is what made eight display

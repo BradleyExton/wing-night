@@ -47,7 +47,7 @@ test("does give each state exactly one font size", () => {
   }
 });
 
-// DESIGN.md §5 MINIGAME_PLAY: the last ten seconds are the largest thing on
+// DESIGN.md §5.3: the last ten seconds are the largest thing on
 // the TV. "At least twice the chip's size" is held term by term on the clamp,
 // because a clamp that doubles at 1080p and not at 720p is not doubled.
 const readClampTermsRem = (className: string): [number, number, number] => {

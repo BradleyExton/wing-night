@@ -186,7 +186,7 @@ bins), the bouncer and the floor staff are dressed, and there are two awards and
 Left: Brad playing it and hearing it, then naming a sleeper in the pack; the rest of the wave's
 costumes and the bouncer going for the carrier. F5 was built the same day (§5.10): the e2e suite
 plays one whole extraction from the keyboard on a clock the test owns, and the room is in
-`DESIGN.md` §2.14A. All five steps of the back room are built, and it merged to main on
+`DESIGN.md` §10.11.1. All five steps of the back room are built, and it merged to main on
 2026-12-03 (`878def17`).
 
 ### Streets of Barrie — carried over from the depth pass
@@ -454,7 +454,7 @@ answers work left behind that still matters on the tablet:
   `trivia.json` of its own yet.
 - **GEO has no offline basemap.** With no route to OSM the tablet taps a dark chart with a
   graticule and a note; a coarse coastline layer bundled with the app would make that chart
-  readable at a party with no internet. It would be the second tile source DESIGN.md §2.4 refused —
+  readable at a party with no internet. It would be the second tile source DESIGN.md §10.2 refused —
   only as an offline fallback.
 
 ## Online guest portal and party phones — follow-ups
@@ -462,7 +462,7 @@ answers work left behind that still matters on the tablet:
 Shipped: the pre-party guest portal on wingnight.tv (sign-in links, avatar studio, team pick,
 `/admin`), `pnpm pack:pull` into the night pack, the locked host seat, and the party phones —
 PLAYER seats by the TV's QR and arcade legs on the contestant's phone, on by default for every
-phone round (SPEC.md "Before the party" and "Player phones", DESIGN.md §2.2H–2.2I).
+phone round (SPEC.md "Before the party" and "Player phones", DESIGN.md §2.3).
 
 - **Real-device checks.** Only Chromium has run any of it. Still to try: an iPhone's Safari
   through the avatar studio's photo path (HEIC and EXIF rotation are fixed by the browser's
@@ -518,12 +518,12 @@ full gate plus the Playwright run.
   `block`/`inline-block` in its `sizeClassName`.
 - **Phase 6 — authoring and docs.** Wizard genre field with live preview (the genre half of
   "Team genre and anthems are unreachable from the wizard" below), `DESIGN.md` §0.1 exemption and
-  §2.8 pointer, standings/intro sections updated.
+  §9 pointer, standings/intro sections updated.
 
 ## SETUP lineup board
 
 A full-canvas team board with real avatar heads, to replace SETUP's form. Mockup:
-`apps/client/public/mockups/host/04-lineup.html`; `DESIGN.md` §2.1A describes it and is marked
+`apps/client/public/mockups/host/04-lineup.html`; `DESIGN.md` §2.1.3 describes it and is marked
 "proposed — mockup only". Not built in React.
 
 - The case for it: SETUP is a form for a job that is already done. A roster that arrives fully
@@ -675,7 +675,7 @@ to two shipped minigames, not a lint fix, and it wants its own ticket and its ow
 
 ### TRIVIA has no verdict on the TV
 Surfaced by the 2026-09-24 visual cohesion pass. Every other game shows the room a `<ResultPlaque>`
-(DESIGN.md §2.2E) when something is decided. TRIVIA does not: the host's CORRECT/INCORRECT just
+(DESIGN.md §2.2.5) when something is decided. TRIVIA does not: the host's CORRECT/INCORRECT just
 moves on (the phones' choice spread that gave multiple-choice questions a reveal was removed with
 phone answers, 2026-11-16). Giving the ruling "✓ Correct — Mexico" is a projection change for
 `recordAttempt`, with its own answer-safety test.

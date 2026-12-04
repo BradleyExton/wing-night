@@ -17,7 +17,7 @@ export const row = "flex items-center gap-2";
 export const rowLabel =
   takeoverLabel;
 
-// The house verdict (DESIGN.md §2.0B, "Takeover controls") as a toggle: tinted
+// The house verdict (DESIGN.md §2.1.2, "Takeover controls") as a toggle: tinted
 // until the host rules, then solid through `aria-pressed`, which the component
 // already sets — so the ruled state is the attribute, not a third class string.
 const markSize = "h-[52px] px-3";

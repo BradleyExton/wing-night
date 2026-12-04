@@ -17,7 +17,7 @@ test("does emit one font preload per genre face on the roster, plus the four chr
   assert.match(html, /href="\/fonts\/fredoka\/fredoka-700-latin\.woff2"/);
 });
 
-// The marquee wears Monoton and Anton on every game (DESIGN.md §2.2D) and every
+// The marquee wears Monoton and Anton on every game (DESIGN.md §2.2.4) and every
 // clock and score is in the score face (§4), so a roster with no genres still
 // preloads exactly the four chrome faces and nothing else.
 test("does emit only the chrome faces when no team has a genre", () => {

@@ -1,6 +1,6 @@
 import { takeoverLabelAccent } from "@wingnight/surface";
 
-// The same beat as FAPPY's handoff callout (DESIGN.md §2.9): the name drops in over the scene with
+// The same beat as FAPPY's handoff callout (DESIGN.md §10.8): the name drops in over the scene with
 // a bounce and holds while the line steps up behind it. `pointer-events-none` everywhere: on the
 // tablet the whole lane under it is the drag surface that fires the next shot.
 const callIn = "motion-safe:animate-[scene-callout_520ms_cubic-bezier(0.2,1.4,0.4,1)_both]";
@@ -17,7 +17,7 @@ export const displayName =
 export const displayLine =
   "text-[clamp(0.8rem,1.3vw,1.4rem)] font-extrabold uppercase tracking-[0.3em] text-primary";
 
-// Scene art, licensed by DESIGN.md §2.9: the lane's dusk sky pooled behind the name so it reads
+// Scene art, licensed by DESIGN.md §10.8: the lane's dusk sky pooled behind the name so it reads
 // over the scene. Its colour is the lane's own sky, not a token.
 const sceneDuskVeil =
   "bg-[radial-gradient(ellipse_at_center,rgba(22,12,42,0.7)_0%,rgba(22,12,42,0)_68%)]";

@@ -51,7 +51,7 @@ const resolveStartLabel = (view: BrawlMinigameHostView, seat: MinigameSeat): str
     : hostBrawlSurfaceCopy.startTabletButtonLabel;
 };
 
-// BRAWL's host surface (docs/minigames/brawl-crew-spec.md §0.6, §0.7, DESIGN.md §2.14). At play it
+// BRAWL's host surface (docs/minigames/brawl-crew-spec.md §0.6, §0.7, DESIGN.md §10.11). At play it
 // is a `<TakeoverCanvas>` whose body is the crew's street, drawn from the server's frame like the
 // wall's and silent beside it. In a crew's fight the tablet is the host's monitor and nothing else: Start, Skip block,
 // Reset turn. When the block is the tablet's own — a turn locked to the tablet, nobody stepped

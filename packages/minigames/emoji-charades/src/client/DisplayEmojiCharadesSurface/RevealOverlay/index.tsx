@@ -10,7 +10,7 @@ type RevealOverlayProps = {
   pointsAwarded: number;
 };
 
-// The verdict window is the house `<ResultPlaque>` (DESIGN.md §2.2E), the same
+// The verdict window is the house `<ResultPlaque>` (DESIGN.md §2.2.5), the same
 // card DRAWING reveals its answer on.
 export const RevealOverlay = ({
   reveal,

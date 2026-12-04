@@ -3,7 +3,7 @@
 // TurnOrderSurface, OverrideActionsSurface) and inline forms.
 // =============================================================================
 
-// The dock speaks the same language as the control deck (§2.0A): uppercase
+// The dock speaks the same language as the control deck (DESIGN.md §2.1.1): uppercase
 // tracked group heads, 1px dividers instead of card chrome, and the deck's
 // input / button shapes — so opening it never feels like a different app.
 
@@ -251,7 +251,7 @@ export const takeoverLabelAccent = `${takeoverLabelBase} text-primary`;
 
 // =============================================================================
 // Takeover controls — the buttons a minigame draws on its own canvas during
-// MINIGAME_PLAY (DESIGN.md §2.0B, "Takeover controls"). Nine games had grown
+// MINIGAME_PLAY (DESIGN.md §2.1.2, "Takeover controls"). Nine games had grown
 // four beat-ending recipes, eight secondaries and five verdict styles; these
 // are the one of each. They carry skin, focus and disabled state, never size:
 // a game places them with `h-*`, `w-*` or `flex-*`, which never contend with

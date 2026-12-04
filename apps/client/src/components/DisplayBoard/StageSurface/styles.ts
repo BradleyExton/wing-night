@@ -8,7 +8,7 @@ export const setupCard = "h-full max-h-full overflow-hidden text-left";
 // a vignette, a genre texture — and each carries the padding its own content
 // needs. An inset here painted a strip of the page's `bg` around that frame on
 // three sides while the deck below ran edge to edge, which reads as a border
-// around the show (DESIGN.md §2.2B). `MinigameIntroStageBody` used to escape
+// around the show (DESIGN.md §2.2.1). `MinigameIntroStageBody` used to escape
 // it with `absolute inset-0`; there is nothing left to escape.
 export const fullStageCanvas =
   "relative isolate h-full max-h-full overflow-hidden text-left";

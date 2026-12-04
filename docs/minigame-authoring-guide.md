@@ -169,7 +169,7 @@ In `packages/minigames/<slug>/src/dev/index.ts`:
   reducer live — there are no hand-authored view models or canned states.
 
 Both surfaces in that bundle are house components, and the host one also has an
-anatomy. 4.1–4.7 are what an author has to *do*; `DESIGN.md` §2.0B is why, and
+anatomy. 4.1–4.7 are what an author has to *do*; `DESIGN.md` §2.1.2 is why, and
 `docs/takeover-layout-api.md` is the contract with the arithmetic.
 
 ### 4.1 House component idiom
@@ -278,7 +278,7 @@ From `MinigameHostRendererProps` (`packages/minigames/core/src/index.ts`):
 
 ### 4.4 What goes in which slot
 
-`DESIGN.md` §2.0B has the full map and the reasoning. The short form:
+`DESIGN.md` §2.1.2 has the full map and the reasoning. The short form:
 
 - **`rail`, `clock`** — shell. Forwarded, never drawn, never wrapped.
 - **`counter`** — yours, **read-only**: the turn's live counts, between the rail
@@ -374,7 +374,7 @@ hoist whatever looks alike. The bar is ADR-0002's: **three or more call sites
 with identical semantics**, no behaviour-switch props, no multi-flag
 configuration objects. Applied to this canvas it produced two layouts, one
 component and a set of tokens — plus five refusals recorded in `DESIGN.md`
-§2.0B, which are as much a part of the anatomy as the slots.
+§2.1.2, which are as much a part of the anatomy as the slots.
 
 **The pattern to carry: share the thing that would drift dangerously, refuse the
 thing that merely looks alike.**

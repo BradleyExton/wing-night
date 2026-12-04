@@ -21,7 +21,7 @@ export const vignette =
 export const grain = "display-grain pointer-events-none absolute inset-0 z-[1]";
 
 // The lobby floor: the plane the cast walks on, meeting the standings deck's
-// tread at the bottom edge of the stage (DESIGN.md §2.2C). It has to be drawn
+// tread at the bottom edge of the stage (DESIGN.md §2.2.2). It has to be drawn
 // HERE rather than by the deck, because the footer paints above the stage and
 // anything it reached up with would cover the birds.
 //

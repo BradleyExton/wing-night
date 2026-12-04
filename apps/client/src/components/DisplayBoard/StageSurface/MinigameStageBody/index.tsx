@@ -84,7 +84,7 @@ export const MinigameStageBody = ({
           Neon Heat Line marquee (ADR-0006): the digits pill, and the lit
           length in the track under the row. Same seconds, both null together.
           The pill grows into the biggest thing on the sign for the last ten
-          seconds (DESIGN.md §5), still inside the marquee's meta cell — no
+          seconds (DESIGN.md §5.3), still inside the marquee's meta cell — no
           overlay, no reflow, nothing new for a game to reserve against. */}
       <DisplaySurface
         phase={phase}

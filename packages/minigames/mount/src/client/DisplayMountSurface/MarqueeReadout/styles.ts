@@ -1,6 +1,6 @@
 import { readoutFigure } from "@wingnight/surface";
 
-// The marquee sets the readout's label type (DESIGN.md §2.2D); the live figures wear the house
+// The marquee sets the readout's label type (DESIGN.md §2.2.4); the live figures wear the house
 // `readoutFigure` and choose only their colour.
 
 // "Climb 2 of 4 · Caitlin": the label type, with the climber's name lit in white.

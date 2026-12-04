@@ -8,7 +8,7 @@ import type {
   WaterfrontCondosPalette
 } from "@wingnight/scenery";
 
-// The street at night (DESIGN.md §2.11's licence for scene art, on the house tokens). Every value
+// The street at night (DESIGN.md §10.9's licence for scene art, on the house tokens). Every value
 // is a custom property the scene's root sets from the theme (`styles.ts`), because the scenery
 // takes its colours as presentation attributes and a class cannot reach one. Drawing content, not
 // chrome: the goons have their own class-name palette (`Goons/palette.ts`) and the hen is the

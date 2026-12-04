@@ -7,7 +7,7 @@ import { takeoverLabelAccent } from "@wingnight/surface";
 //
 // It fills the Canvas's body slot edge to edge, so it no longer sets `min-h-0 flex-1`: it is not
 // a column's child any more — the body slot has a definite height and the frame takes all of it.
-// Scene art, licensed by DESIGN.md §2.11: the zone's green frame and ground. The zone looks like
+// Scene art, licensed by DESIGN.md §10.9: the zone's green frame and ground. The zone looks like
 // nothing else in the show on purpose, so it carries no token.
 const sceneZone = "border-[#1f6b34] bg-[#0d1f14]";
 
@@ -23,7 +23,7 @@ export const runEnter = "h-full w-full motion-safe:animate-[scene-enter_420ms_ea
 
 // The handoff callout drops over the zone for the beat: a dim pool in the middle of the scene
 // and the next player's name, nothing else.
-// Scene art (§2.11): the zone's own ground pooled behind the callout.
+// Scene art (DESIGN.md §10.9): the zone's own ground pooled behind the callout.
 const sceneZoneVeil =
   "bg-[radial-gradient(ellipse_at_center,rgba(12,26,16,0.72)_0%,rgba(12,26,16,0)_68%)]";
 

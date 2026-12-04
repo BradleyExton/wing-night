@@ -1,6 +1,6 @@
 import { takeoverLabel } from "@wingnight/surface";
 
-// The whole body slot, edge to edge: search → tabs → grid (DESIGN.md §2.6).
+// The whole body slot, edge to edge: search → tabs → grid (DESIGN.md §10.4).
 // The clue canvas that used to head it lives under the subject in the deck
 // now, so every pixel of the body's height is catalog.
 export const root = "flex h-full min-h-0 flex-col gap-2.5";

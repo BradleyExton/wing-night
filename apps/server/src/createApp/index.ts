@@ -117,7 +117,7 @@ export const createApp = (options: CreateAppOptions): express.Express => {
 
   // The TV listens to its own music: the display taps its `<audio>` with a
   // Web Audio analyser to find the beat the lobby cast dances to (DESIGN.md
-  // §2.8). A media element on another origin only reaches that graph when the
+  // §9). A media element on another origin only reaches that graph when the
   // response says it may — without this header the analyser hears silence and,
   // worse, so does the room, because the element's sound now routes through
   // the graph. The display marks the element `crossOrigin="anonymous"` to ask.

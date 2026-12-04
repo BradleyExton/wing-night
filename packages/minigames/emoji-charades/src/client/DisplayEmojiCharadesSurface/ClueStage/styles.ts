@@ -1,6 +1,6 @@
 import { MAX_STAGE_EMOJIS } from "../stageWindow/index.js";
 
-// No board and no slots (DESIGN.md §2.6, "Stage"): the emoji stand on their
+// No board and no slots (DESIGN.md §10.4, "Stage"): the emoji stand on their
 // own in a pool of light, at most six of them, as big as the stage allows.
 // The stage is a size container, so every length below is a share of the
 // space the marquee and the status line leave — the same on the TV as in the

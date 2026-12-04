@@ -43,7 +43,7 @@ test("returns sauce and minigame context on the team briefing", () => {
   assert.equal(context.activeTeamName, "Team Alpha");
 });
 
-// The rail says the same four things on every phase (DESIGN.md §2.0A); it used
+// The rail says the same four things on every phase (DESIGN.md §2.1.1); it used
 // to drop the sauce and the game once the briefing was over.
 test("keeps sauce and minigame context once the round is under way", () => {
   const context = selectHeaderContext(

@@ -23,7 +23,7 @@ export type SpiritCatcherPalette = {
  *
  * Solid shapes and nothing finer. The real thing is sixteen kinetic quills over each spar with
  * sky between every blade, and at the size this sits on a TV that comb is an aerial (DESIGN.md
- * §2.11). So the blades are ONE band at their true depth rather than sixteen separate ones, and
+ * §10.9). So the blades are ONE band at their true depth rather than sixteen separate ones, and
  * the only thing left of the feathers is a tooth in the band's own edge where each blade's tip
  * falls. That is as much as a feather can say here without becoming a wire — and the band has
  * to run full depth, because a shallower one turns the thunderbird into a moth.

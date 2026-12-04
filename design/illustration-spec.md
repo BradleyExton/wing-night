@@ -1,6 +1,6 @@
 # Illustration Spec
 
-**Status (2026-12-03):** the one live consumer is the avatar-head prompt (`packages/avatar-head/src/headPrompt`, run by `pnpm import:avatars`), which still follows §2, §3, §5 and §8; DESIGN.md §2.8 cites §3's 3% floor. §6, §7 and §9 describe a hand-run workflow nothing in the repo executes. Code cites these sections by number, so do not renumber them.
+**Status (2026-12-03):** the one live consumer is the avatar-head prompt (`packages/avatar-head/src/headPrompt`, run by `pnpm import:avatars`), which still follows §2, §3, §5 and §8; DESIGN.md §9.1 cites §3's 3% floor. §6, §7 and §9 describe a hand-run workflow nothing in the repo executes. Code cites these sections by number, so do not renumber them.
 
 ## 1. Purpose
 

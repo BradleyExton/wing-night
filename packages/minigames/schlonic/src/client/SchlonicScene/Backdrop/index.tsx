@@ -7,8 +7,8 @@ import { schlonicPalette } from "../palette.js";
 
 /**
  * The city in the zone's own morning haze. The landmarks are drawn by `@wingnight/scenery`,
- * which carries no colour of its own — JOUST stands the same shapes at dusk (DESIGN.md §2.7) —
- * so this is where the zone's palette (§2.11) names what each one is made of. Everything past the
+ * which carries no colour of its own — JOUST stands the same shapes at dusk (DESIGN.md §10.7) —
+ * so this is where the zone's palette (§10.9) names what each one is made of. Everything past the
  * kerb is mixed toward the sky, so the kit in front of it wins.
  */
 const TOWN: TownClusterPalette & WaterfrontCondosPalette = {
@@ -61,7 +61,7 @@ const CROSSOVERS_PAINT: CrossoversPalette = {
  * Souldiers and the Queen's — are not back here: they stand in the zone itself (`SetPieces`).
  *
  * Nothing here is a surface the runner can touch, and nothing here is the cast — the three
- * crowd and the furniture (§2.11) are the only things in the zone that mean anything, so the
+ * crowd and the furniture (DESIGN.md §10.9) are the only things in the zone that mean anything, so the
  * whole backdrop is hazed, flat and quiet enough that a pink one with a face still wins the eye.
  */
 export const CLOUD_PARALLAX = 0.05;

@@ -331,7 +331,8 @@ Required UI per `status`:
 - Emoji canvas below — shows the live `emojiSequence`, with a backspace control to dispatch `removeEmoji` and a clear control for `clearEmojis`.
 - Emoji picker — primary surface is **category tabs** (6–8 tabs, hardcoded). Each tab shows a grid of emojis. Tap to dispatch `appendEmoji`.
 - A subject carrying `lockedEmojis` replaces the search, tabs and grid with a single captioned grid of exactly those emoji.
-- Search bar as secondary escape hatch (string contains match against emoji name).
+- Search bar as secondary escape hatch. As built (`client/emojiSearch`) it reaches every emoji by name and keyword — emojilib's ~1,900, loaded in its own chunk when the picker mounts: "dog", "dino", "red car". Whole words outrank prefixes, names outrank keywords, every word typed must match, and letter emoji the reducer refuses are never offered. Results replace the tabs while a search is live.
+- The landing tab is **Top**, sectioned used-this-turn → charades staples. Frequency ranking, not alphabetical or unicode order, is what puts the likely next tap on the first screen.
 - Two large action buttons at the bottom: **Got It** → `markCorrect`, **Skip** → `skipSubject`.
 - Subjects-remaining indicator (small, top-right).
 

@@ -10,7 +10,7 @@
 // One `<svg>` for all of it re-rastered every storefront on every frame a goose took a step.
 
 // Night on the street: the house's own dark running down into the hearth's warm glass at the
-// horizon, the way a downtown sky glows over the lamps. Scene art (DESIGN.md §2.11's licence),
+// horizon, the way a downtown sky glows over the lamps. Scene art (DESIGN.md §10.9's licence),
 // but drawn in the house tokens rather than a palette of its own.
 const sceneSky = "bg-[linear-gradient(180deg,theme(colors.bg)_0%,theme(colors.bg)_22%,theme(colors.hearthGlass)_62%,theme(colors.hearthGlass)_100%)]";
 

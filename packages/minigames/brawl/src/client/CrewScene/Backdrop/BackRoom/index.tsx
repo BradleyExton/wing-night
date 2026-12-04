@@ -22,7 +22,7 @@ const TILE = 16;
  * to back the way the real one is laid out — the front lot and the doors, the floor, the back
  * room behind its curtain, the rear door, the covered patio and the rear lot, where the cab is.
  * A wall is backdrop: the far wall of each room, a pier at each doorway and a change of floor at
- * the seam. Nothing collides and nothing is drawn in front of a figure (DESIGN.md §2.14).
+ * the seam. Nothing collides and nothing is drawn in front of a figure (DESIGN.md §10.11).
  */
 export const BackRoom = ({ block }: { block: BrawlCrewBlock }): JSX.Element => {
   const extent = resolveStreetExtent(block);

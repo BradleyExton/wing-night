@@ -34,7 +34,7 @@ type ArenaHenProps = {
 };
 
 /**
- * The cast bird (§2.8) standing on a JOUST pin. It is the SAME drawing as the setup lobby's — the
+ * The cast bird (DESIGN.md §9) standing on a JOUST pin. It is the SAME drawing as the setup lobby's — the
  * package exports the figure as a bare `<g>` precisely so it can be dropped in here — which is why
  * a player's generated head arrives for free, and why a redraw would have been the wrong answer.
  *

@@ -4,8 +4,8 @@
 // out of SCHLONIC's backdrop for JOUST to stand too, and it carries no colour at all (every hex
 // reaches it as a palette prop); packages/surface is the shared design system. The minigame
 // client trees joined on 2026-09-24 with the migration BACKLOG.md named: their chrome is on
-// tokens, and the scene art that is licensed to carry its own palette (DESIGN.md §2.4, §2.5,
-// §2.7, §2.9, §2.11) lives in `palette.ts` files or in `scene*` exports, which the colour rule
+// tokens, and the scene art that is licensed to carry its own palette (DESIGN.md §10.2, §10.3,
+// §10.7, §10.8, §10.9) lives in `palette.ts` files or in `scene*` exports, which the colour rule
 // exempts by name.
 const HOUSE_COMPONENT_PATH_MARKERS = [
   "/apps/client/src/components/",

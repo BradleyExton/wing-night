@@ -17,7 +17,7 @@ export const displayRecreateSurfaceCopy = {
   attemptGeneratingLabel: "Painting…",
   attemptFailedLabel: "The forger bailed",
   attemptSkippedLabel: "Judged by ear tonight",
-  // The appraisal is the house `<ResultPlaque>` (DESIGN.md §2.2E), not a stamp.
+  // The appraisal is the house `<ResultPlaque>` (DESIGN.md §2.2.5), not a stamp.
   appraisalKicker: "Appraised",
   appraisalTitle: (named: number, total: number): string =>
     `${named} of ${total} ingredient${total === 1 ? "" : "s"}`,

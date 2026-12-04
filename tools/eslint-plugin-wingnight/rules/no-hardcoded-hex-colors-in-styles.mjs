@@ -8,7 +8,7 @@ import { isHouseStylesFile as isStylesFile } from "./houseComponentPaths.mjs";
 // gradient from this rule. Lookarounds on letters and digits instead.
 const LITERAL_COLOR_PATTERN = /#[0-9a-fA-F]{3,8}(?![0-9A-Za-z])|(?<![A-Za-z])(?:rgba?|hsla?)\(/;
 
-// Scene art is licensed to carry its own palette (DESIGN.md §2.4, §2.5, §2.7, §2.9, §2.11): a
+// Scene art is licensed to carry its own palette (DESIGN.md §10.2, §10.3, §10.7, §10.8, §10.9): a
 // dusk sky or a zone's grass is not chrome and has no token. A styles.ts keeps such a string in
 // an export whose name starts with `scene` — so the licence is visible at the declaration, and a
 // chrome string cannot borrow it without saying so.

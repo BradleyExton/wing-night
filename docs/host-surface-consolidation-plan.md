@@ -7,7 +7,7 @@ the audit. Everything below is evidence, not impression.
 > **COMPLETE 2026-09-23 — historical.** All six phases landed (see the progress log at the end).
 > Nothing here is open work. The decision and its guardrails are
 > [ADR-0005](adr/ADR-0005-shared-host-display-surface.md); the rules an author needs are
-> `DESIGN.md` §2.0B and [minigame-authoring-guide.md](minigame-authoring-guide.md). File and line
+> `DESIGN.md` §2.1.2 and [minigame-authoring-guide.md](minigame-authoring-guide.md). File and line
 > references are as of September 2026. `TASKS.md`, named below, was the old task ledger; it has since
 > been removed and lives in git history.
 
@@ -53,10 +53,10 @@ The host shell already has a working design system: `apps/client/src/components/
 styleTokens/index.ts`, 190 lines, named roles, composed by five host stages, the mini-rail, the CTA
 bar and the whole AdminConfigWizard, whose step files are mostly re-exports of it.
 
-It stops exactly at the takeover boundary. `DESIGN.md` §2.0A says of `MINIGAME_PLAY`: *"the deck
+It stops exactly at the takeover boundary. `DESIGN.md` (now §2.1.1) said of `MINIGAME_PLAY`: *"the deck
 collapses and the minigame package owns the full canvas. The shell steps out of the way."* Nine
-minigame packages then invented their own anatomy — §2.4 through §2.11, one "surface language"
-apiece.
+minigame packages then invented their own anatomy — the per-game sections now gathered in §10, one
+"surface language" apiece.
 
 They could not have done otherwise. **`AGENTS.md:62` forbids minigame packages from importing
 `apps/client`, while `AGENTS.md:259` tells host surfaces to prefer the Host language utilities from
@@ -92,7 +92,7 @@ GEO proves the shell permits 90%. Nothing structural stops the others.
 - The rail skeleton `flex flex-wrap items-center gap-x-4 gap-y-1 px-1 pr-[clamp(9rem,15vw,12rem)]
   text-xs font-extrabold uppercase tracking-[0.22em] text-muted` is byte-identical in JOUST, FAPPY,
   SCHLONIC and SONG_GUESS, all four under the identical comment *"Mini-rail strip, echoing the host
-  shell anatomy (DESIGN.md §2.0A)."*
+  shell anatomy (DESIGN.md §2.1.1)."*
 - `deck = "flex w-[clamp(230px,28vw,330px)] flex-col gap-3"` byte-identical in those same four;
   EMOJI_CHARADES uses a fifth width, `clamp(240px,25vw,330px)`.
 - The team-colour dot has **four spellings across six files** and is `bg-primary` in every one, so
@@ -134,7 +134,7 @@ tablet each time.
 
 ### The gutter is wrong in both directions
 
-`DESIGN.md:92` states the ~4.5rem bottom-right reserve in prose. In code it is nine hand-typed
+`DESIGN.md` §2.1.1 states the ~4.5rem bottom-right reserve in prose. In code it is nine hand-typed
 paddings in three idioms. Only GEO, DRAWING and EMOJI_CHARADES have a play-phase clock
 (`minigameDefinitions` sets `timerKey: null` for the rest, and `TakeoverTimerChip` returns null).
 So **JOUST, SCHLONIC, SONG_GUESS, FAPPY and RECREATE reserve ~12rem of top-right for a chip that
@@ -236,7 +236,7 @@ host has. The spec must make this a declared budget.
 T3.2, T3.3 and T3.4 are parallel-safe with each other (disjoint packages) once T3.1 has landed the
 shared primitives. They are not parallel-safe with T3.1.
 
-Each of these has a per-game DESIGN.md section (§2.7 JOUST, §2.9 FAPPY, §2.11 SCHLONIC) that
+Each of these has a per-game DESIGN.md section (§10.7 JOUST, §10.8 FAPPY, §10.9 SCHLONIC) that
 describes the deck layout being removed. Update the section in the same commit as the game, or
 phase 6 inherits a pile of stale prose.
 
@@ -264,8 +264,8 @@ All four are parallel-safe with each other.
 
 | id | Task | Model / effort | Depends | Verify |
 |---|---|---|---|---|
-| T6.1 | `DESIGN.md` §2.0B "Takeover anatomy" — the chapter that was never written | opus / high | T5.3 | human read |
-| T6.2 | Reconcile §2.4–§2.11 with what shipped | opus / high | T6.1 | human read |
+| T6.1 | `DESIGN.md` §2.1.2 "Takeover anatomy" — the chapter that was never written | opus / high | T5.3 | human read |
+| T6.2 | Reconcile the per-game sections (now `DESIGN.md` §10) with what shipped | opus / high | T6.1 | human read |
 | T6.3 | `docs/minigame-authoring-guide.md` — it currently says nothing about host layout, the rail, the dock gutter or the canvas, which is why every new game re-derives them from a neighbour | opus / medium | T6.1 | human read |
 | T6.4 | ADR-0005 recording the decision and its guardrails | opus / high | T6.1 | human read |
 
@@ -653,7 +653,7 @@ when a four-team running-totals panel lands in `readout` at T3.1.
   `RunningTotals` → `readout`, lane/shooter labels → a `pointer-events-none` plate in the body.
   `resolveActiveTeamName` deleted — **6 definitions remain** (drawing, emoji-charades, fappy,
   recreate, schlonic, song-guess), orchestrator verified; the brief's "7" was stale. Dock proof: 36
-  points sampled across the circle (centre + radii 10/20 at 30° steps), **0 misses**. DESIGN.md §2.7
+  points sampled across the circle (centre + radii 10/20 at 30° steps), **0 misses**. DESIGN.md §10.7
   rewritten in the same commit.
   **The tall-`readout` hazard GEO flagged is NOT real, and the real one was unguarded.** Height
   measured: a row is 33px, so eight teams — the room's hard max — is 311px against a 677px budget; it
@@ -667,7 +667,7 @@ when a four-team running-totals panel lands in `readout` at T3.1.
   **Shared: `RunningTotals` → `packages/surface/src/RunningTotals/`.** Three call sites (JOUST, FAPPY,
   SONG_GUESS), identical semantics and byte-identical styles. Two findings: (1) **the "house card" was
   never a house card** — the three identical copies were written in JOUST's dusk-desert hexes
-  (`#3a200d` is the arena frame's own border, `#1a0e05`→`#0a0604` its result plaque, DESIGN.md §2.7),
+  (`#3a200d` is the arena frame's own border, `#1a0e05`→`#0a0604` its result plaque, DESIGN.md §10.7),
   which a house-component path may not carry; substituted value-for-value to `border-ember/20`,
   `from-surface to-bg`. **SCHLONIC's variant is the only one of the four already written in house
   tokens.** (2) Sharing closed a real bug invisible from inside a deck: the row had `justify-between`
@@ -712,7 +712,7 @@ Full-bleed approved; FAPPY, SCHLONIC and SONG_GUESS proceed.
   crash span so `fappy-sandbox.spec.ts:48` still works. Dock proof: **49 samples** (centre + radii 10/20
   at 15° steps, a superset of JOUST's 36), 0 misses. Flight loops verified under Playwright, never a
   backgrounded pane: host bird took 14 distinct transforms across 20 consecutive rAF frames, the display
-  mirror 16 across 20. DESIGN.md §2.9 rewritten. `LegHistory` stays local; no arena frame built.
+  mirror 16 across 20. DESIGN.md §10.8 rewritten. `LegHistory` stays local; no arena frame built.
 - [x] T3.4 `4eebc6a` — **SONG_GUESS → `<TakeoverStage>`, deck removed, 62.1% → 71.1%** (body 887×717 →
   1229×592). **Chose Stage over Canvas, with §3 reasoning**: (1) once the answer card actually fills the
   body — it never did, 190px of content in a 717px column, so ~70% of the "console" was black — every
@@ -745,7 +745,7 @@ recreate, schlonic) from nine.
    `deck` slot has **zero** call sites today and a projected **two** after phase 4 (EMOJI_CHARADES,
    RECREATE) — below ADR-0002's three-call-site bar. §4's "exactly three, with nothing to spare" no
    longer holds.
-3. **SONG_GUESS has no `DESIGN.md` section at all** (§2.8 is Cast; the per-game sections skip it). Not
+3. **SONG_GUESS has no `DESIGN.md` section at all** (the per-game sections skip it). Not
    invented here — a gap for phase 6.
 - [x] T3.3 `1b42982` + `ca5619b` — **SCHLONIC full-bleed, 59.3% → 89.9%** (stage 887×685 → 1229×749;
   16:9 world 883×497 → 1225×689, **+90% area**). Nothing went in the body and the arithmetic is why:
@@ -758,7 +758,7 @@ recreate, schlonic) from nine.
   (drawing, emoji-charades, recreate). Dock: 37 of 49 sampled points fall inside the circle, **all 37
   resolve to the toggle, 0 misses**; independently, no SCHLONIC slot box intersects the dock's box at
   all. Runner motion verified under Playwright (`frames > 200`, jumps, airborne, `endedAtX > 400`).
-  DESIGN.md §2.11 rewritten.
+  DESIGN.md §10.9 rewritten.
   **Shared `RunningTotals` adopted** (owner's decision): local copy deleted, cost measured side-by-side
   in one browser — 194×131 → 172×204, +56% tall and 22px narrower. Budget: readout bottom y=677, chrome
   row bottom y=51 → **626px available**, card uses 204, 422px spare; clears at eight teams too.
@@ -778,8 +778,8 @@ recreate, schlonic) from nine.
   utilities and no structure — which §8's own rule sends to tokens, not a component. It fails as a token
   too, because **the three call sites are not three**: four of the six utilities are dictated by the
   body slot rather than chosen, and the two that are a design decision (`rounded-xl` + the inset
-  vignette) are DESIGN.md §2.7's marquee frame, which JOUST and FAPPY share *by descent* (same
-  `#3a200d`, same desert) and which SCHLONIC deliberately is not — §2.11 says it "looks like nothing
+  vignette) are DESIGN.md §10.7's marquee frame, which JOUST and FAPPY share *by descent* (same
+  `#3a200d`, same desert) and which SCHLONIC deliberately is not — §10.9 says it "looks like nothing
   else in the show on purpose". Two call sites with identical semantics plus one coincidence; ADR-0002
   g1 wants three. The component form also fails twice on its own terms: §8's "paints nothing" sketch
   needs border/background/`touch-none` as a class string from the game (the `surfaceClassName`/`tone`
@@ -799,7 +799,7 @@ recreate, schlonic) from nine.
   the board by **0px**. 59.1% is the Stage ceiling, not a compromise. **Clock restored** (`01:00`).
   **P7 fixed — DRAWING was the last outlier**, `verdictCorrect` now before `verdictIncorrect`. Dock:
   49 samples, 41 hit the toggle, 8 fall through the rounded corners, **0 have any DRAWING element in
-  the hit stack**. DESIGN.md §2.5 rewritten. Flagged: "Sketch Booth" could not be deleted (asserted by
+  the hit stack**. DESIGN.md §10.3 rewritten. Flagged: "Sketch Booth" could not be deleted (asserted by
   an e2e spec and a client test, both out of scope) so it became a nameplate on the palette post at
   0.55rem — worth a second opinion.
 - [x] T4.2 `08c1e2d` — **EMOJI_CHARADES → `<TakeoverStage>` WITH the deck, 58.25% → 59.68%.** The deck
@@ -815,7 +815,7 @@ recreate, schlonic) from nine.
   body takes the full 1229×689 — which only works because an unfilled slot collapses to nothing.
   **Clock restored** (`01:30`). Deck width moved off its odd fifth `clamp(240px,25vw,330px)` onto the
   house `clamp(230px,28vw,330px)`. Dock: 49 samples, 0 picker cells; rect-intersection over all 43
-  interactive elements — **0 intersect**, nearest clears by 30px. DESIGN.md §2.6 rewritten.
+  interactive elements — **0 intersect**, nearest clears by 30px. DESIGN.md §10.4 rewritten.
 - [x] T4.3 `fce1bf2` — **RECREATE → `<TakeoverStage>`, no deck, 33.1% → 74.7%, dead air 269px → 0.**
   Reproduced the audit's 33% and 269px exactly before changing anything, then accounted for every pixel:
   72px → the foot row, ~51px net returned by deleting the surface's own header and team row, **~246px
@@ -828,7 +828,7 @@ recreate, schlonic) from nine.
   hand-typed `w-[calc(100%-4.5rem)]` deleted** — the layout's `pr-[4.5rem]` gives the button a right
   edge of 1183 against the circle's 1212, 29px clear; bare `w-full` in the old `p-5` would have reached
   1235 and collided, which is what T1.8 was patching by hand. **Exactly one `<header>`** in the host
-  shell, measured. DESIGN.md §2.10 rewritten.
+  shell, measured. DESIGN.md §10.6 rewritten.
 
 **Phase 4 complete. All nine games migrated.** `resolveActiveTeamName` is at **zero** definitions
 repo-wide, down from nine. The T2.3 interim clock regression is **fully closed** — GEO (T4.4),
@@ -892,7 +892,7 @@ strange again, check `uptime` before reading the failures.
   (zero occurrences, checked). Nobody keeps a positioning context for an ornament they rejected.
   Chronology: DRAWING born with the marquee and bulbs 2026-06-11; JOUST copied it 2026-09-16 byte-for-
   byte *except* the `marqueeBulbs` line; FAPPY and SCHLONIC copied JOUST; GEO and EMOJI_CHARADES were
-  restyled onto it 2026-09-21 and both *added* bulbs. Nothing in DESIGN.md §2.7/§2.9/§2.11 asks for a
+  restyled onto it 2026-09-21 and both *added* bulbs. Nothing in DESIGN.md §10.7/§10.8/§10.9 asks for a
   plainer marquee. Restored in all three.
   **Tokens, not a component**, applying §8's own rule and T5.1's judgement: the three strings are
   identical but the marquee *container* is not — two padding values and DRAWING's background differ six
@@ -903,7 +903,7 @@ strange again, check `uptime` before reading the failures.
   Orchestrator independently mutation-tested: pointing JOUST's bulb span at another token reddens
   exactly 1 test, restore returns 125/125. Gate green, e2e 36 passed at load 2.70.
   **Noted, out of scope:** DRAWING dropped its brown hex for house tokens at 14:31 on 2026-09-21, two
-  hours *after* GEO and EMOJI_CHARADES copied that brown — so DESIGN.md §2.5's reasoning ("read as a
+  hours *after* GEO and EMOJI_CHARADES copied that brown — so DESIGN.md §10.3's reasoning ("read as a
   different app beside every other surface") now describes DRAWING as the only surface *without* it.
   A real inconsistency, left alone.
 
@@ -926,8 +926,8 @@ strange again, check `uptime` before reading the failures.
   `introTitle` renamed `showTitle` and used by both the intro heading and the marquee — one string,
   because it is one name. **SONG_GUESS now names the active team at all**, closing that gap.
   Ink at 1920×1080: TRIVIA rows 341–739 → 26–812; SONG_GUESS rows 488–592 → 26–619. Nothing truncates.
-  DESIGN.md gains **§2.12 TRIVIA ("Question Card")** and **§2.13 SONG_GUESS ("Lounge Set")**, placed
-  after §2.11 so the nine per-game languages stay contiguous.
+  DESIGN.md gains **TRIVIA ("Question Card")** and **SONG_GUESS ("Lounge Set")** (now §10.1 and
+  §10.5), placed with the other per-game languages so the nine stay contiguous.
   One existing test's assertion was flipped with justification: `closes the set without putting scores
   on the TV` had asserted the team name was absent at `done`; the marquee legitimately names it there
   now, so the assertion inverted AND the test's actual stated intent was guarded explicitly for the
@@ -972,9 +972,9 @@ strange again, check `uptime` before reading the failures.
 **Phase 5 complete.** The display surfaces are consolidated: one urgency threshold, three shared marquee
 tokens, bulbs on all eight marquee-bearing TVs, marquees added to the two that had none, and the clock
 laid out rather than floated on all nine.
-- [x] T6.1 `8d6e064` — **`DESIGN.md` §2.0B "Takeover Anatomy"**, 285 lines, placed between §2.0A and
-  §2.1 because §2.0B is the continuation of §2.0A's one-sentence specification rather than a new
-  subject. Covers: shell-owns vs game-owns (including why nine `resolveActiveTeamName` copies existed —
+- [x] T6.1 `8d6e064` — **`DESIGN.md` "Takeover Anatomy"** (now §2.1.2), 285 lines, placed straight after the
+  shell anatomy (now §2.1.1) because it is the continuation of that section's one-sentence
+  specification rather than a new subject. Covers: shell-owns vs game-owns (including why nine `resolveActiveTeamName` copies existed —
   the shell passed the ROUND's team where every game wanted the TURN's); the two layouts and the
   covering rule with DRAWING's and SONG_GUESS's measured refusals; both slot maps; the corner budget
   and the 42.4px arithmetic; why no gutter token is exported, with the `URGENT_THRESHOLD_SECONDS`
@@ -993,34 +993,34 @@ laid out rather than floated on all nine.
   Gate green; e2e correctly not run (two Markdown files).
 
 ### Documentation errors found by T6.1, handed to T6.2
-1. `DESIGN.md` §2.13 (SONG_GUESS) claims "a `<TakeoverStage>` with a deck column, migrated in phase 4".
+1. `DESIGN.md` §10.5 (SONG_GUESS) claims "a `<TakeoverStage>` with a deck column, migrated in phase 4".
    It has **no** deck (only EMOJI_CHARADES passes `deck=`) and was migrated at **T3.4, phase 3**.
-2. `DESIGN.md` §2.12 (TRIVIA) says "migrated in phase 4". TRIVIA was **T2.4, phase 2** — the first of
+2. `DESIGN.md` §10.1 (TRIVIA) says "migrated in phase 4". TRIVIA was **T2.4, phase 2** — the first of
    the nine. (Both errors were introduced by T5.2b when it wrote those two new sections.)
-3. `DESIGN.md` §2.0A:84 still points at `apps/client/src/components/HostControlPanel/styleTokens/`,
+3. `DESIGN.md` §2.1.1 (then line 84) still points at `apps/client/src/components/HostControlPanel/styleTokens/`,
    which T1.2 moved to `packages/surface`.
-4. **`AGENTS.md:259` carries the same stale path** and is outside both §2.0A and the per-game sections,
+4. **`AGENTS.md:259` carries the same stale path** and is outside both `DESIGN.md` §2.1.1 and the per-game sections,
    so nobody currently owns it.
 5. `docs/takeover-layout-api.md` §4 still says the deck has "exactly three [call sites], with nothing
    to spare". It has one.
 6. `TASKS.md:316` (D8) still points at the scrapped `.work/tickets/WN-6-*.md` pipeline.
-- [x] T6.2 `3183a6f` — all of §2.4–§2.13 reconciled, plus `AGENTS.md`, `TASKS.md` and the API spec.
-  All six handover errors confirmed against the code and fixed. **Beyond them: §2.4 GEO had never been
+- [x] T6.2 `3183a6f` — all the per-game sections (now `DESIGN.md` §10) reconciled, plus `AGENTS.md`, `TASKS.md` and the API spec.
+  All six handover errors confirmed against the code and fixed. **Beyond them: `DESIGN.md` §10.2 GEO had never been
   reconciled at all** — T4.4 predated the rule that a migration rewrites its own section, so the doc
   still described the pre-migration surface and never said GEO is a `<TakeoverCanvas>`, the game the
   Canvas was derived from. Marquee counts were wrong in both sections T5.2b wrote (eight marquees plus
-  RECREATE's masthead, not nine). Phase 5's clock-in-the-marquee was missing from §2.4/§2.5/§2.6/§2.11.
+  RECREATE's masthead, not nine). Phase 5's clock-in-the-marquee was missing from `DESIGN.md` §10.2/§10.3/§10.4/§10.9.
   **`AGENTS.md` §3.1 and §16 no longer contradict each other**, and §16 now states the old collision in
   place so nobody re-derives it. §8's component table rewritten as projected-vs-shipped: of four
   promised, one shipped, one became a slot, one was refused, one is at a single call site.
   **The DRAWING-brown question was ruled on, not logged**: `from-[#3a1d09] to-[#1a0c04]` is on seven of
-  the eight TV marquees and gold-bordered cards split 18 brown / 4 house tokens, so §2.5's stated
-  rationale was exactly backwards. §2.5 now states the direction — the brown goes, the seven follow
-  DRAWING — with three reasons, and §2.7 gained a matching bullet. **Written, not built**: the 18
+  the eight TV marquees and gold-bordered cards split 18 brown / 4 house tokens, so `DESIGN.md` §10.3's stated
+  rationale was exactly backwards. §10.3 now states the direction — the brown goes, the seven follow
+  DRAWING — with three reasons, and §10.7 gained a matching bullet. **Written, not built**: the 18
   literals are still in the tree and lint does not gate those paths. This also answers BACKLOG's
   deferred "do the arcade games share a surface language" question — they were copying JOUST's skin.
 - [x] T6.3 `ccef136` — `docs/minigame-authoring-guide.md` 263 → 519 lines, inside the existing numbered
-  structure (no restructure), deliberately NOT duplicating §2.0B: it states rules and points at the
+  structure (no restructure), deliberately NOT duplicating `DESIGN.md` §2.1.2: it states rules and points at the
   chapter, keeping only the numbers that change an author's decision. Adds layout choice, what the
   shell hands you and what you forward, the slot summary, the traps that actually caught people, how to
   measure canvas share, and when to share versus refuse. It declined to assert one anecdote from its

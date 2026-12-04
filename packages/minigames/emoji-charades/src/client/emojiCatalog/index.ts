@@ -1,5 +1,5 @@
 // The picker catalog is client-owned, not content-driven (spec §2). "Top" is
-// the landing tab per DESIGN.md §2.6: frequency-ranked for charades rather
+// the landing tab per DESIGN.md §10.4: frequency-ranked for charades rather
 // than unicode order, so the likely next tap is already on screen. The tabs are
 // a curated few hundred; search reaches every emoji (see emojiSearch).
 export type EmojiCatalogSection = {

@@ -353,7 +353,7 @@ Gate: `pnpm lint && pnpm typecheck && pnpm test`, plus `pnpm test:e2e:portal` fo
 7. **Docs, and Brad deploys.** Flip this file to Shipped with an as-built list, the README row,
    `DESIGN.md`, and delete the jump lab (its LAN half and its server namespace go with it).
 
-   **Done 2026-11-21.** The README row is `BORDEN`, shipped (teaser only), and `DESIGN.md` §2.16 is
+   **Done 2026-11-21.** The README row is `BORDEN`, shipped (teaser only), and `DESIGN.md` §10.12 is
    the surface language. Deleted: the LAN lab (`/dev/lab/rungun-yard`, `/dev/lab/rungun-pad`,
    `apps/client/src/components/RunGunLab`), its party-server relay namespace
    (`apps/server/src/socketServer/protoRunGunPad`), and the online lab with it (the

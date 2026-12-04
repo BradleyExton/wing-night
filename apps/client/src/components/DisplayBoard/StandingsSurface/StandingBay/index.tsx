@@ -18,7 +18,7 @@ type StandingBayProps = {
 };
 
 /**
- * One team's panel of the deck (DESIGN.md §2.2C): the team's colour down the
+ * One team's panel of the deck (DESIGN.md §2.2.2): the team's colour down the
  * joint, its emblem watermarked into the face, its rank label and name cut
  * into the panel, and its score at the right edge.
  */

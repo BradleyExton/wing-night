@@ -1,7 +1,7 @@
 // The goose's line work. Its colours are the palette's (`../palette.ts`); what is here is how the
 // lines are drawn, in the goose's own drawing units: an outline thin enough to leave a 12-unit
 // goose its shape, legs a touch heavier so the walk reads, and the far leg dimmed behind the near
-// one the way the cast hen's is (DESIGN.md §2.8).
+// one the way the cast hen's is (DESIGN.md §9.1).
 export const outline = "[stroke-width:0.4] [stroke-linejoin:round]";
 
 // The bill's edge is half the body's: the mandibles are slivers, and a full outline paints them out.

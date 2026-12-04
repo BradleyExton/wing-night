@@ -7,7 +7,7 @@ Before this work, teams were told apart by a colour and a name. This doc turns e
 full visual kit — typeface, wordmark treatment, emblem, ambient texture, entrance beat — so a metal
 team reads as metal from across the room, not merely as "the red one". Decisions below were settled
 up front (2026-09-18) from the audit in this session; implementation should not relitigate them
-without updating this doc. `DESIGN.md` §0.1 and §2.8 get amended in phase 6 to match.
+without updating this doc. `DESIGN.md` §0.1 and §9 get amended in phase 6 to match.
 
 ## Where teams appear today (the audit)
 
@@ -94,8 +94,8 @@ dresses its lane birds from a display-view genre string, and the theme reads the
 there is still one apparel table. The vocabulary is `hat`, `shades`, `medallion` — `lapels`
 became `medallion` in the 2026-09-19 audit and `collar` was deleted on 2026-09-21, when most
 genres stopped wearing props and started being SHAPED instead (`resolveTeamSilhouette`, and
-`DESIGN.md` §2.8's "Genre carriers"). A genre states itself once: it is shaped, or it moves, or
-it wears something, never two of the three. See `DESIGN.md` §2.8's apparel bullet for the
+`DESIGN.md` §9.4's "Genre carriers"). A genre states itself once: it is shaped, or it moves, or
+it wears something, never two of the three. See `DESIGN.md` §9.6's apparel bullet for the
 rules that redrawing turned up. `tintClassName` on the colour variant sets the `--tint` custom
 property every wordmark treatment and texture keys off, which is how a component stays free of
 inline styles.
@@ -199,7 +199,7 @@ All in `apps/client/src/components`, colocated tests, folder-with-index conventi
 | Surface | Change |
 |---|---|
 | TV standings columns | `TeamWordmark` for the name; `TeamEmblem` as a low-alpha watermark right-aligned in the column; colour as today |
-| TV MINIGAME_INTRO | `TeamAmbient` behind; crest-sized `TeamEmblem` in the eyebrow; `TeamWordmark` headline with the genre entrance beat; `TeamLineup` replaces the text roster line (no names under the birds, DESIGN.md §2.8) |
+| TV MINIGAME_INTRO | `TeamAmbient` behind; crest-sized `TeamEmblem` in the eyebrow; `TeamWordmark` headline with the genre entrance beat; `TeamLineup` replaces the text roster line (no names under the birds, DESIGN.md §9.1) |
 | TV TURN_RESULTS | `TeamWordmark` headline; ambient at half strength; dots row keeps colour |
 | TV FINAL_RESULTS | `TeamWordmark` in gold (gold stays the winner colour per §0.1: the `winner` prop keeps the face and drops the treatment); ambient of the winning genre; a tie stays heat text with no kit |
 | TV EATING meta, ROUND_RESULTS rows | glyph `TeamEmblem` before the name; name stays house type (below the floor) |
@@ -253,5 +253,5 @@ after each.
    `packages/minigames/core` carries a theme yet.
 6. **Authoring and docs.** **Open:** the wizard has no genre field. Wizard genre field and preview (closes the "Team genre and anthems are
    unreachable from the wizard" backlog item's genre half), `DESIGN.md` §0.1 exemption for genre
-   type, emblems and textures as content-not-chrome, §2.8 pointing here, and the standings/intro
+   type, emblems and textures as content-not-chrome, §9 pointing here, and the standings/intro
    sections updated.

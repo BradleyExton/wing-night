@@ -1,4 +1,4 @@
-// The TV's minigame marquee, "Neon Heat Line" (DESIGN.md §2.2D, ADR-0006):
+// The TV's minigame marquee, "Neon Heat Line" (DESIGN.md §2.2.4, ADR-0006):
 // no box, no border, no bulb ring. A small neon-tube kicker naming the show, the
 // team's name in white light under it, the turn's readout and the shell's clock
 // pill on the right, and under the whole row a glass track that the shell's

@@ -25,7 +25,7 @@ export const displaySongGuessSurfaceCopy = {
   verdictHitGlyph: "✓",
   verdictMissGlyph: "✗",
   revealArtist: (artist: string): string => `by ${artist}`,
-  // This song's points, never the running total (DESIGN.md §2.13).
+  // This song's points, never the running total (DESIGN.md §10.5).
   pointsValue: (points: number): string => `+${points}`,
   pointsCaption: (points: number): string => `${points === 1 ? "point" : "points"} this song`,
   noPoints: "No points this song",

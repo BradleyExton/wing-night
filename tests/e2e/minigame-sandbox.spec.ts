@@ -197,7 +197,7 @@ test("drawing sandbox syncs tablet strokes to the display and reveals on correct
   expect(socketRequests).toHaveLength(0);
 });
 
-// The TV's last ten seconds (DESIGN.md §5 MINIGAME_PLAY): the pill grows into
+// The TV's last ten seconds (DESIGN.md §5.3): the pill grows into
 // the biggest thing on the marquee, in bare seconds, and lands on time's up.
 // Driven here through the sandbox's rehearsal clock, because the sandbox's
 // own clock is paused at full and a real GEO turn is forty-five seconds away

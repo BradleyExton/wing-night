@@ -28,7 +28,7 @@ export const statusNote =
 // paint over the plate that is their sibling. Containing them here keeps the
 // game's interior exactly that — interior — and means nothing GEO draws ever
 // competes with the shell's chrome row or the corner dock again.
-// The chart's ground, `mapGround` (DESIGN.md §0.1, §2.4): what the inverted tiles are laid on, so
+// The chart's ground, `mapGround` (DESIGN.md §0.1, §10.2): what the inverted tiles are laid on, so
 // a tile still loading — or none at all, offline — shows the map's own dark rather than the stage's.
 const sceneMapGround = "bg-mapGround";
 
@@ -72,7 +72,7 @@ export const plateHint = "m-0 text-[0.82rem] leading-snug text-muted";
 // under the dock nor over the pin the team just placed — and constrains its
 // width so it cannot run under the corner. Neither the position nor the
 // `max-w-[calc(100%-6rem)]` this file used to hand-type is here any more.
-// Both beat-enders are the house one (DESIGN.md §2.0B, "Takeover controls"):
+// Both beat-enders are the house one (DESIGN.md §2.1.2, "Takeover controls"):
 // locking the pin in, then moving to the next photo once the room has seen it.
 export const submitButton = takeoverPrimary;
 

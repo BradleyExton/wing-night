@@ -22,7 +22,7 @@ import { Roadworks } from "./Roadworks/index.js";
 // It is filled down to the camera's own floor, which on the wall sits below the sim's box.
 //
 // Under the concrete the pavers wear Green Hill's checkerboard for a band: the one thing on the
-// street that says "16-bit Sonic" before anything moves (§2.11), laid in two fired reds with the
+// street that says "16-bit Sonic" before anything moves (DESIGN.md §10.9), laid in two fired reds with the
 // mortar between them. The squares stay square to the screen on a slope, the way the original's
 // do; only the band's edges follow the ground. The rows are laid from the band's top edge on the
 // flat, so level ground shows two whole rows. The sidewalk's slab joints are the same: square to

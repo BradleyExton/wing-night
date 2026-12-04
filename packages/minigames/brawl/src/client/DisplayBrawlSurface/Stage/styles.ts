@@ -2,7 +2,7 @@ import { readoutFigure, stageStatusLine } from "@wingnight/surface";
 
 export const stage = "relative flex h-full w-full flex-col gap-[clamp(0.6rem,1.1vh,1.1rem)]";
 
-// The marquee is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2D). Its readout carries
+// The marquee is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2.4). Its readout carries
 // the crew strip, then the turn's counts stacked beside it: the block, and the worth banked over
 // what the street holds, in gold.
 export const counts = "flex flex-col items-end gap-[0.35em] whitespace-nowrap";
@@ -14,7 +14,7 @@ export const tallyLabel = "font-sans text-[0.36em] font-extrabold uppercase trac
 // The turn to beat, dimmer than the team's own gold because it is the target, not the score.
 export const best = "text-text/60";
 
-// No frame and no bars: the wall's camera fills the arena edge to edge (§2.11, Dunlop Dash's
+// No frame and no bars: the wall's camera fills the arena edge to edge (DESIGN.md §10.9, Dunlop Dash's
 // rule), so the street runs the whole width of the TV and the only edge is the arena's own
 // rounded corner.
 export const arenaArea = "relative flex min-h-0 flex-1 overflow-hidden rounded-2xl bg-bg";

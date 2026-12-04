@@ -1,11 +1,11 @@
-// Question Card (DESIGN.md §2.12): the marquee row the rest of the show wears,
+// Question Card (DESIGN.md §10.1): the marquee row the rest of the show wears,
 // and under it one question at the largest size the TV can carry.
 export const stage =
   "flex h-full w-full flex-col gap-[clamp(0.7rem,1.2vh,1.2rem)]";
 
-// The marquee is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2D).
+// The marquee is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2.4).
 
-// The marquee sets the readout's type (DESIGN.md §2.2D); a spent turn only
+// The marquee sets the readout's type (DESIGN.md §2.2.4); a spent turn only
 // lights it `primary`, the one thing the room has to notice.
 export const marqueeCounterComplete = "text-primary";
 

@@ -139,7 +139,7 @@ const scaleAboutRoll = (share: number): string =>
   `translate(0 ${BOARD_ROLL_Y}) scale(1 ${share}) translate(0 ${-BOARD_ROLL_Y})`;
 
 /**
- * The runner's board (DESIGN.md §2.11): a deck with a kicktail and a nose, black grip on top,
+ * The runner's board (DESIGN.md §10.9): a deck with a kicktail and a nose, black grip on top,
  * maple at the edge, a truck and a wheel under each foot — and underneath, in the team's own
  * colour (`currentColor`, from the group that places it), the graphic the kickflip shows off.
  * A side-on flip is drawn as the two things a side view can see of a board turning over: its

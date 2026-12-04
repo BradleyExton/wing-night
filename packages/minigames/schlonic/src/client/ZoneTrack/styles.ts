@@ -19,7 +19,7 @@ const at = "left-[var(--schlonic-track-at,0%)]";
 
 export const pit = `absolute ${at} top-1/2 h-[0.5rem] w-[var(--schlonic-track-width,2%)] -translate-y-1/2 bg-bg`;
 
-// The two marks on the line, in the scene's own materials (DESIGN.md §2.11): one of the crowd
+// The two marks on the line, in the scene's own materials (DESIGN.md §10.9): one of the crowd
 // is a dark dot — the crow's black, whoever it is, because the strip says WHERE, not who — and
 // a kicker is a plywood wedge. Scene art, not chrome.
 const mark = `absolute ${at} top-1/2 -translate-x-1/2 -translate-y-1/2`;
@@ -30,7 +30,7 @@ export const kicker = `${mark} h-[0.7rem] w-[0.9rem] rounded-sm bg-[#e3b774] sha
 
 // A grind rail: a thin steel bar raised over the line for the rail's whole length, in the rail's
 // own steel and edge — kit to aim for, so it stands off the line rather than sitting on it as a
-// hazard does. Scene art, not chrome (DESIGN.md §2.11).
+// hazard does. Scene art, not chrome (DESIGN.md §10.9).
 const sceneRailSteel = "bg-[#aab5bf] shadow-[0_0_0_0.08rem_#1f262c]";
 
 export const grindRail = `absolute ${at} top-[12%] h-[0.22rem] w-[var(--schlonic-track-width,4%)] rounded-full ${sceneRailSteel}`;

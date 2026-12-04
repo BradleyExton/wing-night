@@ -70,7 +70,7 @@ the authoring guide's §2 file checklist in Streets of Barrie's order.
    `DisplayMountSurface` (the whole pile, the marquee), sharing one `MountScene` and its
    `camera/`. Copy in `copy.ts`, styles in `styles.ts`. Look in `apps/client/public/mockups/`
    first; there is no Mount mockup, so the surfaces follow the shipped Canvas games and
-   `DESIGN.md`. `DESIGN.md` §2.15 paragraph in the same change. Judge the host at 1280×800 only.
+   `DESIGN.md`. `DESIGN.md` §10.10 paragraph in the same change. Judge the host at 1280×800 only.
    Gate plus e2e.
 7. **E2E.** `tests/e2e/mount-sandbox.spec.ts` against `/dev/minigame/mount` (§0.9). Gate plus
    e2e.
@@ -828,7 +828,7 @@ Steps 1 to 8 are done; this list is where the build moved off §0.1 to §0.10, a
 - The goose-bot hook is a dev-only `MinigameDevAction` (additive, in `packages/minigames/core`):
   a sandbox button, `[data-sandbox-dev-action="mount-goose-bot"]`, that dispatches the recorded
   samples through the sandbox's own reducer. A test proves the production host never renders it.
-- `DESIGN.md` §2.15 describes both surfaces.
+- `DESIGN.md` §10.10 describes both surfaces.
 
 **E2E (`tests/e2e/mount-sandbox.spec.ts`, 8 tests).**
 - The wall's camera is already taller than the tablet's on the bare goose (a 220 minimum fit

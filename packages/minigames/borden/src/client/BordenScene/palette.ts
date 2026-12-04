@@ -1,4 +1,4 @@
-// The base at night (DESIGN.md §2.11's licence for scene art, on the house tokens). Every value is a
+// The base at night (DESIGN.md §10.9's licence for scene art, on the house tokens). Every value is a
 // custom property the scene's root sets from the theme (`styles.ts`), because the drawings take
 // their colours as presentation attributes and a class cannot reach one. The hens are their team's
 // colour and the geese are Barrie's goose, each painted by its own table.

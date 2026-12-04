@@ -74,7 +74,7 @@ export const revealPrompt = "m-0 text-xl italic leading-snug text-text";
 // get has already been shortened for the corner.
 export const verdictRow = "grid gap-3 sm:grid-cols-[2fr_1fr]";
 
-// The house beat-ender and secondary (DESIGN.md §2.0B, "Takeover controls"),
+// The house beat-ender and secondary (DESIGN.md §2.1.2, "Takeover controls"),
 // at the row's height and width.
 const beatButtonSize = "h-[clamp(56px,9vh,76px)] w-full";
 

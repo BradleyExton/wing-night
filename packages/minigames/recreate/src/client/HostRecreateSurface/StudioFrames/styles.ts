@@ -1,6 +1,6 @@
 import { takeoverLabel } from "@wingnight/surface";
 
-// Frames are matte and dark (DESIGN.md §2.10): the art is the party's own
+// Frames are matte and dark (DESIGN.md §10.6): the art is the party's own
 // photos, so the frame stays out of their way and a photo that does not fill
 // its mat is matted, never letterboxed.
 

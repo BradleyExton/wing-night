@@ -83,7 +83,7 @@ export const statusNote =
 // The foot row (§4, `actions`). A bare row, not the panel this toolbar used to
 // sit in: the panel's border and padding were 18px of height, and 18px of
 // height is 29px of board width on a surface that letterboxes against height.
-// The row's own height is now exactly the 44px touch target (DESIGN.md §2.0A).
+// The row's own height is now exactly the 44px touch target (DESIGN.md §2.1.1).
 export const actions = "flex items-center gap-[clamp(0.35rem,0.9vw,0.7rem)]";
 
 export const toolGroup = "flex items-center gap-2";
@@ -92,7 +92,7 @@ export const toolButton = takeoverSecondary;
 
 export const verdictGroup = "ml-auto flex items-center gap-2";
 
-// The house verdict (DESIGN.md §2.0B, "Takeover controls") at its 44px floor:
+// The house verdict (DESIGN.md §2.1.2, "Takeover controls") at its 44px floor:
 // on a surface that letterboxes against height, the row stays the touch target
 // and not a pixel more. CORRECT is rendered first (§4, owner decision P7).
 export {

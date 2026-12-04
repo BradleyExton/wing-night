@@ -226,7 +226,7 @@ export const resolveTeamTheme = (
  * The font files a roster will draw with, deduplicated, for `DisplayBoard` to
  * preload — a face that arrives after the headline is painted flashes the TV.
  */
-// The TV marquee's two chrome faces (DESIGN.md §2.2D): the neon kicker is
+// The TV marquee's two chrome faces (DESIGN.md §2.2.4): the neon kicker is
 // Monoton and the team name is Anton on every game, whatever the roster's own
 // genres are, so the TV preloads them whether or not a disco or rock team is
 // playing. Taken from the kits rather than retyped so the path can only ever

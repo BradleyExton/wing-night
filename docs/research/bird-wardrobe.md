@@ -444,7 +444,7 @@ shirt.
 
 ### 2.5 The picker on a phone
 
-The phone is 390 wide (DESIGN §2.2I, the Hearth language of `mockups/guest-portal`).
+The phone is 390 wide (DESIGN §2.3.2, the Hearth language of `mockups/guest-portal`).
 
 **On `/me`: a *Your bird* card**, third under *Your head* and *Your team*. It holds:
 - the dressed bird, small, on its stage;
@@ -627,7 +627,7 @@ also runs the pinned-port `pnpm test:e2e`, and a portal change runs `pnpm test:e
 - `PUT /api/me/outfit`, the export carrying `outfits`, the *Your bird* card, `/me/wardrobe` (stage,
   TV-size pill, Looks and dice, tabs, crop tiles, styles), `outfit` on `PortalTeamMember` for the
   team strip.
-- DESIGN §2.2I and SPEC updated. The plan's milestone 4 e2e: pick a team, dress, reload, still
+- DESIGN §2.3.2 and SPEC updated. The plan's milestone 4 e2e: pick a team, dress, reload, still
   dressed, switch team and back, still dressed.
 - *Exit:* deployed to wingnight.tv; a real `pack:pull --dry-run` shows outfits arriving.
 

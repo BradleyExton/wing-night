@@ -88,7 +88,7 @@ const VerdictChip = ({ field, isHit }: { field: string; isHit: boolean }): JSX.E
 );
 
 // The reveal-and-react beat: the answer and the ruling on it, on the house
-// `<ResultPlaque>` (DESIGN.md §2.2E) — a clean sweep is a hit, a blank is a
+// `<ResultPlaque>` (DESIGN.md §2.2.5) — a clean sweep is a hit, a blank is a
 // miss, a split ruling is neither — with each half's chip under its rule and
 // the points this song earned. `isHeld` marks the render where the server has
 // already moved on and the TV is finishing the window (`useHeldSongReveal`) —

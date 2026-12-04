@@ -3,7 +3,7 @@
 // carried it byte-identical, and this is that card.
 //
 // It is not byte-identical any more, and could not be. The three copies were
-// written in JOUST's dusk-desert hexes (DESIGN.md §2.7): `#3a200d` is the
+// written in JOUST's arena-frame hexes (DESIGN.md §10.7): `#3a200d` is the
 // arena frame's own border and `#1a0e05` → `#0a0604` its result plaque. A
 // styles.ts under `packages/surface/src` is a house component's styles.ts,
 // where a raw hex and a raw Tailwind palette name are both lint errors — so
@@ -33,7 +33,7 @@ export const row =
   "flex items-center justify-between gap-4 border-b border-text/5 py-1.5 text-sm text-text last:border-b-0";
 
 // The turn's team, lit. `gold` is the marquee accent the arcade surfaces share
-// (DESIGN.md §2.7), scoped to framing rather than to a winner.
+// (DESIGN.md §10.7), scoped to framing rather than to a winner.
 export const rowActive = "text-gold";
 
 export const points = "font-score tabular-nums text-sm text-gold";

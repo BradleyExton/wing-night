@@ -49,7 +49,7 @@ type RiderProps = {
 };
 
 /**
- * The player's own hen on a skateboard (DESIGN.md §2.11): the cast figure in its `ride` pose and
+ * The player's own hen on a skateboard (DESIGN.md §10.9): the cast figure in its `ride` pose and
  * the board under its feet, each in a group of its own so the board can flip under the hen and
  * leave it behind in a bail, and the grind's sparks over both. The board comes first, so the
  * hen's soles stand on the deck rather than under it. Placed every frame through the refs by

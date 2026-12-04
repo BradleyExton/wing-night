@@ -30,7 +30,7 @@ const resolveHolderName = (view: MountMinigameDisplayView): string => {
     : (view.figures[playerId]?.name ?? displayMountSurfaceCopy.unknownHolder);
 };
 
-// The team's result once it is through: the house `<ResultPlaque>` (DESIGN.md §2.2E), silent,
+// The team's result once it is through: the house `<ResultPlaque>` (DESIGN.md §2.2.5), silent,
 // because the last climb's beat has just rung. Standings are the results screens' job.
 const FinishPlaque = ({ view }: { view: MountMinigameDisplayView }): JSX.Element => {
   const mounted = view.climbs.filter((climb) => climb.result?.outcome === "mounted").length;

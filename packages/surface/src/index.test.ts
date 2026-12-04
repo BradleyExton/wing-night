@@ -35,7 +35,7 @@ test("does export the TV marquee as a component and no marquee tokens beside it"
   assert.deepEqual(marqueeTokens, []);
 });
 
-// DESIGN.md §2.0B, "Takeover controls": one beat-ender, one secondary and one
+// DESIGN.md §2.1.2, "Takeover controls": one beat-ender, one secondary and one
 // verdict pair for all nine games. They are class strings that carry skin,
 // focus and disabled state; a game adds size and nothing else.
 test("does export the takeover control tokens with one focus ring and one disabled look", () => {

@@ -118,7 +118,7 @@ export const jiveDancing =
   "relative block h-full origin-bottom will-change-transform motion-safe:[animation:cast-jive_var(--cast-jive-ms,820ms)_ease-in-out_var(--cast-jive-delay,0ms)_infinite]";
 
 // The pool of shade under a bird, the same depth cue JOUST draws on the sand
-// (DESIGN.md §2.7): without it the floor is a strip of stickers pasted on the
+// (DESIGN.md §10.7): without it the floor is a strip of stickers pasted on the
 // flame, and with it the row is standing on the deck. It hangs in the bird's
 // ground, outside the jive layer, so a hop lifts the bird off a shadow that
 // stays put.

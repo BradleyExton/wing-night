@@ -14,7 +14,7 @@ import { briefingCard, railCounterOverlay, takeoverLabel, takeoverSecondary } fr
 // round's totals come out only while a run's ending is being shown and once the
 // team is through, because the bottom-right corner is where the zone's ground
 // band scrolls in and a card there hid the next hazard until it was under the
-// hen (DESIGN.md §2.11).
+// hen (DESIGN.md §10.9).
 
 // Intro phase renders inside the host's own control deck, where a full-bleed
 // zone would be nonsense — it gets the plain briefing instead. Not a takeover:
@@ -38,7 +38,7 @@ export const counter = chip;
 
 export const counterName = "text-text";
 
-// Wings are the score and the health bar at once (DESIGN.md §2.11), so this is
+// Wings are the score and the health bar at once (DESIGN.md §10.9), so this is
 // the one chip in the chrome that is gold and mono rather than a grey count.
 // The big number is what the bird is holding right now, written by the paint
 // loop; the smaller pair beside it is what the team has already put on the
@@ -66,7 +66,7 @@ export const waitingNote =
 // corner dock — neither the position nor the max-width is typed here. Glass,
 // because they sit over the street rather than in a panel, and `shrink-0`
 // so the hint beside them wraps rather than squeezing a 44px target
-// (DESIGN.md §2.0A).
+// (DESIGN.md §2.1.1).
 export const secondaryButton = `${takeoverSecondary} h-12`;
 
 export const hint = "rounded-xl bg-bg/70 px-3 py-2 text-[0.82rem] italic text-text/75 backdrop-blur";

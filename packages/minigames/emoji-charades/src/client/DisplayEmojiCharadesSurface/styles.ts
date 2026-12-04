@@ -1,6 +1,6 @@
 import { stageStatusLine } from "@wingnight/surface";
 
-// TV surface per DESIGN.md §2.6 ("Stage"): the shared marquee (§2.2D) over
+// TV surface per DESIGN.md §10.4 ("Stage"): the shared marquee (§2.2.4) over
 // the clue stage — the last six emoji, big, with no board behind them — sized
 // into whatever height the marquee and the status line leave.
 export const container =

@@ -154,7 +154,7 @@ one window until it is down, then GO ▶. Three ways to put a building on that:
 **Recommendation: B.** A room is a window the camera is already locked to. Walls are backdrop: a
 door frame on the far wall and a change of floor at the seam (carpet, tile, concrete). Nothing
 collides and nothing is drawn in front of a figure, the rule the street's hazards already follow
-(DESIGN.md §2.14).
+(DESIGN.md §10.11).
 
 ```
  window 0              window 1              window 2               exit run
@@ -398,7 +398,7 @@ Then, if it is fun, in this order, each step ending with the gate green:
 | 2. Runtime | `packages/minigames/brawl/src/runtime` | Rules gain the sleeper; the finale is dealt per team; totals include the wallet; views carry the finale and the sleeper's figure; per-hen stats gain carried and dropped. The reducer, the pulse and the phones' road do not change | Small |
 | 3. Scene | `client/CrewScene` | The interior: four windows of backdrop in the night palette, the hazard, the cab. The sleeper, and the carry arrangement. Staff costumes over the goon drawings, the dancers. Three endings (the cab, tucked in, the bins) and a bill leaving | Large: this is most of the work, and all of it is drawing |
 | 4. Surfaces and sound | `DisplayBrawlSurface`, `HostBrawlSurface`, `PadBrawlSurface`, `audio` | The clock slot as the wallet; the carrier marked on her chip; the finale's verb line; the ready plate naming the sleeper; two awards (carried him furthest, dropped him most). The pad gains at most a line of text. A till, a snore, a cab door | Medium |
-| 5. E2E and docs | `tests/e2e`, the spec, `DESIGN.md` §2.14 | One extraction in the sandbox; the crew spec gains the finale; the surface language gains the room | Small |
+| 5. E2E and docs | `tests/e2e`, the spec, `DESIGN.md` §10.11 | One extraction in the sandbox; the crew spec gains the finale; the surface language gains the room | Small |
 
 Not needed: any change to the server, the socket contract, `crewTurn`, the phone shell or the
 host's controls.
@@ -527,6 +527,6 @@ Mine, for a spec:
 - [docs/research/brawl-depth-and-strategy.md](../../research/brawl-depth-and-strategy.md): the
   roster's roles (E.3), "do not add a third verb", "do not make mashing fatal". It has nothing on
   escort or rescue objectives.
-- `DESIGN.md` §2.14 (the band, hazards as street, never draw over a figure), §2.2D (the marquee's
+- `DESIGN.md` §10.11 (the band, hazards as street, never draw over a figure), §2.2.4 (the marquee's
   clock slot).
 - The sale listing for the building, read 2026-11-17 for its size, lot and cross street.

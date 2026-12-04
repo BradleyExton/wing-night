@@ -59,7 +59,7 @@ worktree needs `pnpm install` under fnm Node 25 first.
    add `sear-display/` and `sear-host/` first (this repo styles from prototypes, never the
    other way round), using the EATING timer as the typographic reference (`DESIGN.md` §4,
    §5). Then `src/client/HostSearSurface/` and `src/client/DisplaySearSurface/` per §0.7,
-   and add a `DESIGN.md` §2.6 "SEAR surface language" paragraph in the same change so the
+   and add a SEAR section to `DESIGN.md` §10 in the same change so the
    surfaces are part of the visual system. `src/dev/index.ts` = `createDevManifest({ rules,
    content: null })`.
 6. **E2E.** `tests/e2e/sear-sandbox.spec.ts` against `/dev/minigame/sear` under
@@ -208,7 +208,7 @@ fields; `isRules` rejects each guard violation and accepts the defaults.
 
 ### 0.7 Surfaces
 
-**Host (`HostSearSurface`).** Takeover per `DESIGN.md` §2.0A. Three states, one big control
+**Host (`HostSearSurface`).** Takeover per `DESIGN.md` §2.1.1. Three states, one big control
 each: START (waiting), STOP (running — the button is effectively the whole canvas; no running
 number anywhere on the tablet), and the reveal card with no NEXT button (the next player just
 taps START). Shot tally chips along the top; a completed chip is tappable and opens the band
@@ -364,7 +364,7 @@ Take the position: **this game must not reward reaction speed.**
 
 The TV's job is to make the room complicit. Spectators can see what the player can't, and the design leans on that the whole way through.
 
-- **Waiting:** target in huge tabular numerals — **STOP AT 7.00** — with the shot tally strip beneath it (four slots, filled as they go: `PERFECT · 7.31 CLOSE · — · —`). Active team name per `DESIGN.md` §2.3.
+- **Waiting:** target in huge tabular numerals — **STOP AT 7.00** — with the shot tally strip beneath it (four slots, filled as they go: `PERFECT · 7.31 CLOSE · — · —`). Active team name per `DESIGN.md` §2.
 - **Running, visible (0–3 s):** the clock counts up in `primary` orange at timer scale (`text-7xl`+, tabular numerals, the EATING timer's typography). The grill lid on screen is open. The room's eyes lock on.
 - **Running, hidden (3 s → stop):** the lid drops. The number is replaced by a static `?` mark; the target stays up; a slow `heat` pulse breathes behind the grill. This is the beat the crowd fills with noise. No number leaks anywhere — including the host tablet.
 - **Reveal:** smash cut. Actual time at hero scale, signed error under it (**OVER +0.31**), band label. PERFECT is the one case allowed `gold` — it's a celebration moment by any reading of `DESIGN.md` §0.1. BURNT gets `heat`. The tally strip slot fills. Hold ~2 s, then back to Waiting for the next shot.

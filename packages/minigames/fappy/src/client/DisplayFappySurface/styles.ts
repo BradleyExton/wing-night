@@ -3,7 +3,7 @@ import { stageStatusLine } from "@wingnight/surface";
 export const stage =
   "flex h-full w-full flex-col gap-[clamp(0.6rem,1.1vh,1.1rem)]";
 
-// Scene art, licensed by DESIGN.md §2.9: the corridor's night sky. Not chrome, so no token.
+// Scene art, licensed by DESIGN.md §10.8: the corridor's night sky. Not chrome, so no token.
 const sceneNight = "bg-[#160c2a]";
 
 export const arenaArea = `relative flex min-h-0 flex-1 overflow-hidden rounded-2xl border-2 border-ember/20 ${sceneNight} shadow-[inset_0_0_40px_theme(colors.shade/55%)]`;
@@ -30,7 +30,7 @@ export const handoffLine =
 export const handoffThen =
   "mt-1 text-[clamp(0.75rem,1.1vw,1.2rem)] font-semibold uppercase tracking-[0.22em] text-mutedWarm";
 
-// Where the relay's `<ResultPlaque>` (DESIGN.md §2.2E) hangs: over the top of
+// Where the relay's `<ResultPlaque>` (DESIGN.md §2.2.5) hangs: over the top of
 // the corridor, clear of the finish roof.
 export const resultOverlay =
   "pointer-events-none absolute inset-x-0 top-[6%] z-20 flex justify-center px-[8%]";

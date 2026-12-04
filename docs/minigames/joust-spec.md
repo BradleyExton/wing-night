@@ -28,7 +28,7 @@ thing is in the air. Pull-back won on the platform's own constraints:
 The floppy body is the joke and the physics reason at once: a rigid projectile is just a bird.
 
 The single generic champ it originally aimed at was the weak half. The target is now the room:
-one chicken per player, wearing that player's own generated head (§2.8), racked up like bowling
+one chicken per player, wearing that player's own generated head (`DESIGN.md` §9.3), racked up like bowling
 pins. A shot that takes four people out at once is the loudest thing in the night, and the
 shooting team's own birds stand behind the slingshot so the TV never has to caption whose turn
 it is.
@@ -188,7 +188,12 @@ it is.
   the FAPPY handoff-beat pattern; `prefers-reduced-motion` teleports), wearing the cast's `walk`
   pose on the move and `still` parked. With the band drawn past `PULL_GUIDE_THRESHOLD` the parked
   shooter's wing is drawn on its own layer aimed at the shooter's tail and the bird leans back
-  with the pull. None of it is state: the scene derives it from `teammates`,
+  with the pull, up to fifteen degrees at full draw. The line stands two ranks deep: seventeen
+  units of sand behind the post is room for three birds shoulder to shoulder, and a five-player
+  team in one rank was a pile of heads nobody could read a turn order off, so every second spot
+  steps back a rank (`data-joust-bench-rank`). The line has one spot per teammate and fills
+  from the far end in the order they finished, so the one gap is always the spot the shooter
+  stepped up from. None of it is state: the scene derives it from `teammates`,
   `activeShooterPlayerId`, `shotIndex` and `shotsPerTurn`, and the harness reads
   `data-joust-bench-slot` / `data-joust-walking` / `data-joust-facing` rather than transforms.
 - **A kind is a profile, and the body count never changes.** `JoustShooterProfile`
@@ -646,8 +651,11 @@ faster shot without it just bounces harder.
   as a pile and may or may not be what the room wants.
 - **Rigid crates** — boxes that rotate, stack and crush — are still out: the engine is capsules
   and segments. Legs-as-pins is what "destructible" means here.
-- **Trail.** CONTRAPTION's lab found a flight trail makes a miss legible. Not built; the impact
-  burst and the plaque carry the result for now.
+- **Trail.** CONTRAPTION's lab found a flight trail makes a miss legible. Built: while a shot
+  replays the head leaves a fading ghost trail of its last eight frames (`JOUST_TRAIL_FRAMES`
+  in `client/resolveJoustScene`), and it collapses once the shooter stops. The replay itself
+  draws between the track's 24 Hz keyframes (`useShotReplay` is fractional), so the flight
+  moves on every screen frame.
 - **The felled.** A player knocked over on shot one is drawn lying on their own spot, dimmed, for
   the rest of the turn. Whether the room would rather see them pile up somewhere is a playtest
   question.

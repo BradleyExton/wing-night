@@ -1,8 +1,8 @@
-// Scene materials for the "Centennial Beach at Dusk" lane (DESIGN.md §2.7): the same Kempenfelt
-// Bay shore SCHLONIC runs along on a summer morning (§2.11), seen from Centennial Beach as the
+// Scene materials for the "Centennial Beach at Dusk" lane (DESIGN.md §10.7): the same Kempenfelt
+// Bay shore SCHLONIC runs along on a summer morning (§10.9), seen from Centennial Beach as the
 // sun goes down over the head of the bay. These are drawing content — the water, the beach, the
 // props, the shot — not UI chrome, and are exempt from the two-accent budget the way the drawing
-// inks are. The birds standing in the lane are NOT here: they are cast members (§2.8) and wear
+// inks are. The birds standing in the lane are NOT here: they are cast members (§9) and wear
 // their own team's theme colour.
 export const joustPalette = {
   skyTop: "#160c2a",
@@ -49,13 +49,13 @@ export const joustPalette = {
   propHull: "#b83d2f",
   propDark: "#2b1a12",
   propTyre: "#1e1410",
-  // The scaffolding the rack stands on, skinned by height (§2.7): a low shelf is a dock in
+  // The scaffolding the rack stands on, skinned by height (DESIGN.md §10.7): a low shelf is a dock in
   // weathered timber, a high one a lifeguard tower in white with a red rail.
   dock: "#8a6a45",
   dockDark: "#4f3a22",
   lifeguard: "#efe6d3",
   lifeguardRail: "#c8433a",
-  // The landmarks a shelf can be BUILT as (§2.7) — the Queen's balcony, Souldiers' roof, a condo
+  // The landmarks a shelf can be BUILT as (DESIGN.md §10.7) — the Queen's balcony, Souldiers' roof, a condo
   // balcony — in dusk paint: the morning's brick, buff and cream (SCHLONIC's palette) darkened
   // and warmed by the sunset off the bay, and their windows holding the same glow as downtown's
   // (`glass`). Every one is kept lower-contrast than the eight team colours on purpose: a bird on

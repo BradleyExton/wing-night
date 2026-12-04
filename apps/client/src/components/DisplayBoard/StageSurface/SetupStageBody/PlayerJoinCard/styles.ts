@@ -1,5 +1,5 @@
 // The phones' way in, where the "Waiting for teams" pill sits (DESIGN.md
-// §2.2B): the top-left corner, in the same warm glass and the same reveal, so
+// §2.2.1): the top-left corner, in the same warm glass and the same reveal, so
 // the top line still reads as one with the now-playing pill across the screen.
 // It is a card rather than a pill because a QR has to be big enough to read
 // from the couch — the symbol about 220px at 1080p, 16cm on a 65" panel — and

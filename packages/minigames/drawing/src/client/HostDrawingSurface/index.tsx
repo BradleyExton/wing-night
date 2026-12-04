@@ -11,7 +11,7 @@ import { hostDrawingSurfaceCopy } from "./copy.js";
 import * as styles from "./styles.js";
 
 // Glowing "palette light" inks from the easel mockups; chalk plus existing
-// theme tokens (see DESIGN.md §2.5). Inks are drawing content, not UI accents.
+// theme tokens (see DESIGN.md §10.3). Inks are drawing content, not UI accents.
 // Each swatch's glow is genuinely per-instance colour, so it rides a `--ink-color`
 // custom property (styles.ts) rather than an inline style prop — the same
 // enumerated-class pattern the cast package uses for its per-instance timings

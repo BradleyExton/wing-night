@@ -1,4 +1,4 @@
-// The deck (DESIGN.md §2.2C). The band's own background is what shows through
+// The deck (DESIGN.md §2.2.2). The band's own background is what shows through
 // the 1px grid gaps, so it IS the panel joints: a bright warm seam at the lip
 // falling to black at the foot, against the dark inset edge each bay draws on
 // itself. Light line between two dark ones reads as a routed groove, which is

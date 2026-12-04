@@ -18,7 +18,7 @@ the dependency. The design system was unreachable from the packages that draw mo
 so the second rule was advice nobody could take.
 
 Nine minigame packages each invented an anatomy for `MINIGAME_PLAY` instead — one "surface language"
-apiece, `DESIGN.md` §2.4 to §2.11. Measured at the party's real tablet size (1280x800) before this
+apiece, the per-game sections now in `DESIGN.md` §10. Measured at the party's real tablet size (1280x800) before this
 work:
 
 1. Canvas share ran 33% to 90%, median ~59%. GEO proved the shell permits 90%; nothing structural
@@ -63,7 +63,7 @@ package rather than a client component "so a minigame package can draw a player'
    describe the day this ADR was written.*
 
 The anatomy itself — the slot maps, the corner arithmetic, the z-index bands — is specified in
-`DESIGN.md` §2.0B and, with the full derivations, in `docs/takeover-layout-api.md`. This ADR records
+`DESIGN.md` §2.1.2 and, with the full derivations, in `docs/takeover-layout-api.md`. This ADR records
 the decision and the rules that constrain the next change to it.
 
 ## Guardrails
@@ -161,8 +161,8 @@ decision, not the residue of it.
    cells a row. Collapsing them needs `items` + `renderItem` + `isActive` + `padTo` + `tone` — the
    configuration object guardrail 2 forbids.
 2. **The arena frame.** Two call sites with identical semantics plus one coincidence. The two
-   utilities that are a real design decision are §2.7's marquee frame, which JOUST and FAPPY share
-   by descent and which SCHLONIC deliberately does not — §2.11 says its zone looks like nothing else
+   utilities that are a real design decision are `DESIGN.md` §10.7's marquee frame, which JOUST and FAPPY share
+   by descent and which SCHLONIC deliberately does not — `DESIGN.md` §10.9 says its zone looks like nothing else
    in the show on purpose.
 3. **The merged timer chip.** A container and a presenter that happen to draw similar pills. Merging
    would push a 4 Hz tick back into the component that exists to isolate it, and the drift the merge
@@ -177,6 +177,56 @@ decision, not the residue of it.
 
 **The rule: share the thing that would drift dangerously, refuse the thing that merely looks alike.**
 `RunningTotals` is the positive case and it earned its place immediately.
+
+## Addendum (2026-09-24): The Cohesion Pass
+
+The day after this ADR, one pass took the same rule — one of each, as tokens or a component in
+`packages/surface` — to everything the nine games still drew their own way. `DESIGN.md` states
+the rules that came out of it; this is what they replaced, kept here so the doc can stay the
+system rather than the log (moved out of `DESIGN.md` on 2026-12-03).
+
+1. **Takeover controls** (`DESIGN.md` §2.1.2). Nine games had grown four beat-ending recipes
+   (solid primary, tinted primary, a gold 3D arcade gradient, a green gradient), about eight
+   secondaries and five verdict styles, three disabled opacities and focus rings on two games of
+   nine. They became `takeoverPrimary`, `takeoverSecondary` and the two `verdictButton*` tokens.
+   The gold arcade button was refused because it spent `gold`, the winner's colour, on a
+   button. RECREATE's ingredient ticks were refused as verdicts: they are a checklist.
+2. **Takeover labels.** Twenty-eight hand-rolled small-caps variants went onto `takeoverLabel`
+   (EMOJI's were 0.55rem, under the 0.7rem floor). TRIVIA and RECREATE had their rail counters
+   in caps; `railCounter` is sentence case.
+3. **Gold** (`DESIGN.md` §0.1). It came off the TV's lock-in and tap-to-play overlays (now
+   `primary`), the override confirmation (now `danger`), the turn-order lock label, the host
+   briefing card's frame (one `briefingCard` token for five games, no frame colour at all),
+   EMOJI's subject card, SONG_GUESS's answer card, DRAWING's prompt pill, the selected tab,
+   loadout kind and ink, and every secondary button's hover. A decorative `heat` glow behind
+   the TV briefing became `ember`. The shell's warm-glow `rgba()` family (DeckChrome,
+   StandingsSurface, SetupStageBody, NowPlayingSurface) was named `glow` / `glowHot`. The JOUST
+   brown that had spread into five games' plaques and buttons went to `ember/20` and
+   `surface` → `bg`.
+4. **The result plaque** (`DESIGN.md` §2.2.5) replaced six treatments: a gold cabinet plaque
+   JOUST and FAPPY carried byte for byte, a drifted copy of it in SCHLONIC (serif italic title,
+   white points), two verdict plaques (DRAWING's on tokens, EMOJI's on its own hexes and its own
+   220ms entrance), SONG_GUESS's hit/miss chips, RECREATE's rotated rubber stamp (the treatment
+   GEO's own reveal had already refused) and GEO's stat tiles. Points were sans in three games
+   and mono in four.
+5. **The marquee's readout** (`DESIGN.md` §2.2.4). `pending` read "+0 PENDING" on two games and
+   a bare "+0" on two more; the readout was `muted` on three games, `mutedWarmDim` on three and
+   its own size on RECREATE, which hung a subtitle there. The status line under the stage had
+   four styles. The mini-rail carried the sauce and the game on the briefing alone, and its team
+   pill was `primary` for every team.
+6. **Type, radius and motion** (`DESIGN.md` §3.3, §4, §8). `font-mono` and `font-serif` were
+   never bundled and fell back to whatever the system had — SF Mono's slashed zero in the eating
+   clock and every deck score, New York on the Mac and Noto Serif on the tablet. Arbitrary radii
+   (`[1.75rem]`, `[1.25rem]`, `[1.1rem]`) had grown in a few games. Eating, round results and
+   the minigame takeover cut hard while the other stages chose 500, 600 or 700ms; the host's
+   timers blinked their opacity instead of throbbing; FAPPY and SCHLONIC each carried a
+   byte-identical copy of the scene beats; and a separate `animation-delay` beside `animate-*`
+   had DRAWING's four sparks pulsing in lockstep.
+
+Earlier the same week, for the same reason a game is never dressed as something else
+(`DESIGN.md` §10): GEO's "Field Journal" costume was retired on 2026-09-21, EMOJI_CHARADES'
+fixed 6×5 "Clue Board" wall gave way to the six-emoji Stage on 2026-09-28, and SCHLONIC's street
+was furnished with the cast's schlongs from 2026-09-19 until 2026-09-29.
 
 ## Still Open
 
@@ -218,7 +268,7 @@ Tracked in `docs/host-surface-consolidation-plan.md`, one task per commit:
    exercised before three games bet on it.
 4. Phase 5 — the display surfaces: one urgency threshold, the marquee tokens and their missing
    bulbs, the TV clock laid out rather than floated.
-5. Phase 6 — `DESIGN.md` §2.0B, the per-game sections, the authoring guide and this ADR.
+5. Phase 6 — `DESIGN.md` §2.1.2, the per-game sections, the authoring guide and this ADR.
 
 ## Implementation Outcome (2026-09-23)
 

@@ -2,7 +2,7 @@
 // bare <g> placed by `x` and `baseY` in the caller's own world units, and it carries no colour of
 // its own: the caller hands it a palette, so the town and the twin condos SCHLONIC stands in its
 // morning haze are the same shapes JOUST stands in dusk silhouette behind the Spirit Catcher, and
-// FAPPY stands in the afternoon (DESIGN.md §2.7, §2.11). Nothing here is a surface a runner or a
+// FAPPY stands in the afternoon (DESIGN.md §10.7, §10.9). Nothing here is a surface a runner or a
 // shot can touch — it is backdrop, and it stays hazed, flat and quiet so a bird in front of it
 // still wins the eye.
 //

@@ -8,7 +8,7 @@
     <style>
       /* Same card, same footprint. The watermark numeral is gone and the game's
          symbol hangs in its place as a small neon sign: the marquee's tube light
-         (§2.2D), so the lobby and the games already speak the same material. */
+         (DESIGN.md §2.2.4), so the lobby and the games already speak the same material. */
       .card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 clamp(0.6rem, 1vw, 1.2rem); text-align: left; border-radius: clamp(0.6rem, 0.9vw, 1.1rem); padding: clamp(0.9rem, 1.3vw, 1.4rem) clamp(1rem, 1.3vw, 1.5rem); }
       .card::before { content: ""; position: absolute; inset: 0 12% auto; height: 1px; background: linear-gradient(90deg, transparent, var(--ember), transparent); }
       .card .meta { justify-content: flex-start; flex-wrap: nowrap; white-space: nowrap; }

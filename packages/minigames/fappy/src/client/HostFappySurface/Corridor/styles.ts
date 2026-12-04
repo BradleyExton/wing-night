@@ -6,7 +6,7 @@ import { takeoverLabelAccent } from "@wingnight/surface";
 // It fills the Canvas's body slot edge to edge, so it no longer sets
 // `min-h-0 flex-1`: it is not a column's child any more — the body slot has a
 // definite height and the frame takes all of it.
-// Scene art, licensed by DESIGN.md §2.9: the corridor's night sky. Not chrome, so no token.
+// Scene art, licensed by DESIGN.md §10.8: the corridor's night sky. Not chrome, so no token.
 const sceneNight = "bg-[#160c2a]";
 
 export const container = `relative h-full w-full touch-none select-none overflow-hidden rounded-xl border-2 border-ember/20 ${sceneNight} shadow-[inset_0_0_30px_theme(colors.shade/50%)]`;
@@ -21,7 +21,7 @@ export const legEnter = "h-full w-full motion-safe:animate-[scene-enter_480ms_ea
 
 // The handoff callout drops over the corridor for the beat: a dim pool in
 // the middle of the scene and the next player's name, nothing else.
-// Scene art, licensed by DESIGN.md §2.9: the night sky pooled behind a callout so the name reads
+// Scene art, licensed by DESIGN.md §10.8: the night sky pooled behind a callout so the name reads
 // over the scene. Its colour is the corridor's own sky, not a token.
 export const sceneNightVeil =
   "bg-[radial-gradient(ellipse_at_center,rgba(22,12,42,0.7)_0%,rgba(22,12,42,0)_68%)]";

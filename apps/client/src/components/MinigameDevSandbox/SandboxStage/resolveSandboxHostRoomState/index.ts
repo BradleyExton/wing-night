@@ -44,7 +44,7 @@ const resolveSandboxTimer = (minigameType: MinigameType): RoomTimerState | null 
 
 // What the sandbox's clock rehearsal arms in place of the paused timer above:
 // two seconds of calm, then the last ten, then time's up — the whole
-// treatment the TV gives a real turn's end (DESIGN.md §5 MINIGAME_PLAY), on a
+// treatment the TV gives a real turn's end (DESIGN.md §5.3), on a
 // clock short enough to sit through. A rehearsal length, not the urgency
 // threshold: that stays `utils/timerUrgency`'s, unexported, and this arms a
 // clock it reads.

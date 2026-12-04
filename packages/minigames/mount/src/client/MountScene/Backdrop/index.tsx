@@ -8,7 +8,7 @@ const REACH = 6000;
 // The bay's far shore, a hen and a half above the floor: the horizon the pile rises out of.
 const HORIZON_Y = -54;
 // The Spirit Catcher on the far shore behind the plinth, a hazed silhouette so the goose and every
-// hen in front of it still win the eye (DESIGN.md §2.11).
+// hen in front of it still win the eye (DESIGN.md §10.9).
 const SPIRIT_CATCHER = { x: 150, halfSpan: 64 } as const;
 // The glints the dusk lays on the water: short dashes, in rows.
 const GLINTS: readonly (readonly [number, number, number])[] = [

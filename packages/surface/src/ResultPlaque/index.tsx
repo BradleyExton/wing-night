@@ -43,7 +43,7 @@ const KICKER_BY_TONE = {
   neutral: styles.kickerNeutral
 } as const;
 
-// The TV's one result card (DESIGN.md §2.2E). Six treatments had grown across the
+// The TV's one result card (DESIGN.md §2.2.5). Six treatments had grown across the
 // nine games — a gold cabinet plaque copied byte for byte between JOUST and FAPPY,
 // a drifted copy of it in SCHLONIC, two verdict plaques, hit/miss chips, a
 // rotated rubber stamp and stat tiles. Like `NeonMarquee` it takes content and

@@ -1,6 +1,6 @@
 import type { SpiritCatcherPalette } from "@wingnight/scenery";
 
-// The waterfront at dusk (DESIGN.md §2.11's licence for scene art, on the house tokens). Every
+// The waterfront at dusk (DESIGN.md §10.9's licence for scene art, on the house tokens). Every
 // value is a custom property the scene's root sets from the theme (`styles.ts`), because the
 // scenery takes its colours as presentation attributes and a class cannot reach one. No hex lives
 // in the scene. The hens are their teams' colours and the goose has its own classes

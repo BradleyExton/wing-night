@@ -23,7 +23,7 @@ const resolveGlyphClassName = (entry: StageEmoji, isNewest: boolean): string => 
   return isNewest ? `${entranceClassName} ${styles.glyphHalo}` : entranceClassName;
 };
 
-// The TV's clue (DESIGN.md §2.6, "Stage"): the last six emoji, centred, as big
+// The TV's clue (DESIGN.md §10.4, "Stage"): the last six emoji, centred, as big
 // as the stage allows. Each tap pops up huge in the middle and flies out to the
 // end of the row while the rest make room; the seventh sends the first off.
 export const ClueStage = ({ emojiSequence, isDimmed }: ClueStageProps): JSX.Element => {

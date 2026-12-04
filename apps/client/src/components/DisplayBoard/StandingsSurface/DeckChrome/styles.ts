@@ -5,7 +5,7 @@
 // trap the layers below the bays instead of letting them interleave.
 export const frame = "pointer-events-none absolute inset-0";
 
-// The deck's layers, back to front (DESIGN.md §2.2C). None of this is drawn in
+// The deck's layers, back to front (DESIGN.md §2.2.2). None of this is drawn in
 // perspective: every layer is a flat gradient standing in for a piece of
 // geometry, and together they describe a slab seen from a little above, lit by
 // the hearth behind it.

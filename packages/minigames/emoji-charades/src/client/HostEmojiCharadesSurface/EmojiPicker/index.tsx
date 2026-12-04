@@ -49,7 +49,7 @@ const useEmojiSearchIndex = (): EmojiSearchEntry[] | null => {
 // Search is always visible but costs only its own row; typing swaps the tabs
 // for results from every emoji there is, matched on names and keywords. The
 // "Top" landing tab leads with what this turn has already used, then the
-// charades staples (DESIGN.md §2.6).
+// charades staples (DESIGN.md §10.4).
 export const EmojiPicker = ({
   isDisabled,
   lockedEmojis,

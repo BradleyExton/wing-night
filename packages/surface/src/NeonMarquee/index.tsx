@@ -23,7 +23,7 @@ export type NeonMarqueeProps = {
   clockLine: ReactNode;
 };
 
-// The one TV marquee every minigame wears (DESIGN.md §2.2D). Eight surfaces
+// The one TV marquee every minigame wears (DESIGN.md §2.2.4). Eight surfaces
 // used to carry their own copy of a gold-bordered bulb marquee, differing only
 // in padding and background — the drift the shared text tokens could not stop
 // because the CONTAINER was the thing being copied. This is the container.

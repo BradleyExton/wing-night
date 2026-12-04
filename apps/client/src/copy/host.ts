@@ -242,7 +242,7 @@ export const hostCopy = {
   compactStandingsTitle: "Standings Snapshot",
   compactNoStandingsLabel: "No teams available for standings yet.",
   compactLeaderLabel: "Leader",
-  // One headline pattern across the host (DESIGN.md §2.0A): a white lead and the
+  // One headline pattern across the host (DESIGN.md §2.1.1): a white lead and the
   // phrase that matters last, in `primary`.
   compactLeadPrefix: "In the lead:",
   compactWinsPrefix: "Champion:",

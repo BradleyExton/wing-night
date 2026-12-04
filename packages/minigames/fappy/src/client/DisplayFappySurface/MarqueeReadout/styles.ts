@@ -1,7 +1,7 @@
 import { readoutFigure } from "@wingnight/surface";
 
 // The relay's own readouts in the TV marquee's `readout` slot
-// (`<NeonMarquee>` from @wingnight/surface, DESIGN.md §2.2D). The marquee sets
+// (`<NeonMarquee>` from @wingnight/surface, DESIGN.md §2.2.4). The marquee sets
 // the label type — "LEG 1 OF 5", "0 / 30 GATES" — so only the live numbers are
 // styled here, as the house `readoutFigure`. Each state is its own complete
 // string rather than a colour stacked on a base: two `text-*` colours on one

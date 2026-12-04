@@ -13,7 +13,7 @@ import { RideOn } from "./RideOn/index.js";
 export type RegisterProp = (index: number, element: SVGGElement | null) => void;
 
 // A high-line wing is worth two and drawn bigger by the same factor the sim reaches for it, so
-// what the room sees is what the bird hits (§2.11).
+// what the room sees is what the bird hits (DESIGN.md §10.9).
 const ZoneWing = ({ prop }: { prop: SchlonicProp }): JSX.Element => (
   <g
     data-schlonic-wing={prop.index}

@@ -2,7 +2,7 @@
 export const root = "pointer-events-none";
 
 // The raccoon's line work in its own drawing units; its colours are the palette's. The far legs
-// are dimmed behind the near ones the way the cast hen's far leg is (DESIGN.md §2.8).
+// are dimmed behind the near ones the way the cast hen's far leg is (DESIGN.md §9.1).
 export const outline = "[stroke-width:0.38] [stroke-linejoin:round]";
 
 export const farLeg = "opacity-70";

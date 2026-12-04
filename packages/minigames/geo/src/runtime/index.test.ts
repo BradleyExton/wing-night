@@ -382,7 +382,7 @@ test("display view never exposes answer coordinates while guessing", () => {
   );
 });
 
-// Map Theatre (DESIGN.md §2.4) puts the chart on the TV for the whole turn, so
+// Map Theatre (DESIGN.md §10.2) puts the chart on the TV for the whole turn, so
 // the room watches the pin land. The pin is the team's own input and carries no
 // disclosure; the answer beside it would.
 test("display view carries the team's in-progress pin but not the answer", () => {

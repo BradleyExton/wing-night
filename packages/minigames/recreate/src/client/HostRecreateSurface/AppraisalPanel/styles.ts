@@ -17,7 +17,7 @@ export const attemptNote = "m-0 text-sm italic text-muted";
 // ingredients in a 622px column would otherwise become two 150px slabs, so the
 // rows grow to 88px and no further and the rest of the air falls between the
 // last tick and the tally. A long authored list scrolls instead, the rows
-// holding their 56px floor (DESIGN.md §2.10).
+// holding their 56px floor (DESIGN.md §10.6).
 export const checklist =
   "m-0 grid min-h-0 flex-1 list-none auto-rows-[minmax(3.5rem,5.5rem)] content-start gap-2 overflow-y-auto p-0 sm:grid-cols-2";
 

@@ -1,4 +1,4 @@
-// One bay of the deck (DESIGN.md §2.2C): a panel of the slab's front face with
+// One bay of the deck (DESIGN.md §2.2.2): a panel of the slab's front face with
 // a team's name cut into it.
 //
 // `--wn-bay-name` is the wordmark's size, set here so the reserved two-line box

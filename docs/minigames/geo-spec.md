@@ -1,6 +1,6 @@
 # GEO Minigame V1 Spec
 
-Status: **Shipped** — `packages/minigames/geo/` (the body is the 2026-04-29 implementation spec; the surface language has since moved to `DESIGN.md` §2.4)  
+Status: **Shipped** — `packages/minigames/geo/` (the body is the 2026-04-29 implementation spec; the surface language has since moved to `DESIGN.md` §10.2)  
 Owner: Wing Night  
 Updated: 2026-09-24 (information asymmetry named; body is the 2026-04-29 spec)
 
@@ -207,7 +207,7 @@ type GeoMinigameDisplayView = {
   pendingPointsByTeamId: Record<string, number>;
   currentPrompt: { id: string; title: string; imageSrc: string; hint?: string } | null;
   // The team's own in-progress pin, so the TV can show it land while they
-  // argue (DESIGN.md §2.4, "Map Theatre"). Not a disclosure — the pin is the
+  // argue (DESIGN.md §10.2, "Map Theatre"). Not a disclosure — the pin is the
   // room's own input. The ANSWER coords still wait for `submitted`.
   currentGuess: { lat: number; lng: number } | null;
 } & (
@@ -238,12 +238,12 @@ Do **not** add separate `GeoMinigameDisplayViewGuessing` / `GeoMinigameDisplayVi
 
 Passed to the active team during their turn. Must be thumb-friendly.
 
-"Map First" (DESIGN.md §2.4): the map is the whole tablet and everything else floats on it as glass. Laid out for landscape, never scrolls.
+"Map First" (DESIGN.md §10.2): the map is the whole tablet and everything else floats on it as glass. Laid out for landscape, never scrolls.
 
 - Clickable Leaflet map (OpenStreetMap tiles, no API key) filling the canvas, with marker placement. Clicking overwrites the current marker. Tiles are inverted to the show's dark palette; Leaflet's own zoom control is off.
 - Rail chips top-left: active team, photo counter ("Photo 2 / 3").
 - Prompt photo card + hint below the rail.
-- A house control strip on the right edge — quick views (`World`, `Barrie`, from `leafletConstants`) plus zoom, since the night's photos are either around Barrie or nowhere near it. Right edge because the tablet's top-right belongs to the shell's timer chip and its bottom-right to the corner dock (§2.0A).
+- A house control strip on the right edge — quick views (`World`, `Barrie`, from `leafletConstants`) plus zoom, since the night's photos are either around Barrie or nowhere near it. Right edge because the tablet's top-right belongs to the shell's timer chip and its bottom-right to the corner dock (`DESIGN.md` §2.1.1).
 - Submit button bottom-left (enabled once a guess is placed), with the tap instruction beside it.
 - Post-submit: the answer pin and the connecting line are drawn on the same chart the team just pinned, and `Off by` / `Points` tiles sit bottom-right, clear of the dock's gutter. Host advances to the next prompt explicitly.
 
@@ -251,7 +251,7 @@ Passed to the active team during their turn. Must be thumb-friendly.
 
 On the shared room display. Read-only.
 
-"Map Theatre" (DESIGN.md §2.4): the marquee row every minigame wears, and under it the dark chart as the arena for the whole turn.
+"Map Theatre" (DESIGN.md §10.2): the marquee row every minigame wears, and under it the dark chart as the arena for the whole turn.
 
 - Marquee: active team + pending points, `GEO`, photo counter.
 - The map runs the whole turn. While the guess is open it holds the world and breathes the team's pin, which reaches the TV through `currentGuess`. The room watches the pin move.

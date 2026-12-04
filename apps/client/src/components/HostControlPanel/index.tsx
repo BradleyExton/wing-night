@@ -106,7 +106,7 @@ export const HostControlPanel = (): JSX.Element => {
 
       {/* During the minigame takeover the tablet is in the players' hands, so
           the full-bleed CTA bar collapses to a discreet corner dock and the
-          whole canvas goes to the minigame (DESIGN.md §2.0A).
+          whole canvas goes to the minigame (DESIGN.md §2.1.1).
 
           The dock stands down while the override panel is open. The two are
           the same escape hatch at two depths, and the dock's 48px circle sits

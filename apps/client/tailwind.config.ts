@@ -26,7 +26,7 @@ const config: Config = {
         "genre-classical": ['"Playfair Display"', "ui-sans-serif", "system-ui", "sans-serif"],
         // The TV marquee's two faces, by ROLE rather than by genre: the neon
         // kicker is Monoton and the team name is Anton on every game, whatever
-        // the team's own face is (DESIGN.md §2.2D). Naming them `genre-disco`
+        // the team's own face is (DESIGN.md §2.2.4). Naming them `genre-disco`
         // and `genre-rock` in the marquee would make a chrome decision look
         // like a team's identity leaking.
         "marquee-title": ["Monoton", "ui-sans-serif", "system-ui", "sans-serif"],
@@ -61,7 +61,7 @@ const config: Config = {
         // Pure black, for the dark half of light: drop shadows, vignettes, scrims. Never a
         // surface — `bg` is the darkest thing the show paints.
         shade: "#000000",
-        // GEO's chart ground: the inverted OSM basemap's own ocean (DESIGN.md §2.4), under the
+        // GEO's chart ground: the inverted OSM basemap's own ocean (DESIGN.md §10.2), under the
         // tiles on every GEO map — so a tile still loading, or a party with no route to the tile
         // server, shows the chart's dark rather than Leaflet's grey.
         mapGround: "#0e1419",

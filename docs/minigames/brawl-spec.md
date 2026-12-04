@@ -59,7 +59,7 @@ Steps 1–8 are all done (§0.11 lists where the build moved off the plan).
    scheduled in a sample round** (FAPPY precedent; round 1 is an e2e fixture).
 6. **Surfaces.** `HostBrawlSurface` (the street canvas with the two thumb zones) and
    `DisplayBrawlSurface` (the mirror + marquee), sharing one `BrawlScene`. Copy in `copy.ts`,
-   styles in `styles.ts`. `DESIGN.md` §2.14 paragraph in the same change.
+   styles in `styles.ts`. `DESIGN.md` §10.11 paragraph in the same change.
 7. **E2E.** `tests/e2e/brawl-sandbox.spec.ts` against `/dev/minigame/brawl`.
 8. **Docs.** Flip this file to Shipped with an as-built list; README row.
 
@@ -464,7 +464,7 @@ changes (about four times a second), never per tick.
 ### 0.7 The display surface
 
 As built. `DisplayBrawlSurface` is the house `<NeonMarquee>` (`clock` and `clockLine` seated,
-the game name as kicker) over the street, with a status line under the stage (DESIGN.md §2.2D).
+the game name as kicker) over the street, with a status line under the stage (DESIGN.md §2.2.4).
 The marquee's readout (`MarqueeReadout`) is the block ("Block 1 of 3 · Caitlin"), the hearts
 (`HeartRow`, `data-brawl-hearts`: three glyphs, four on a block the team bought a heart for), the
 worth banked over the course ("12 / 61 Worth", `data-brawl-goons`, counting up from the bank
@@ -846,7 +846,7 @@ in place to match; this is the list of the decisions that moved.
   and hearts, and 49 of 57 is 13 of 15 points. Since tier 2 the kit is 7, 11 and 20 (38) on every
   seed and the course 61.
 - **Cast: peck, hurt and ko** shipped on the hen rig, with a **stance layer**: the whole bird
-  turned about its foot for the three poses a part alone cannot say (DESIGN.md §2.8). `rig.html`
+  turned about its foot for the three poses a part alone cannot say (DESIGN.md §9.2). `rig.html`
   names them.
 - **Host: GO ▶ is not a timed flash.** It shows whenever the camera is unlocked and the block is
   live, after the last wave too, because the handoff is off the tablet's right edge.

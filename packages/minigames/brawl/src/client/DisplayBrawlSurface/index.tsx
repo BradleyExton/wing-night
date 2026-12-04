@@ -12,7 +12,7 @@ const BrawlIntro = (): JSX.Element => (
   </div>
 );
 
-// BRAWL's display surface (docs/minigames/brawl-crew-spec.md §0.7, DESIGN.md §2.14): the briefing
+// BRAWL's display surface (docs/minigames/brawl-crew-spec.md §0.7, DESIGN.md §10.11): the briefing
 // before the fight, and at play the wall's stage — the house `<NeonMarquee>` with the crew in it
 // over the crew's street (`Stage`). The TV is the one picture and the only speaker.
 export const DisplayBrawlSurface = ({

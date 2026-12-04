@@ -73,7 +73,7 @@ const FLASH_HZ = 8;
 
 /**
  * One world both surfaces draw, each through its own camera. The zone is SVG in world units,
- * built once and scrolled by a transform; the runner is the player's own cast hen (§2.8) on a
+ * built once and scrolled by a transform; the runner is the player's own cast hen (DESIGN.md §9) on a
  * skateboard, placed in it every frame — rolling, flipping the board, grinding or bailing. Nothing here is
  * React-driven per frame — the owner paints frames through the handle from its own loop, so the
  * scene re-renders only when the zone, the runner or the box it fills changes, which is what

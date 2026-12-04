@@ -104,7 +104,7 @@ type HenSlotProps = {
 };
 
 /**
- * One player's own cast hen on the street (DESIGN.md §2.8): her costume head, her team's colour,
+ * One player's own cast hen on the street (DESIGN.md §9): her costume head, her team's colour,
  * her genre's shape, in every pose a block can show her in — stood in a ring of her slot's colour
  * on a shadow at her own foot, with her name over her head and the revive ring that closes round
  * her when she is down. Mounted once a block and placed every frame through its refs by

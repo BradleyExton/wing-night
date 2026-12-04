@@ -45,7 +45,7 @@ export const waitingNote =
 // cannot run under the corner dock — neither the position nor the max-width is
 // typed here. Glass, because they now sit over the corridor rather than in a
 // panel, and `shrink-0` so the hint beside them wraps rather than squeezing a
-// 44px target (DESIGN.md §2.0A).
+// 44px target (DESIGN.md §2.1.1).
 export const secondaryButton = `${takeoverSecondary} h-12`;
 
 // The hint, beside the buttons it explains — and a `<span>`, which is now the

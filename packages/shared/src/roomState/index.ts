@@ -324,7 +324,7 @@ export type EmojiCharadesMinigameHostView = MinigameHostViewBase & {
 
 export type JoustPhase = "aiming" | "resolved" | "done";
 
-// One player in the lane or on the bench: everything the cast bird (DESIGN.md §2.8) needs to be
+// One player in the lane or on the bench: everything the cast bird (DESIGN.md §9) needs to be
 // drawn as them. `avatarSrc` stays PACK-RELATIVE here; the surface that renders it resolves it
 // against the server origin, because the client and server are always separate origins. `teamId`
 // and `genre` are the bird's colour and its apparel — carried as the data they are, so the
@@ -875,7 +875,7 @@ export type SongGuessMinigameDisplayReveal = {
   revealStart: number;
   verdict: SongGuessVerdict;
   // This song's points, not the turn's running total — the total stays off
-  // this surface (DESIGN.md §2.13).
+  // this surface (DESIGN.md §10.5).
   pointsEarned: number;
   revealedAtMs: number;
   expiresAtMs: number;

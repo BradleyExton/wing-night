@@ -1,5 +1,5 @@
 // The takeover dock replaces the full-bleed CTA bar while the tablet is in the
-// players' hands (DESIGN.md §2.0A). It is deliberately quiet: one small circle
+// players' hands (DESIGN.md §2.1.1). It is deliberately quiet: one small circle
 // in the bottom-right corner, and the labelled host actions only appear after
 // a tap — a stray thumb on the map can't end the turn.
 // Absolute, not fixed: the dev sandbox renders the host shell inside a

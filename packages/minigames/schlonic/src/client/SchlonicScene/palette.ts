@@ -1,4 +1,4 @@
-// Scene materials for the zone (DESIGN.md §2.11): a summer morning on Dunlop Street, downtown
+// Scene materials for the zone (DESIGN.md §10.9): a summer morning on Dunlop Street, downtown
 // Barrie, with the bay showing at the bottom of every cross street the way it does from the real
 // one. Deliberately nothing like JOUST's dusk beach or FAPPY's corridor, because SCHLONIC is the
 // one minigame that is supposed to look like a 16-bit platformer and the room should know which
@@ -173,7 +173,7 @@ export const schlonicPalette = {
   carTyre: "#1d1d1f",
   carLight: "#ffd23f",
   kickerFrame: "#5b4a33",
-  // The fall's punchline (§2.11): the dust a thud throws up out of the dig, and the raccoon that
+  // The fall's punchline (DESIGN.md §10.9): the dust a thud throws up out of the dig, and the raccoon that
   // lives down there — grey, a pale snout, the black mask with a bright eye in it — in the
   // roadworks' orange hard hat, a safety orange redder than a wing so the haul it hugs still reads.
   dust: "#d8caa9",

@@ -1,4 +1,4 @@
-// The TV's one result card (DESIGN.md §2.2E). Opaque, because a held sketch or a
+// The TV's one result card (DESIGN.md §2.2.5). Opaque, because a held sketch or a
 // scene can sit behind it and a translucent panel lets strokes cut through the
 // words. One entrance for every game: `plaque-enter` (keyframes.css), a short
 // rise that settles, and nothing at all under reduced motion.

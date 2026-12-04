@@ -1,4 +1,4 @@
-// What the street's goons are painted in (DESIGN.md §2.8, §2.11). Every value is a CLASS NAME on
+// What the street's goons are painted in (DESIGN.md §9, §10.9). Every value is a CLASS NAME on
 // the house tokens, never a hex: a goon is drawn content like the cast, and it takes its colours
 // the way the cast hen takes its team colour, from one table a scene can swap whole — a night
 // street hands in this one, and a sandbox can hand in another without touching a drawing.

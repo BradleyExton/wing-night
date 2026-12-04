@@ -183,7 +183,7 @@ type EatingTimerProps = {
 };
 
 /**
- * DESIGN.md §109: the timer is the most visually dominant element during EATING. That dominance is
+ * DESIGN.md §5.1: the timer is the most visually dominant element during EATING. That dominance is
  * what the throw has to hand off FROM, so the lab draws a real one rather than implying it.
  */
 export const EatingTimer = ({ progress, radius }: EatingTimerProps): JSX.Element => {

@@ -1,5 +1,5 @@
 // The lit half of the TV's turn clock: the length of tube still burning in
-// the marquee's glass track (DESIGN.md §2.2D). Gold at the live end through
+// the marquee's glass track (DESIGN.md §2.2.4). Gold at the live end through
 // `primary` to `heat` at the spent end, with a white-hot tip; all `heat` and
 // pulsing in the last ten seconds; nothing at all at zero. Time is space here
 // — the room reads the line, and the digits next door are the footnote.

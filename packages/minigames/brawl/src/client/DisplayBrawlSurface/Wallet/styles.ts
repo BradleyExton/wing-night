@@ -1,4 +1,4 @@
-// His wallet sits in the sign's clock slot (DESIGN.md §2.2D): the back room's clock, with a face on
+// His wallet sits in the sign's clock slot (DESIGN.md §2.2.4): the back room's clock, with a face on
 // it (docs/minigames/brawl-crew-spec.md §5). No plate and no blur — it is one more thing lit on the
 // sign, sized in `vw` like the sign's own type.
 export const plate = "group flex items-center gap-[clamp(0.5rem,0.9vw,1.1rem)]";

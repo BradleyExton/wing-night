@@ -1,4 +1,4 @@
-// Scene materials for the corridor (DESIGN.md §2.9): downtown Barrie on a
+// Scene materials for the corridor (DESIGN.md §10.8): downtown Barrie on a
 // golden August afternoon, flown at rooftop height. Deliberately neither
 // SCHLONIC's pale summer morning on the bay nor JOUST's purple dusk on the
 // beach: a deep blue sky going to honey at the horizon, the sun high on the

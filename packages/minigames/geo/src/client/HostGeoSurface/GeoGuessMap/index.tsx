@@ -165,7 +165,7 @@ export const GeoGuessMap = ({
       {/* A sibling of the map, not a child of it: Leaflet's click handler lives
           on the map container, so a tap here never lands a guess pin. It rides
           the right edge because the tablet's top-right belongs to the shell's
-          timer chip and its bottom-right to the corner dock (§2.0A). */}
+          timer chip and its bottom-right to the corner dock (DESIGN.md §2.1.1). */}
       <div className={styles.controlStrip}>
         {GEO_MAP_VIEWS.map((view) => (
           <button

@@ -4,7 +4,7 @@ import { SCHLONIC_WORLD, resolveSchlonicGroundSlope } from "@wingnight/shared";
 import { AIR_CLEARANCE } from "../../runnerClearance/index.js";
 
 /**
- * How the runner is held at one frame. The runner is the player's own cast hen (§2.8) riding a
+ * How the runner is held at one frame. The runner is the player's own cast hen (DESIGN.md §9) riding a
  * skateboard, and the hen has no spine to bend — its pose is how the whole rider is turned, how
  * tightly the hen is tucked over the board, and where the board is in its kickflip. On the
  * sidewalk it rolls, leaning with the ground; the moment it leaves the ground it ollies — the hen

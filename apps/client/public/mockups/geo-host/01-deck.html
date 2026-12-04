@@ -23,7 +23,7 @@
         gap: clamp(0.75rem, 1.6vh, 1.25rem); padding: clamp(0.9rem, 1.8vw, 1.5rem);
       }
 
-      /* Mini-rail — the host shell's own top strip (§2.0A), not a journal masthead. */
+      /* Mini-rail — the host shell's own top strip (DESIGN.md §2.1.1), not a journal masthead. */
       .rail { display: flex; align-items: center; gap: clamp(0.6rem, 1.2vw, 1rem); flex-wrap: wrap; padding-right: clamp(9rem, 15vw, 12rem); }
       .chip {
         display: inline-flex; align-items: center; gap: 0.55rem;
@@ -108,7 +108,7 @@
       .tile.points .val { color: var(--primary); }
       .vmap { position: relative; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
 
-      /* The corner dock the shell owns during MINIGAME_PLAY (§2.0A). */
+      /* The corner dock the shell owns during MINIGAME_PLAY (DESIGN.md §2.1.1). */
       .dock { position: fixed; right: 1.1rem; bottom: 1.1rem; width: 3.4rem; aspect-ratio: 1; border-radius: 999px; background: var(--surface-alt); border: 1px solid rgba(255,255,255,0.14); display: grid; place-items: center; color: var(--muted); font-size: 1.2rem; z-index: 9; }
     </style>
   </head>

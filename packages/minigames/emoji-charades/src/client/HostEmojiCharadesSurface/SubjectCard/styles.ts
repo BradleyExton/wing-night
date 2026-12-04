@@ -1,9 +1,9 @@
 import { takeoverLabel, takeoverLabelAccent } from "@wingnight/surface";
 
-// The subject card is the deck's headline (DESIGN.md §2.6): DRAWING's prompt
-// card — serif italic on a `surfaceAlt` → `surface` panel inside a gold-toned
-// border — grown to take whatever height the verdicts leave, with the clue the
-// TV is mirroring under the subject it is a clue for.
+// The subject card is the deck's headline (DESIGN.md §10.4): `font-voice`
+// italic on a `surfaceAlt` → `surface` panel inside a `primary/50` border,
+// grown to take whatever height the verdicts leave, with the clue the TV is
+// mirroring under the subject it is a clue for.
 export const card =
   "flex min-h-[15rem] flex-1 flex-col overflow-hidden rounded-2xl border-2 border-primary/50 bg-gradient-to-b from-surfaceAlt to-surface";
 

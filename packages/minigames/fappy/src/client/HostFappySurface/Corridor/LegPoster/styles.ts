@@ -10,7 +10,7 @@ import { takeoverLabelAccent } from "@wingnight/surface";
 // a dead tablet. It is centred, so it never reaches the takeover's bottom-right
 // dock gutter either.
 
-// Scene art, licensed by DESIGN.md §2.9: the corridor's night sky pooled behind the poster.
+// Scene art, licensed by DESIGN.md §10.8: the corridor's night sky pooled behind the poster.
 const sceneNightVeil =
   "bg-[radial-gradient(ellipse_at_center,rgba(22,12,42,0.82)_0%,rgba(22,12,42,0)_72%)]";
 

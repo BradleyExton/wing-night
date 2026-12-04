@@ -1,5 +1,5 @@
 // Leaflet parks its attribution in the map's bottom-right corner, which on the
-// tablet is the corner dock's gutter (§2.0A) — the dock would sit on top of a
+// tablet is the corner dock's gutter (DESIGN.md §2.1.1) — the dock would sit on top of a
 // credit OSM's licence requires us to show. Shunting it clear is cheaper than
 // re-homing it to the bottom-left, where the turn's CTA already lives.
 export const root =
@@ -9,7 +9,7 @@ export const map = "h-full w-full";
 
 // Leaflet's own panes sit at z-index 400-1000, so the strip rides above them.
 // Right edge, vertically centred: the tablet is held in landscape and a thumb
-// rests there, and both right-hand corners are spoken for (§2.0A).
+// rests there, and both right-hand corners are spoken for (DESIGN.md §2.1.1).
 export const controlStrip =
   "absolute right-[clamp(0.5rem,1vw,0.9rem)] top-1/2 z-[1000] flex -translate-y-1/2 flex-col gap-1.5";
 

@@ -12,7 +12,7 @@ import {
 import { displayDrawingSurfaceCopy } from "./copy.js";
 import * as styles from "./styles.js";
 
-// The reveal is the house `<ResultPlaque>` (DESIGN.md §2.2E): the answer as its
+// The reveal is the house `<ResultPlaque>` (DESIGN.md §2.2.5): the answer as its
 // title, and on a correct call the point and the team that banked it.
 const RevealPlaque = ({
   reveal,

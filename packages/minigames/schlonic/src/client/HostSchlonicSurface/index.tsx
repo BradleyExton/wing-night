@@ -145,7 +145,7 @@ export const HostSchlonicSurface = ({
               )}
             </span>
             {/* The one number the tablet holder should feel: wings are the
-                score AND the health bar (DESIGN.md §2.11), which is why both
+                score AND the health bar (DESIGN.md §10.9), which is why both
                 surfaces put this in their chrome and why it is gold. The big
                 figure is what the bird is holding now; the pair beside it is
                 what the team has banked against par. */}

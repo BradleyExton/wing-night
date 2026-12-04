@@ -9,7 +9,7 @@ export const stage =
 export const frameWall =
   "flex h-full min-h-0 w-full flex-col gap-[clamp(0.7rem,1.2vh,1.2rem)]";
 
-// The masthead is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2D),
+// The masthead is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2.4),
 // the same sign every other game hangs; the target count rides in its readout
 // slot like every other game's count. RECREATE is `timerKey: null`, so the sign's clock and its
 // track stay dark.

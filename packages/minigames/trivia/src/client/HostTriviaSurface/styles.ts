@@ -75,7 +75,7 @@ export const statusNote =
 // because the width it gets has already been shortened for it.
 export const actions = "grid gap-[clamp(0.75rem,1.5vw,1.25rem)] sm:grid-cols-2";
 
-// The house verdict (DESIGN.md §2.0B, "Takeover controls"), at the height the
+// The house verdict (DESIGN.md §2.1.2, "Takeover controls"), at the height the
 // foot row gives a host-paced game: the rulings are the whole of this beat.
 // CORRECT is rendered first (§4, owner decision P7): the positive verdict is
 // the one pressed most, and it is the one that must not be a misclick.

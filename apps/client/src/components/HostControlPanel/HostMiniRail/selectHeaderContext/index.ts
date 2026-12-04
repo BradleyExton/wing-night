@@ -63,7 +63,7 @@ export const selectHeaderContext = (
       : hostControlPanelCopy.headerPreGameLabel;
 
   // The rail says the same four things on every phase — round, sauce, game,
-  // team — so the host never relearns it between beats (DESIGN.md §2.0A). It
+  // team — so the host never relearns it between beats (DESIGN.md §2.1.1). It
   // used to carry the sauce and the game on the briefing alone and drop them on
   // every other phase. Before a round exists the game slot holds a placeholder
   // rather than vanishing.

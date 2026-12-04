@@ -82,7 +82,7 @@ and `/api/admin/votes` go.
 
 ### `/me`
 
-Two cards under the greeting, in the shell's existing language (DESIGN §2.2I).
+Two cards under the greeting, in the shell's existing language (DESIGN §2.3.2).
 
 - **Your head** is unchanged except that `PortalHeadBird` now takes the team's theme: fill from
   `colorVariant.characterFillClassName`, `silhouette`, `dance`, `apparel`, and the outfit. With
@@ -152,7 +152,7 @@ touches the portal, `pnpm test:e2e:portal` with the pinned ports.
 
 1. **Team pick, end to end.** Vocabulary, migration, routes, `/me` team card with the repainting
    bird, admin board and switch, export, pull. The vote is deleted in this milestone. SPEC,
-   DESIGN §2.2I and BACKLOG updated. Shippable and useful on its own.
+   DESIGN §2.3.2 and BACKLOG updated. Shippable and useful on its own.
 2. **Wardrobe mockup round.** Harness pages per genre, Brad picks the survivors on the 76px row.
    No app code.
 3. **Outfit in the cast and the pack.** `packages/shared/src/outfit`, `CharacterFigure` draws the

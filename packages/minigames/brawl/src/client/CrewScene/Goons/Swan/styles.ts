@@ -4,7 +4,7 @@ export const root = "pointer-events-none";
 // The swan's line work in its own drawing units; its colours are the palette's. It is drawn a
 // little heavier than the goose because it is white on a dark street and the outline is what cuts
 // it out of the lamplight; the far leg and the far wing sit behind the near ones at 70% the way
-// the cast hen's far leg does (DESIGN.md §2.8).
+// the cast hen's far leg does (DESIGN.md §9.1).
 export const outline = "[stroke-width:0.42] [stroke-linejoin:round]";
 
 // The bill's edge is thinner than the body's: the mandibles are slivers.

@@ -54,7 +54,7 @@ Gate for every step: `pnpm lint && pnpm typecheck && pnpm test`. Client, minigam
    scheduled in a sample round** (song-guess precedent).
 7. **Surfaces.** `HostFappySurface` (the flap canvas + deck) and `DisplayFappySurface` (the
    mirror + marquee), sharing one `FappyScene`, one `useRelayClock`. Copy in `copy.ts`, styles
-   in `styles.ts`. `DESIGN.md` §2.9 paragraph in the same change.
+   in `styles.ts`. `DESIGN.md` §10.8 paragraph in the same change.
 8. **E2E.** `tests/e2e/fappy-sandbox.spec.ts` against `/dev/minigame/fappy`.
 9. **Docs.** Flip this file to Shipped with an as-built list; README row.
 

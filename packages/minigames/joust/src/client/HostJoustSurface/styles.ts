@@ -20,12 +20,12 @@ export const introRoot = "flex flex-col gap-3";
 
 export const introCard = briefingCard;
 
-// Scene art, licensed by DESIGN.md §2.7: the lane's dusk sky and sand. Not chrome, so no token.
+// Scene art, licensed by DESIGN.md §10.7: the lane's dusk sky and sand. Not chrome, so no token.
 const sceneDusk =
   "bg-[linear-gradient(180deg,#160c2a_0%,#4a1f3f_54%,#c2582c_86.6%,#d6ac63_86.7%,#b58a45_100%)]";
 
 // The lane, filling the layout's body slot edge to edge. It keeps the marquee
-// frame (DESIGN.md §2.7) and the dusk gradient the backdrop bleeds over, and
+// frame (DESIGN.md §10.7) and the dusk gradient the backdrop bleeds over, and
 // it is `relative` so the plate can sit in its sky — but it no longer sets
 // `min-h-0 flex-1`, because it is no longer a column's child: the body slot
 // has a definite height and the frame fills it.

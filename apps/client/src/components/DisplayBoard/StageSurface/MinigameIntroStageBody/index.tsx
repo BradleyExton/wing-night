@@ -23,7 +23,7 @@ type MinigameIntroStageBodyProps = {
 // The team spotlight (docs/team-identity.md, "TV MINIGAME_INTRO"): the genre's
 // texture behind, its crest in the eyebrow, the name as a wordmark that arrives
 // on the genre's own beat, and the roster as birds in formation instead of a
-// line of names — the cast is the roster on the TV (DESIGN.md §2.8). With no
+// line of names — the cast is the roster on the TV (DESIGN.md §9). With no
 // active team it renders the placeholders it always did.
 export const MinigameIntroStageBody = ({
   activeTeamName,

@@ -36,7 +36,7 @@ export const counter = chip;
 
 export const counterPending = `${railCounter} font-score tabular-nums text-gold`;
 
-// The house verdict (DESIGN.md §2.0B, "Takeover controls") at two weights.
+// The house verdict (DESIGN.md §2.1.2, "Takeover controls") at two weights.
 // GOT IT is the slab — icon disc, label, hint — because it is the tap a turn is
 // made of and it comes first (§4, owner decision P7). SKIP is a strip under it:
 // always there, never the thumb's first landing. The layout lives on an inner

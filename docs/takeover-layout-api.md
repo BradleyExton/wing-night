@@ -7,7 +7,7 @@ was prose written before any of it existed.
 
 **Status: built.** All of it shipped — both layouts, the shell wiring, all nine host surfaces and,
 in phase 5, the TV. Read this document as the contract and the arithmetic behind it; read
-`DESIGN.md` §2.0B for the shorter version a tenth minigame needs, and §2.4-§2.13 for what each game
+`DESIGN.md` §2.1.2 for the shorter version a tenth minigame needs, and §10 for what each game
 actually does with the slots. Where a projection here was overtaken by a measurement — the deck's
 call sites (§4, §8), the arena frame (§8), the token pass (§8) — the section says so at the point
 of the claim rather than being quietly rewritten, because the refusals are worth as much as the
@@ -25,7 +25,7 @@ every claim so a reviewer can re-check it rather than trust it.
 
 ## 1) What the shell owns, and what the game owns
 
-`DESIGN.md:91` says the deck collapses at `MINIGAME_PLAY` and "the minigame package owns the full
+`DESIGN.md`'s takeover bullet (now in §2.1.1) said the deck collapses at `MINIGAME_PLAY` and "the minigame package owns the full
 canvas. The shell steps out of the way." That was read as *the shell renders nothing*, and it is
 why nine packages each grew a rail. The correct reading is narrower: **the shell stops rendering
 the control deck. It does not stop rendering the room's context.**
@@ -324,7 +324,7 @@ and the only two things that corner does are end the turn and open overrides.
 
 ### The top-right is not a budget any more
 
-`DESIGN.md:92` states a ~4.5rem bottom-right reserve in prose. In code there are **nine** hand-typed
+`DESIGN.md` §2.1.1 states a ~4.5rem bottom-right reserve in prose. In code there are **nine** hand-typed
 reserves in **three** idioms, and five of the nine are guarding a corner that is empty:
 
 | Reserve | Idiom | Game | Has a play clock? |
@@ -476,12 +476,12 @@ did ship as new tokens is small and specific: `marqueeTeamName`, `marqueeTitle`,
 `marqueeMeta` (T5.2, T5.3) and `miniRailTeamDotUnassigned` (T2.3) — five exports, taking
 `styleTokens` from 55 to 60. (The four marquee tokens were retired on 2026-09-23 with the
 containers they dressed: the TV marquee is one component now, `<NeonMarquee>`, and the clock
-reaches it as two slots, `clock` and `clockLine` — DESIGN.md §2.2D, ADR-0006.)
+reaches it as two slots, `clock` and `clockLine` — DESIGN.md §2.2.4, ADR-0006.)
 
 **The gold status card is the one item on that list still genuinely open**, and it is a colour
 question rather than a shape one: the same card exists in two systems, `from-[#3a1d09] to-[#1a0c04]`
 at eighteen sites and `from-surfaceAlt to-surface` at four. It cannot be hoisted while it carries
-raw hex — a house-component path may not — so the direction is recorded in `DESIGN.md` §2.5 and the
+raw hex — a house-component path may not — so the direction is recorded in `DESIGN.md` §10.3 and the
 migration is `BACKLOG.md`'s.
 
 **Why the rail could never be a component here.** The plan's decision names "the rail" among the
@@ -527,8 +527,8 @@ T3.1's own suspicion was right: stripped of colour, background and interaction i
 component. **And it does not clear the bar as a token either, because the three call sites are not
 three.** Four of the six are dictated by the body slot rather than chosen (`relative h-full w-full`
 plus the clip every scrolled scene needs), and the two that *are* a design decision — `rounded-xl`
-and the inset vignette — are DESIGN.md §2.7's marquee frame, which JOUST and FAPPY share by descent
-(same `#3a200d` border, same desert). SCHLONIC's is not that frame: §2.11 says it "looks like nothing
+and the inset vignette — are DESIGN.md §10.7's marquee frame, which JOUST and FAPPY share by descent
+(same `#3a200d` border, same desert). SCHLONIC's is not that frame: §10.9 says it "looks like nothing
 else in the show on purpose", it is green on near-black, and its letterbox bars are a deliberately
 different language. So the overlap is two call sites with identical semantics plus one coincidence,
 and ADR-0002 guardrail 1 asks for three.
@@ -762,10 +762,10 @@ have moved on since, so treat a line number as a place to start looking.
 - `AGENTS.md` §11 (`:205-210`) — skip / redo / manual score override are never removed.
 - `SPEC.md:380` — new host override controls go through the override surface, not inline chrome.
   *The plan cites `SPEC.md:377`; the rule is at `:380`.*
-- `DESIGN.md:82-92` — §2.0A; `:91` the takeover bullet, `:92` the corner dock and its ~4.5rem;
-  `:96` touch targets ≥ 44x44. §2.0A's pointer to the style tokens was stale after T1.2 and now
-  reads `packages/surface/src/styleTokens/index.ts` (fixed at T6.2). §2.0B is the takeover's own
-  anatomy; §2.4-§2.13 are the nine per-game surface languages.
+- `DESIGN.md` §2.1.1 — the takeover bullet, the corner dock and its ~4.5rem, and touch targets
+  ≥ 44x44. §2.1.1's pointer to the style tokens was stale after T1.2 and now
+  reads `packages/surface/src/styleTokens/index.ts` (fixed at T6.2). §2.1.2 is the takeover's own
+  anatomy; §10 holds the per-game surface languages.
 - `docs/adr/ADR-0002-dry-readability-epic.md` Guardrails 1-3; `ADR-0003` Guardrail 4.
 - `eslint.config.mjs:171-177` — 260-line cap on `packages/surface/src/**/index.tsx`;
   `:219-225` — 140-line cap on its `styles.ts`. `tools/eslint-plugin-wingnight/rules/
@@ -812,4 +812,4 @@ Settled by the repo owner after reading this document. These are no longer propo
 - **P7 — IN SCOPE, house rule, DRAWING fixed in T4.1 and shipped.** Positive verdict first. DRAWING
   was the only outlier (`verdictIncorrect` before `verdictCorrect`), and on a tablet that is a
   misclick risk, not a preference. All verdict pairs now agree; the rule is stated in `DESIGN.md`
-  §2.0B.
+  §2.1.2.

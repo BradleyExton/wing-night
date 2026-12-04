@@ -16,7 +16,7 @@ export type GroundSegment = {
   fillPath: string;
   /** A band following the surface down, for the sidewalk's concrete slabs. */
   sidewalkPath: string;
-  /** The band under the sidewalk, for the checkerboard of brick pavers (Green Hill's, §2.11). */
+  /** The band under the sidewalk, for the checkerboard of brick pavers (Green Hill's, DESIGN.md §10.9). */
   checkerPath: string;
   fromX: number;
   toX: number;

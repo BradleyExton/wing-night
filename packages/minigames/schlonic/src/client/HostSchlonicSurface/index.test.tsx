@@ -274,7 +274,7 @@ test("says how to jump once, in the hint, with no legend chip beside it", () => 
 
 // The card is `@wingnight/surface`'s now, not a fourth copy of it. The local
 // variant was the only one of the four written in house tokens rather than
-// JOUST's dusk-desert hexes, and the only one carrying a gap between a team's
+// JOUST's arena-frame hexes, and the only one carrying a gap between a team's
 // name and its points — the shared card kept the gap and widened it, so what
 // travelled is the local one's best feature rather than its skin.
 test("reads the round's pending points off the shared running-totals card", () => {

@@ -4,7 +4,7 @@
 // in world units multiplies by it.
 export const frame = "relative flex h-full min-h-0 w-full items-center justify-center [container-type:size]";
 
-// Scene art, licensed by DESIGN.md §2.9: the corridor's afternoon sky, deep
+// Scene art, licensed by DESIGN.md §10.8: the corridor's afternoon sky, deep
 // blue overhead going to honey at the horizon, then under the floor line a
 // kerb and the asphalt the champs stand in.
 const sceneAfternoon =
@@ -29,7 +29,7 @@ export const waitingBird =
 
 // A puff of grit where the bird hits the ground, landing or crashing: 16
 // world units square on the bird's x, faded and scaled by the beat.
-// Scene art, licensed by DESIGN.md §2.9: the puff is the roof's own dust.
+// Scene art, licensed by DESIGN.md §10.8: the puff is the roof's own dust.
 const sceneDustPuff =
   "bg-[radial-gradient(circle,rgba(226,214,194,0.85)_0%,rgba(226,214,194,0.35)_45%,rgba(226,214,194,0)_70%)]";
 

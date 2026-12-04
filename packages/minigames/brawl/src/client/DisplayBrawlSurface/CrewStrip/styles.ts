@@ -1,4 +1,4 @@
-// The crew strip sits in the marquee's readout (DESIGN.md §2.2D, §2.14): a row of chips, one a
+// The crew strip sits in the marquee's readout (DESIGN.md §2.2.4, §10.11): a row of chips, one a
 // hen, sized in `vw` like the sign's own type so it reads from the couch and costs the street
 // nothing. Normal case and no tracking: these are names, not labels.
 export const strip = "flex items-end gap-[clamp(0.5rem,1vw,1.2rem)] normal-case tracking-normal";

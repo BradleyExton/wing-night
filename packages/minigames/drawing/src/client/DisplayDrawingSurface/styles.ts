@@ -3,7 +3,7 @@ import { stageStatusLine } from "@wingnight/surface";
 export const stage =
   "flex h-full w-full flex-col gap-[clamp(0.7rem,1.2vh,1.2rem)]";
 
-// The marquee is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2D);
+// The marquee is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2.4);
 // this surface only says what it reads.
 
 export const canvasArea = "relative flex min-h-0 flex-1";

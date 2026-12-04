@@ -19,11 +19,11 @@ const END_TURN = 2.2;
 const POST_SHARES = [0.04, 0.38, 0.7] as const;
 
 /**
- * A grind rail (DESIGN.md §2.11): a long straight galvanised handrail on three posts, the kind
+ * A grind rail (DESIGN.md §10.9): a long straight galvanised handrail on three posts, the kind
  * that runs down every set of steps on Dunlop Street. The level top from `x` to `toX` at `y` is
  * exactly what the sim catches a falling board on; the ends turn down past it the way a real
  * rail's do. Pale steel with a sunlit top and a near-black edge — the only long straight line in
- * the zone, so it reads as metal to land on and never as one more pink thing to avoid.
+ * the zone, so it reads as metal to land on and never as one more of the crowd to jump.
  */
 export const Rail = ({ prop, zone }: { prop: SchlonicProp; zone: SchlonicZone }): JSX.Element => {
   const toX = prop.toX ?? prop.x;

@@ -68,7 +68,7 @@
   }
 }
 
-/* ResultPlaque's one entrance (DESIGN.md §2.2E): a short rise that settles. */
+/* ResultPlaque's one entrance (DESIGN.md §2.2.5): a short rise that settles. */
 @keyframes plaque-enter {
   from {
     opacity: 0;

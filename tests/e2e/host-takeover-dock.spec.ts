@@ -10,7 +10,7 @@ import {
 } from "./hostShell";
 
 // MINIGAME_PLAY is the one phase where the tablet leaves the host's hands, so
-// the shell's own controls collapse into the corner dock (DESIGN.md §2.0A).
+// the shell's own controls collapse into the corner dock (DESIGN.md §2.1.1).
 // This walks the real chain to that phase rather than the sandbox, because the
 // thing under test is the shell wiring: the dock's button has to advance the
 // game, not just render.

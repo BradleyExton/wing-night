@@ -3,7 +3,7 @@ export const root = "pointer-events-none";
 
 // The helmet goose is the goose's own line work (`../GooseFigure/styles.ts`), repeated here
 // because the figure is redrawn around a different pose table: the same outline, the bill's
-// thinner edge, the heavier legs, the far leg dimmed behind the near one (DESIGN.md §2.8).
+// thinner edge, the heavier legs, the far leg dimmed behind the near one (DESIGN.md §9.1).
 export const outline = "[stroke-width:0.4] [stroke-linejoin:round]";
 
 export const bill = "[stroke-width:0.18] [stroke-linejoin:round]";

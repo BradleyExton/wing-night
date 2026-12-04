@@ -27,7 +27,7 @@ owner liked two, and two hybrids of those two were added. The pick was direction
    string. That is what makes ADR-0005's refusal and this decision agree: the container it refused
    was one a game would configure; this one is not configurable, which is the whole reason it can
    be shared.
-2. **The look is "Neon Heat Line"** (DESIGN.md §2.2D): no box, a Monoton neon kicker for the show,
+2. **The look is "Neon Heat Line"** (DESIGN.md §2.2.4): no box, a Monoton neon kicker for the show,
    the team's name large in Anton white light, and the clock as a full-width line under the row
    that burns down from gold through orange to red with a white-hot tip, the digits in a neon pill
    as the footnote.
@@ -64,7 +64,7 @@ owner liked two, and two hybrids of those two were added. The pick was direction
 
 - Eight `styles.ts` files lose their marquee container and four surface tokens
   (`marqueeTeamName`, `marqueeTitle`, `marqueeBulbs`, `marqueeMeta`) are gone. The eighteen
-  brown-gradient literals DESIGN.md §2.5 recorded as debt are gone with them, and the hex rule can
+  brown-gradient literals DESIGN.md §10.3 recorded as debt are gone with them, and the hex rule can
   now be turned on for the minigame client trees without hitting a marquee.
 - `MinigameDisplayRendererProps` gains a required `clockLine`. A tenth minigame passes both slots
   through to `<NeonMarquee>` and has no marquee decisions to make.

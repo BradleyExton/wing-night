@@ -1,16 +1,16 @@
-// Map Theatre (DESIGN.md §2.4): the marquee row every other minigame wears,
+// Map Theatre (DESIGN.md §10.2): the marquee row every other minigame wears,
 // and under it the dark chart as the arena for the whole turn. The photo rides
 // in a corner card rather than owning the stage, because what the room is
 // actually watching is the pin move.
 export const stage =
   "flex h-full w-full flex-col gap-[clamp(0.7rem,1.2vh,1.2rem)]";
 
-// The marquee is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2D).
+// The marquee is `<NeonMarquee>` from @wingnight/surface (DESIGN.md §2.2.4).
 
 // `isolate` keeps Leaflet's own stacking (panes at z-400, controls at z-1000)
 // inside the arena. Without it those layers compete with the display shell's
 // chrome in the same context and the map paints over it.
-// The chart's ground, `mapGround` (DESIGN.md §0.1, §2.4): what the inverted tiles are laid on, so
+// The chart's ground, `mapGround` (DESIGN.md §0.1, §10.2): what the inverted tiles are laid on, so
 // a tile still loading — or none at all, offline — shows the map's own dark rather than the stage's.
 const sceneMapGround = "bg-mapGround";
 
@@ -63,7 +63,7 @@ export const status =
 export const statusDot =
   "h-[0.6em] w-[0.6em] shrink-0 rounded-full bg-primary motion-safe:[animation:pulse_1.6s_ease-in-out_infinite]";
 
-// The reveal is the house `<ResultPlaque>` (DESIGN.md §2.2E) — how far off, and
+// The reveal is the house `<ResultPlaque>` (DESIGN.md §2.2.5) — how far off, and
 // what it scored — over the map's legend.
 export const legendRow =
   "flex gap-[clamp(0.8rem,1.4vw,1.4rem)] text-[clamp(0.68rem,1vw,1.05rem)] font-bold uppercase tracking-[0.18em] text-muted";
